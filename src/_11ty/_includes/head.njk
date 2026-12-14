@@ -65,18 +65,19 @@
     <meta property="og:title" content="{{pageTitle | safe}}" />
     <meta property="og:description" content="{{pageDescription | safe}}" />
     <meta property="og:url" content="{{meta.url}}{{page.url}}" />
-    <meta property="og:image:alt" content="Social preview image for {{ (title or meta.siteName) | escape }}">
+    {%- set socialImgAlt %}Social preview image for {{ (title or meta.siteName) | escape }}{% endset %}
+    <meta property="og:image:alt" content="{{ socialImgAlt }}">
     <!-- Facebook -->
     <meta property="fb:admins" content="{{meta.facebookUsername}}" />
     <!-- Twitter -->
     <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:site" content="@{{meta.twitterUsername}}" />
-    <meta name="twitter:creator" content="@{{meta.twitterUsername}}" />
+    <meta name="twitter:site" content="@{{meta.twitterUser}}" />
+    <meta name="twitter:creator" content="@{{meta.twitterUser}}" />
     <meta name="twitter:url" content="{{meta.url}}{{page.url}}" />
     <meta name="twitter:title" content="{{pageTitle | safe}}" />
     <meta name="twitter:description" content="{{pageDescription | safe}}" />
     <meta name="twitter:image:src" content="{{pageSocialImg}}" />
-    <meta name="twitter:image:alt" content="{{meta.siteName}}  logo" />
+    <meta name="twitter:image:alt" content="{{ socialImgAlt }}" />
     <!-- PWA -->
     <link rel="manifest" href="{{'/manifest.webmanifest' | url}}" />
     <meta name="apple-mobile-web-app-title" content="{{meta.siteName}}">
