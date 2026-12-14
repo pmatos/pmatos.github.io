@@ -1,0 +1,154 @@
+---
+title: AI, Verification and Proofs
+description: "You ask for a function that doubles its input. The code triples it, and the proof passes. A conversation with Jesse Alama and Lucas Cordeiro about AI, verification and proofs, moderated by Paulo Matos."
+keyword: AI, formal verification, Lean, Mathlib, ESBMC, software verification, education
+type: website
+date: 2026-12-14
+permalink: "proofs-and-pull-requests/index.html"
+image: /img/2026/12/ai-verification-and-proofs.png
+# Fill in once the video is public on YouTube; the page links and seeks to it.
+youtubeId: "GYG_Xng7SXc"
+downloads: /media/proofs-and-pull-requests/ai-verification-and-proofs
+reading:
+  - title: Lucas and colleagues on self-healing software
+    url: https://arxiv.org/abs/2305.14752
+  - title: Tau Ceti and AI-assisted mathematics in Lean
+    url: https://lean-lang.org/use-cases/tau-ceti/
+  - title: Leaning In! in Berlin
+    url: https://leaning.in/2027/
+---
+{%- set ep = episode -%}
+{%- set watch = ("https://www.youtube.com/watch?v=" + youtubeId) if youtubeId else "" -%}
+<!DOCTYPE html>
+<html lang="en">
+{% include "head.njk" %}
+{%- if youtubeId %}
+    <script type="application/ld+json">
+    {
+        "@context": "https://schema.org",
+        "@type": "VideoObject",
+        "name": {{ ep.title | dump | safe }},
+        "description": {{ description | dump | safe }},
+        "thumbnailUrl": "{{ meta.url }}{{ image }}",
+        "uploadDate": "{{ page.date | isoDate }}",
+        "duration": "PT{{ (ep.duration / 3600) | int }}H{{ ((ep.duration % 3600) / 60) | int }}M{{ (ep.duration % 60) | int }}S",
+        "embedUrl": "https://www.youtube-nocookie.com/embed/{{ youtubeId }}",
+        "url": "{{ meta.url }}{{ page.url }}",
+        "hasPart": [
+            {%- for c in ep.chapters %}
+            {"@type": "Clip", "name": {{ c.title | dump | safe }}, "startOffset": {{ c.start }}, "endOffset": {{ c.end | int }}, "url": "{{ watch }}&t={{ c.start }}s"}{% if not loop.last %},{% endif %}
+            {%- endfor %}
+        ]
+    }
+    </script>
+{%- endif %}
+</head>
+<body class="is-episode">
+<div class="plate">
+    {% include "nav.njk" %}
+    <main id="main" class="ep" data-video="{{ youtubeId }}" data-duration="{{ ep.duration }}">
+        <header class="ep-head">
+            <p class="ep-series">
+                <span class="ep-staff" aria-hidden="true"><svg viewBox="0 0 200 40" preserveAspectRatio="none"><path class="ep-staff-lines" d="M0 8H200M0 14H200M0 20H200M0 26H200M0 32H200"/><path class="ep-staff-voice" d="M0 26H30C46 26 50 8 66 8H104C120 8 124 26 140 26H200"/><circle class="ep-node" cx="10" cy="26" r="3"/><circle class="ep-node ep-node--ink" cx="30" cy="26" r="3"/><circle class="ep-node" cx="70" cy="8" r="3"/><circle class="ep-node ep-node--big" cx="102" cy="8" r="4.5"/><circle class="ep-node ep-node--ink" cx="150" cy="26" r="3"/><circle class="ep-node" cx="186" cy="26" r="3"/></svg></span>
+                <span class="ep-series-name"><picture><source srcset="{{ '/img/2026/12/proofs-and-pull-requests-mark.webp' | url }}" type="image/webp"><img class="ep-mark" src="{{ '/img/2026/12/proofs-and-pull-requests-mark.png' | url }}" alt="" width="28" height="28"></picture>{{ ep.series }}</span>
+                <span class="ep-staff ep-staff--r" aria-hidden="true"><svg viewBox="0 0 200 40" preserveAspectRatio="none"><path class="ep-staff-lines" d="M0 8H200M0 14H200M0 20H200M0 26H200M0 32H200"/><path class="ep-staff-voice" d="M0 20H60C76 20 80 32 96 32H134C150 32 154 20 170 20H200"/><circle class="ep-node" cx="14" cy="20" r="3"/><circle class="ep-node ep-node--ink" cx="56" cy="20" r="3"/><circle class="ep-node ep-node--big" cx="100" cy="32" r="4.5"/><circle class="ep-node" cx="132" cy="32" r="3"/><circle class="ep-node ep-node--ink" cx="176" cy="20" r="3"/></svg></span>
+            </p>
+            <h1 class="ep-title">AI, Verification <em>and</em> Proofs</h1>
+            <p class="ep-credit"><em>A conversation with</em> Jesse Alama <em>and</em> Lucas Cordeiro, <em>moderated by</em> Paulo Matos</p>
+            <dl class="tblock tblock--strip ep-strip">
+                <div class="tb-row"><dt>Recorded</dt><dd><time datetime="{{ ep.recorded }}">{{ ep.recorded | plateDate }}</time></dd></div>
+                <div class="tb-row"><dt>Length</dt><dd>{{ (ep.duration / 60) | round | int }}&nbsp;min</dd></div>
+                <div class="tb-row"><dt>Chapters</dt><dd><a href="#ep-chapters">A&ndash;{{ (ep.chapters | last).letter }} <span class="tb-sub">({{ ep.chapters | length }})</span></a></dd></div>
+                <div class="tb-row"><dt>Transcript</dt><dd><a href="#transcript">Read</a> <span class="tb-sub">&middot; <a href="{{ downloads | url }}-transcript.md" download>Markdown</a> &middot; <a href="{{ downloads | url }}.en.vtt" download>VTT</a> &middot; <a href="{{ downloads | url }}.en.srt" download>SRT</a></span></dd></div>
+            </dl>
+        </header>
+
+        <div class="ep-grid">
+            <div class="ep-stage">
+                <div class="ep-screen">
+                    <div class="ep-player" id="ep-player">
+                        {%- if youtubeId %}
+                        <a class="ep-poster" href="{{ watch }}" data-t="0">
+                            <picture><source srcset="{{ '/img/2026/12/ai-verification-and-proofs.webp' | url }}" type="image/webp"><img src="{{ image | url }}" alt="" width="1280" height="720"></picture>
+                            <span class="ep-play"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.5v13l11-6.5z"/></svg><span class="ep-play-k">Play the conversation</span><span class="ep-play-at" hidden></span></span>
+                        </a>
+                        {%- else %}
+                        <div class="ep-poster ep-poster--soon">
+                            <picture><source srcset="{{ '/img/2026/12/ai-verification-and-proofs.webp' | url }}" type="image/webp"><img src="{{ image | url }}" alt="" width="1280" height="720"></picture>
+                            <span class="ep-play ep-play--soon"><span class="ep-play-k">The video will appear here once it is on YouTube</span></span>
+                        </div>
+                        {%- endif %}
+                    </div>
+                </div>
+                <div class="ep-scale" aria-hidden="true">
+                    <div class="ep-scale-bar">
+                        {%- for c in ep.chapters %}<span class="ep-scale-seg" data-t="{{ c.start }}" style="flex-grow: {{ c.end - c.start }}" title="{{ c.letter }}. {{ c.title }}"><i>{{ c.letter }}</i></span>{% endfor -%}
+                        <span class="ep-head-mark" hidden></span>
+                    </div>
+                    <p class="ep-scale-k"><span>Chapters on a scale of time</span><span class="ep-now" hidden></span></p>
+                </div>
+                <nav class="ep-chapters" id="ep-chapters" aria-labelledby="ep-chapters-h">
+                    <h2 class="ep-side-h" id="ep-chapters-h"><span>Chapters</span><span class="ep-side-u">at</span></h2>
+                    <ol class="ep-ch-list">
+                        {%- for c in ep.chapters %}
+                        <li><a href="{% if watch %}{{ watch }}&amp;t={{ c.start }}s{% elif c.hasText %}#{{ c.id }}{% else %}#ep-player{% endif %}" data-t="{{ c.start }}" data-ch="{{ loop.index0 }}"{% if c.hasText %} data-target="{{ c.id }}"{% endif %}><span class="ep-ch-l">{{ c.letter }}</span><span class="ep-ch-t">{{ c.title }}</span><span class="ep-ch-z">{{ c.clock }}</span></a></li>
+                        {%- endfor %}
+                    </ol>
+                </nav>
+            </div>
+
+            <div class="ep-text">
+                <div class="prose ep-lede">
+                    <p class="ep-hook">You ask for a function that doubles its input. The code triples it, and the proof passes. How could that happen?</p>
+                    <p>I sat down with Lucas Cordeiro and Jesse Alama to talk about what happens when AI writes code, proposes fixes and helps prove the results. Lucas walks through using ESBMC to check changes to ESBMC itself. Jesse explains what the flood of new proofs means for Lean and Mathlib. We also ask how to tell what students have learned when everyone can use an AI tutor.</p>
+                </div>
+
+                <section class="ep-transcript" id="transcript" aria-labelledby="transcript-h">
+                    <div class="ep-tools">
+                        <h2 class="ep-tr-h" id="transcript-h">Transcript</h2>
+                        <div class="ep-search" role="search" hidden>
+                            <label class="ep-search-k" for="ep-q">Search the transcript</label>
+                            <div class="ep-search-row">
+                                <input id="ep-q" type="search" autocomplete="off" spellcheck="false" placeholder="Lean, Mathlib, specification&hellip;" aria-describedby="ep-count">
+                                <button type="button" class="ep-btn" data-step="-1" aria-label="Previous match" disabled>&uarr;</button>
+                                <button type="button" class="ep-btn" data-step="1" aria-label="Next match" disabled>&darr;</button>
+                            </div>
+                            <div class="ep-search-meta">
+                                <span id="ep-count" class="ep-count" aria-live="polite"></span>
+                                <label class="ep-only"><input type="checkbox" id="ep-only"> Only matching paragraphs</label>
+                            </div>
+                        </div>
+                        <button type="button" class="ep-follow" aria-pressed="true" hidden>Follow the video</button>
+                    </div>
+                    <p class="ep-note">Edited for clarity. Repetitions and some interjections have been omitted. Times refer to the video, including its opening titles.</p>
+                    <div class="ep-body">
+                        {%- for c in ep.chapters %}{% if c.hasText %}
+                        <h3 class="ep-ch" id="{{ c.id }}" data-ch="{{ loop.index0 }}"><span class="ep-ch-l">{{ c.letter }}</span><span class="ep-ch-t">{{ c.title }}</span></h3>
+                        {%- set ci = loop.index0 %}
+                        {%- for p in ep.paragraphs %}{% if p.ch == ci %}
+                        <div class="ep-p" id="{{ p.id }}" data-t="{{ p.t }}">
+                            <p class="ep-who"><span class="ep-name">{{ p.speaker }}</span> <a class="ep-time" href="{% if watch %}{{ watch }}&amp;t={{ p.t | int }}s{% else %}#{{ p.id }}{% endif %}" data-t="{{ p.t }}">{{ p.clock }}</a></p>
+                            <p class="ep-said">{% for s in p.segs %}<span class="ep-s" data-t="{{ s.t }}">{{ s.text | escape }}</span>{% if not loop.last %} {% endif %}{% endfor %}</p>
+                        </div>
+                        {%- endif %}{% endfor %}
+                        {%- endif %}{% endfor %}
+                    </div>
+                </section>
+
+                <section class="ep-reading" aria-labelledby="reading-h">
+                    <h2 class="ep-side-h" id="reading-h"><span>Further reading</span></h2>
+                    <ul>
+                        {%- for r in reading %}
+                        <li><a href="{{ r.url }}" rel="noopener">{{ r.title }}</a> <span class="ep-domain">{{ r.url | domain }}</span></li>
+                        {%- endfor %}
+                    </ul>
+                </section>
+            </div>
+        </div>
+        <button type="button" class="ep-resume" hidden>Back to the current moment</button>
+    </main>
+    {% include "footer.njk" %}
+</div>
+<script src="{{ '/js/episode.js' | bust | url }}" defer></script>
+</body>
+</html>

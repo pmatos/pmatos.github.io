@@ -3897,3 +3897,865 @@ html.dark .fig--line img {
 .rf-src time {
   font-variant-numeric: lining-nums tabular-nums;
 }
+
+
+/* ---------- Episode: a recorded conversation, its chapters and transcript --
+   The series mark is the thumbnail's: a staff of hairlines with a copper
+   voice running through it. The player sits on the left of wide plates
+   with the chapters under it; the transcript is set to the measure on the
+   right and follows playback (js/episode.js). */
+:root {
+  --copper: #a5531d;
+}
+
+html.dark {
+  --copper: #d98d57;
+}
+
+.ep {
+  padding-bottom: 4rem;
+}
+
+.ep-head {
+  padding: 2.4rem 0 1.2rem;
+  text-align: center;
+}
+
+.ep-series {
+  display: grid;
+  grid-template-columns: minmax(2rem, 1fr) auto minmax(2rem, 1fr);
+  align-items: center;
+  gap: 1.1rem;
+  margin: 0 0 1.4rem;
+}
+
+.ep-series-name {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  font-family: var(--f-mono);
+  font-size: 0.86rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent-ink);
+}
+
+.ep-mark {
+  display: block;
+  width: 28px;
+  height: 28px;
+  border-radius: 6px;
+}
+
+.ep-staff svg {
+  display: block;
+  width: 100%;
+  height: 2.2rem;
+  overflow: visible;
+}
+
+.ep-staff-lines {
+  stroke: var(--hair);
+  stroke-width: 1;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.ep-staff-voice {
+  stroke: var(--copper);
+  stroke-width: 2;
+  fill: none;
+  vector-effect: non-scaling-stroke;
+}
+
+.ep-node {
+  fill: var(--paper);
+  stroke: var(--copper);
+  stroke-width: 1.6;
+  vector-effect: non-scaling-stroke;
+}
+
+.ep-node--ink {
+  fill: var(--accent);
+  stroke: var(--accent);
+}
+
+.ep-title {
+  margin: 0;
+  font-family: var(--f-text);
+  font-weight: 500;
+  font-size: clamp(2.6rem, 7vw, 5rem);
+  line-height: 1.04;
+  color: var(--ink);
+  text-wrap: balance;
+}
+
+.ep-title em {
+  color: var(--accent);
+  font-weight: 400;
+}
+
+.ep-credit {
+  max-width: 46rem;
+  margin: 1.1rem auto 0;
+  font-size: clamp(1.2rem, 2.4vw, 1.5rem);
+  line-height: 1.35;
+  text-wrap: balance;
+}
+
+.ep-credit em {
+  color: var(--accent);
+}
+
+.ep-head::after {
+  content: "";
+  display: block;
+  width: min(36rem, 80%);
+  height: 1px;
+  margin: 1.6rem auto 0;
+  background: var(--rule);
+  box-shadow: none;
+}
+
+.ep-strip {
+  max-width: 46rem;
+  margin: 1.8rem auto 0;
+  text-align: left;
+}
+
+.ep-strip dd .tb-sub a {
+  color: var(--accent);
+}
+
+.ep-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 2.4rem;
+  max-width: 46rem;
+  margin: 1.2rem auto 0;
+}
+
+.ep-text {
+  max-width: var(--measure);
+  width: 100%;
+  margin: 0 auto;
+}
+
+/* The screen keeps a 16:9 frame before and after the player loads. */
+.ep-screen {
+  position: relative;
+  z-index: 3;
+  background: var(--paper);
+}
+
+.ep-player {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  border: 1px solid var(--ink);
+  outline: 1px solid var(--rule);
+  outline-offset: 3px;
+  margin: 4px;
+  background: #0d2034;
+  overflow: hidden;
+}
+
+.ep-player iframe,
+.ep-player > div {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  border: 0;
+}
+
+.ep-poster {
+  position: absolute;
+  inset: 0;
+  display: block;
+  color: inherit;
+  text-decoration: none;
+}
+
+.ep-poster img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.ep-play {
+  position: absolute;
+  left: 50%;
+  bottom: 7%;
+  transform: translateX(-50%);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.55rem;
+  padding: 0.45rem 1.1rem 0.45rem 0.75rem;
+  border-radius: 999px;
+  background: #13304a;
+  color: #f4eddc;
+  font-family: var(--f-mono);
+  font-size: 0.8rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  box-shadow: 0 2px 10px rgba(13, 32, 52, 0.25);
+  transition: background-color 0.15s ease;
+}
+
+.ep-play svg {
+  width: 1.3rem;
+  height: 1.3rem;
+  fill: #e3a06c;
+}
+
+.ep-play-at {
+  color: #e3c9a6;
+}
+
+.ep-poster:hover .ep-play,
+.ep-poster:focus-visible .ep-play {
+  background: var(--copper);
+}
+
+.ep-poster:hover .ep-play svg,
+.ep-poster:focus-visible .ep-play svg {
+  fill: #f4eddc;
+}
+
+.ep-poster:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: -4px;
+}
+
+.ep-play--soon {
+  padding-left: 1.1rem;
+  white-space: normal;
+  text-align: center;
+  max-width: 85%;
+}
+
+.ep-fail {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  margin: 0;
+  padding: 1rem;
+  text-align: center;
+  color: #f4eddc;
+}
+
+.ep-fail a {
+  color: #e3c9a6;
+}
+
+/* Chapters on a scale of time: the reading scale of a post, cut at each
+   chapter instead of each minute. */
+.ep-scale {
+  margin: 1.2rem 4px 0;
+}
+
+.ep-scale .ep-scale-bar {
+  position: relative;
+  display: flex;
+  height: 6px;
+  border-top: 1px solid var(--ink);
+  border-bottom: 1px solid var(--ink);
+  margin-bottom: 1.35rem;
+}
+
+.ep-scale-seg {
+  position: relative;
+  flex: 1 1 0;
+  min-width: 3px;
+  border-left: 1px solid var(--ink);
+  cursor: pointer;
+}
+
+.ep-scale-seg:last-of-type {
+  border-right: 1px solid var(--ink);
+}
+
+.ep-scale-seg:nth-child(odd) {
+  background: var(--ink-2);
+}
+
+.ep-scale-seg:hover,
+.ep-scale-seg.is-now {
+  background: var(--accent);
+}
+
+.ep-scale-seg::before {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 100%;
+  height: 4px;
+  border-left: 1px solid var(--ink);
+}
+
+.ep-scale-seg i {
+  position: absolute;
+  top: calc(100% + 0.45rem);
+  left: 50%;
+  transform: translateX(-50%);
+  font-family: var(--f-sc);
+  font-weight: 700;
+  font-style: normal;
+  font-size: 0.78rem;
+  line-height: 1;
+  color: var(--ink-3);
+}
+
+.ep-scale-seg.is-now i {
+  color: var(--accent);
+}
+
+/* Chapters too short to letter on the scale. */
+.ep-scale-seg:first-child i,
+.ep-scale-seg:nth-last-child(2) i {
+  display: none;
+}
+
+.ep-head-mark {
+  position: absolute;
+  top: -6px;
+  bottom: -6px;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--copper);
+  pointer-events: none;
+}
+
+.ep-head-mark::before {
+  content: "";
+  position: absolute;
+  top: -5px;
+  left: -3px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--copper);
+}
+
+.ep-scale-k {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin: 0;
+  font-style: italic;
+  font-size: 0.86rem;
+  line-height: 1.2;
+  color: var(--ink-3);
+}
+
+.ep-now {
+  font-style: normal;
+  font-variant-numeric: lining-nums tabular-nums;
+  color: var(--ink-2);
+}
+
+.ep-side-h {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  margin: 0 0 0.4rem;
+  padding-bottom: 0.35rem;
+  border-bottom: 1.5px solid var(--ink);
+  font-family: var(--f-sc);
+  font-weight: 700;
+  font-size: 0.98rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+}
+
+.ep-side-u {
+  font-family: var(--f-text);
+  font-style: italic;
+  font-weight: 400;
+  font-size: 0.85rem;
+  letter-spacing: 0;
+  color: var(--ink-3);
+}
+
+.ep-chapters {
+  margin: 1.6rem 4px 0;
+}
+
+.ep-ch-list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ep-ch-list li {
+  border-bottom: 1px solid var(--hair);
+}
+
+.ep-ch-list a {
+  display: grid;
+  grid-template-columns: 1.3rem minmax(0, 1fr) auto;
+  gap: 0 0.6rem;
+  align-items: baseline;
+  padding: 0.34rem 0.4rem 0.34rem 0.6rem;
+  font-size: 1rem;
+  line-height: 1.3;
+  color: var(--ink-2);
+  text-decoration: none;
+}
+
+.ep-ch-t {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 40%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.18em;
+}
+
+.ep-ch-list a:hover .ep-ch-t,
+.ep-ch-list a:focus-visible .ep-ch-t {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.ep-ch-list a[aria-current] {
+  color: var(--ink);
+  box-shadow: inset 2px 0 0 var(--copper);
+  background: var(--wash);
+}
+
+.ep-ch-list a[aria-current] .ep-ch-t {
+  color: var(--accent);
+  text-decoration-color: var(--accent);
+}
+
+.ep-ch-l {
+  font-family: var(--f-sc);
+  font-weight: 700;
+  color: var(--accent);
+}
+
+.ep-ch-z {
+  font-size: 0.9rem;
+  color: var(--ink-3);
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ep-lede .ep-hook {
+  font-size: 1.3rem;
+  line-height: 1.45;
+  font-style: italic;
+  color: var(--ink-2);
+}
+
+/* ---------- The transcript ---------- */
+.ep-transcript {
+  margin-top: 2.4rem;
+}
+
+.ep-tools {
+  position: sticky;
+  top: 0;
+  z-index: 2;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  gap: 0.6rem 1rem;
+  padding: 0.7rem 0 0.6rem;
+  background: var(--paper);
+  border-bottom: 1.5px solid var(--ink);
+}
+
+.ep-tr-h {
+  flex: 1 0 100%;
+  margin: 0;
+  font-family: var(--f-sc);
+  font-weight: 700;
+  font-size: 1.35rem;
+  letter-spacing: 0.05em;
+  line-height: 1.1;
+}
+
+.ep-search {
+  flex: 1 1 16rem;
+  min-width: 0;
+}
+
+.ep-search-k {
+  display: block;
+  margin-bottom: 0.2rem;
+  font-family: var(--f-sc);
+  font-weight: 600;
+  font-size: 0.88rem;
+  letter-spacing: 0.06em;
+  color: var(--ink-3);
+}
+
+.ep-search-row {
+  display: flex;
+  gap: 0.3rem;
+}
+
+.ep-search input[type="search"] {
+  flex: 1;
+  min-width: 0;
+  padding: 0.3rem 0.55rem;
+  border: 1px solid var(--rule);
+  border-radius: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  font-size: 1.02rem;
+}
+
+.ep-search input[type="search"]:focus-visible,
+.ep-btn:focus-visible,
+.ep-follow:focus-visible,
+.ep-resume:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 1px;
+}
+
+.ep-btn {
+  min-width: 2.2rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+  font: inherit;
+  cursor: pointer;
+}
+
+.ep-btn:disabled {
+  color: var(--ink-3);
+  opacity: 0.5;
+  cursor: default;
+}
+
+.ep-btn:not(:disabled):hover {
+  background: var(--wash);
+}
+
+.ep-search-meta {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.2rem 1rem;
+  min-height: 1.4rem;
+  margin-top: 0.25rem;
+  font-size: 0.92rem;
+  color: var(--ink-3);
+}
+
+.ep-count {
+  font-variant-numeric: lining-nums tabular-nums;
+}
+
+.ep-only {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  cursor: pointer;
+}
+
+.ep-only input {
+  accent-color: var(--accent);
+}
+
+.ep-follow {
+  padding: 0.3rem 0.7rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink-2);
+  font-family: var(--f-sc);
+  font-weight: 600;
+  font-size: 0.9rem;
+  letter-spacing: 0.05em;
+  cursor: pointer;
+}
+
+.ep-follow[aria-pressed="true"] {
+  border-color: var(--accent);
+  background: var(--wash);
+  color: var(--accent-ink);
+}
+
+.ep-follow::before {
+  content: "";
+  display: inline-block;
+  width: 0.5rem;
+  height: 0.5rem;
+  margin-right: 0.45rem;
+  border-radius: 50%;
+  border: 1px solid currentColor;
+  vertical-align: 0.05em;
+}
+
+.ep-follow[aria-pressed="true"]::before {
+  background: var(--copper);
+  border-color: var(--copper);
+}
+
+.ep-note {
+  margin: 1rem 0 0;
+  font-style: italic;
+  font-size: 0.98rem;
+  line-height: 1.45;
+  color: var(--ink-3);
+}
+
+.ep-ch {
+  display: grid;
+  grid-template-columns: 1.6rem minmax(0, 1fr);
+  align-items: baseline;
+  margin: 2.6rem 0 1rem;
+  padding-bottom: 0.3rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--f-text);
+  font-weight: 500;
+  font-size: 1.4rem;
+  line-height: 1.25;
+  scroll-margin-top: 9rem;
+}
+
+.ep-ch .ep-ch-l {
+  font-size: 1.2rem;
+}
+
+.ep-ch .ep-ch-t {
+  text-decoration: none;
+}
+
+.ep-p {
+  position: relative;
+  margin: 0 0 1.15rem;
+  scroll-margin-top: 9rem;
+}
+
+.ep-who {
+  display: flex;
+  align-items: baseline;
+  gap: 0.6rem;
+  margin: 0 0 0.1rem;
+  line-height: 1.3;
+}
+
+.ep-name {
+  font-family: var(--f-sc);
+  font-weight: 600;
+  font-size: 1rem;
+  letter-spacing: 0.05em;
+  color: var(--ink-2);
+}
+
+.ep-time {
+  font-family: var(--f-mono);
+  font-size: 0.78rem;
+  color: var(--ink-3);
+  text-decoration: none;
+  font-variant-numeric: tabular-nums;
+}
+
+.ep-time:hover,
+.ep-time:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.ep-said {
+  margin: 0;
+  text-wrap: pretty;
+  hanging-punctuation: first;
+}
+
+.ep-seekable .ep-s {
+  cursor: pointer;
+}
+
+.ep-seekable .ep-s:hover {
+  text-decoration: underline;
+  text-decoration-color: color-mix(in srgb, var(--accent) 45%, transparent);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+/* The paragraph and the line being spoken. */
+.ep-p.is-now::before {
+  content: "";
+  position: absolute;
+  left: -0.9rem;
+  top: 0.2rem;
+  bottom: 0.2rem;
+  width: 2px;
+  background: var(--copper);
+}
+
+.ep-p.is-now .ep-name {
+  color: var(--ink);
+}
+
+.ep-p.is-now .ep-time {
+  color: var(--copper);
+}
+
+.ep-s.is-now {
+  background: var(--wash);
+  box-shadow: 0 0 0 2px var(--wash);
+  color: var(--ink);
+}
+
+.ep-hit {
+  background: color-mix(in srgb, var(--copper) 24%, transparent);
+  color: inherit;
+  border-radius: 2px;
+}
+
+.ep-hit.is-cur,
+.ep-said.is-cur {
+  outline: 2px solid var(--copper);
+  outline-offset: 1px;
+}
+
+.ep-filtered .ep-p:not(.is-hit),
+.ep-filtered .ep-ch {
+  display: none;
+}
+
+.ep-reading {
+  margin-top: 3rem;
+}
+
+.ep-reading ul {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.ep-reading li {
+  padding: 0.4rem 0;
+  border-bottom: 1px solid var(--hair);
+  line-height: 1.35;
+}
+
+.ep-reading a {
+  color: var(--accent);
+}
+
+.ep-domain {
+  display: block;
+  font-family: var(--f-mono);
+  font-size: 0.75rem;
+  color: var(--ink-3);
+}
+
+.ep-resume {
+  position: fixed;
+  z-index: 20;
+  right: calc(var(--edge) + 1rem);
+  bottom: calc(var(--edge) + 1rem);
+  padding: 0.5rem 1rem;
+  border: 1px solid var(--accent-ink);
+  border-radius: 999px;
+  background: var(--accent);
+  color: var(--paper);
+  font-family: var(--f-sc);
+  font-weight: 600;
+  font-size: 0.95rem;
+  letter-spacing: 0.04em;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.18);
+  cursor: pointer;
+}
+
+.ep-resume[hidden],
+.ep-follow[hidden],
+.ep-search[hidden] {
+  display: none;
+}
+
+/* Narrow plates: the playing video stays at the top of the screen. */
+@media (max-width: 63.99rem) {
+  .ep-live .ep-screen {
+    position: sticky;
+    top: 0;
+    margin: 0 calc(-1 * var(--pad) + 8px);
+    padding: 0 calc(var(--pad) - 8px) 0.3rem;
+    box-shadow: 0 1px 0 var(--hair);
+  }
+
+  .ep-live .ep-tools {
+    position: static;
+  }
+}
+
+/* Wide plates: the player and chapters stay beside the transcript. */
+@media (min-width: 64rem) {
+  .ep-grid {
+    grid-template-columns: minmax(0, 1fr) minmax(0, var(--measure));
+    gap: 3.5rem;
+    max-width: none;
+    align-items: start;
+  }
+
+  .ep-stage {
+    position: sticky;
+    top: 1.2rem;
+    display: flex;
+    flex-direction: column;
+    max-height: calc(100vh - 2.4rem);
+  }
+
+  .ep-chapters {
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+  }
+
+  .ep-ch-list {
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scrollbar-width: thin;
+    padding-right: 0.4rem;
+  }
+
+  .ep-text {
+    margin: 0;
+  }
+
+  .ep-lede {
+    margin-top: -0.2rem;
+  }
+}
+
+@media (max-width: 39.99rem) {
+  .ep-series {
+    grid-template-columns: 1fr;
+  }
+
+  .ep-staff {
+    display: none;
+  }
+
+  .ep-strip dd {
+    white-space: normal;
+  }
+
+  .ep-play {
+    font-size: 0.7rem;
+  }
+
+  .ep-p.is-now::before {
+    left: -0.6rem;
+  }
+}
+
+@media print {
+  .ep-stage,
+  .ep-tools,
+  .ep-resume {
+    display: none;
+  }
+
+  .ep-grid {
+    display: block;
+  }
+}

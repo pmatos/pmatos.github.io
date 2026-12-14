@@ -1,0 +1,4316 @@
+1
+00:00:00,000 --> 00:00:02,800
+[Instrumental theme]
+
+2
+00:00:12,000 --> 00:00:15,404
+First of all, thank you
+very much for coming.
+
+3
+00:00:15,429 --> 00:00:19,313
+I want to start just
+with a brief round of introductions.
+
+4
+00:00:19,338 --> 00:00:21,669
+Mine is going to be very brief.
+
+5
+00:00:21,694 --> 00:00:25,245
+I am currently a compiler
+engineer at Igalia.
+
+6
+00:00:25,270 --> 00:00:30,552
+I've been extremely interested
+in agentic AI, agentic coding,
+
+7
+00:00:30,577 --> 00:00:36,300
+what you can do with these tools,
+not just for software engineering but
+
+8
+00:00:36,325 --> 00:00:42,888
+also software verification
+and even personal uses of AI.
+
+9
+00:00:42,913 --> 00:00:46,884
+The amount of things
+that you can do with them!
+
+10
+00:00:46,909 --> 00:00:49,705
+That's why I'm interested
+in talking to you,
+
+11
+00:00:49,730 --> 00:00:51,910
+because you guys are the real experts.
+
+12
+00:00:51,935 --> 00:00:57,429
+If you can introduce yourselves,
+maybe we can start with Lucas. Go ahead.
+
+13
+00:00:57,454 --> 00:01:02,031
+Yeah, good. I'm a professor of computer
+science at the University of Manchester.
+
+14
+00:01:02,056 --> 00:01:08,265
+I lead the Systems and Software
+Security research group here,
+
+15
+00:01:08,290 --> 00:01:13,119
+and I'm also the Director of Business
+Engagement and Innovation.
+
+16
+00:01:13,144 --> 00:01:17,330
+My research here lies
+in the field of program analysis,
+
+17
+00:01:17,355 --> 00:01:21,674
+program synthesis,
+software testing, security.
+
+18
+00:01:21,699 --> 00:01:26,387
+I'm also involved in a few
+research projects related
+
+19
+00:01:26,412 --> 00:01:31,356
+to automated reasoning
+and software verification.
+
+20
+00:01:31,381 --> 00:01:37,174
+I'm also the leading developer of the
+ESBMC tool, which is a software verifier
+
+21
+00:01:37,199 --> 00:01:40,784
+that can handle some industrial
+programming languages,
+
+22
+00:01:40,809 --> 00:01:45,362
+connected to SMT solvers. Now,
+recently, connected to Lean as well.
+
+23
+00:01:45,387 --> 00:01:48,378
+So that's about me.
+
+24
+00:01:48,403 --> 00:01:51,961
+Thank you, Lucas. What about you, Jesse?
+
+25
+00:01:51,986 --> 00:01:56,275
+I'm Jesse. I'm originally
+a compiler engineer at Igalia.
+
+26
+00:01:56,300 --> 00:02:01,732
+There's been some
+reorganization internally there,
+
+27
+00:02:01,757 --> 00:02:06,609
+and now I work on things that are
+more closely related to web languages.
+
+28
+00:02:06,634 --> 00:02:12,513
+Things like TypeScript, JavaScript,
+WebAssembly to some extent.
+
+29
+00:02:12,538 --> 00:02:16,373
+There's some other things out there
+in the ecosystem, like source maps,
+
+30
+00:02:16,398 --> 00:02:21,328
+which is related to a lot of tooling
+in the web languages space.
+
+31
+00:02:21,353 --> 00:02:25,951
+I also have been using Lean
+for quite a long time.
+
+32
+00:02:25,976 --> 00:02:28,760
+I help out with the Mathlib project.
+
+33
+00:02:28,785 --> 00:02:34,222
+I help out with the CSLib,
+a computer science library project.
+
+34
+00:02:34,247 --> 00:02:38,246
+For the last few years I've been
+organizing a Lean conference,
+
+35
+00:02:38,271 --> 00:02:44,496
+a one-day conference hosted
+usually in Berlin, in Germany.
+
+36
+00:02:44,521 --> 00:02:49,796
+The upcoming edition will
+be February 25th, 2027.
+
+37
+00:02:49,821 --> 00:02:55,255
+It's an exciting time for Lean
+and for software engineering.
+
+38
+00:02:55,280 --> 00:02:59,659
+It's really a Wild West frontier
+
+39
+00:02:59,684 --> 00:03:03,649
+mentality.
+
+40
+00:03:03,674 --> 00:03:05,832
+Thank you.
+
+41
+00:03:05,857 --> 00:03:11,611
+This leads us very well into
+where I would like to start.
+
+42
+00:03:11,636 --> 00:03:15,469
+There are two things.
+One happened recently,
+
+43
+00:03:15,494 --> 00:03:20,011
+which was the fourth anniversary
+of the ChatGPT announcement.
+
+44
+00:03:20,036 --> 00:03:26,157
+If you remember, ChatGPT
+was announced November 30th,
+
+45
+00:03:26,182 --> 00:03:31,635
+2022. I remember I started using
+it a couple of weeks later.
+
+46
+00:03:31,660 --> 00:03:35,237
+For some reason I didn't
+pick it up straight away.
+
+47
+00:03:35,262 --> 00:03:38,339
+I think mid-December I started using it.
+
+48
+00:03:38,364 --> 00:03:42,822
+I remember being at a family Christmas
+dinner and talking about this amazing
+
+49
+00:03:42,847 --> 00:03:48,697
+thing that you could talk to and it would
+reply almost as if it was a human.
+
+50
+00:03:48,722 --> 00:03:51,545
+It was great.
+And here we are four years later.
+
+51
+00:03:51,570 --> 00:03:56,758
+The other thing that is going
+to be an anniversary is,
+
+52
+00:03:56,783 --> 00:04:02,505
+I think a lot of people,
+a big percentage of developers,
+
+53
+00:04:02,530 --> 00:04:06,369
+had a large
+
+54
+00:04:06,394 --> 00:04:11,047
+revelation last Christmas season.
+
+55
+00:04:11,072 --> 00:04:15,457
+A lot of people point
+to the release of Opus,
+
+56
+00:04:15,482 --> 00:04:19,060
+if I'm not mistaken it was Opus 4.5,
+
+57
+00:04:19,085 --> 00:04:24,463
+just before or around
+the Christmas season last year.
+
+58
+00:04:24,488 --> 00:04:29,189
+For a lot of people it was the moment
+where AI went from “It can't do any
+
+59
+00:04:29,214 --> 00:04:34,708
+coding, it makes a lot of mistakes”
+to “Okay, this is getting serious now.”
+
+60
+00:04:34,733 --> 00:04:38,894
+We're coming up to this anniversary
+
+61
+00:04:38,919 --> 00:04:42,685
+and I just wanted to ask you,
+
+62
+00:04:42,710 --> 00:04:48,158
+over this past year of 2026,
+
+63
+00:04:48,183 --> 00:04:51,413
+you probably already
+experimented with it before,
+
+64
+00:04:51,438 --> 00:04:56,291
+but this year was the year
+where companies and even people
+
+65
+00:04:56,316 --> 00:05:00,388
+who have never done any coding started
+using it for all sorts of things.
+
+66
+00:05:00,413 --> 00:05:06,641
+How did work change, both for you, Lucas,
+
+67
+00:05:06,666 --> 00:05:13,085
+in academia and teaching, but also
+Jesse, doing formal verification?
+
+68
+00:05:13,110 --> 00:05:17,858
+Jesse, what's your take on this?
+How did things change?
+
+69
+00:05:17,883 --> 00:05:23,004
+What is most exciting
+for you at the moment?
+
+70
+00:05:23,029 --> 00:05:27,983
+I can talk about things
+a little bit on the Lean side.
+
+71
+00:05:28,008 --> 00:05:31,295
+On the software engineering side,
+
+72
+00:05:31,320 --> 00:05:34,255
+I think my story is perhaps
+a bit similar to yours.
+
+73
+00:05:34,280 --> 00:05:38,600
+I remember the ChatGPT announcement,
+but also similar to you,
+
+74
+00:05:38,625 --> 00:05:41,733
+I didn't immediately pick it up.
+
+75
+00:05:41,758 --> 00:05:47,743
+I remember some internal chats
+at Igalia around that time.
+
+76
+00:05:47,768 --> 00:05:53,570
+People were really excited
+and somehow I didn't really get excited.
+
+77
+00:05:53,595 --> 00:05:56,933
+I didn't try it. I didn't log in.
+I didn't sign up for an account.
+
+78
+00:05:56,958 --> 00:05:59,348
+Not because of any skepticism,
+but more like,
+
+79
+00:05:59,373 --> 00:06:03,726
+this was the first time people were doing
+these things. It sounds like a game.
+
+80
+00:06:03,751 --> 00:06:09,608
+Everyone's so excited. It's like a new
+video game to play or a new chatbot.
+
+81
+00:06:09,633 --> 00:06:14,736
+Initially I didn't consider it
+as a tool for engineering.
+
+82
+00:06:14,761 --> 00:06:20,978
+It was more like a funny website, like
+a meme website or something like that.
+
+83
+00:06:21,003 --> 00:06:27,599
+Looking back in hindsight, that's perhaps
+a bit embarrassing, but I've grown up.
+
+84
+00:06:27,624 --> 00:06:30,842
+I think people have been using these tools
+
+85
+00:06:30,867 --> 00:06:34,613
+to different degrees for some time now.
+
+86
+00:06:34,638 --> 00:06:39,002
+Looking back at some of the people
+who were very early in the AI space,
+
+87
+00:06:39,027 --> 00:06:44,465
+people were getting some traction
+out of ChatGPT 3.5 right away.
+
+88
+00:06:44,490 --> 00:06:47,858
+I remember listening
+to a talk by, I think,
+
+89
+00:06:47,883 --> 00:06:51,004
+Steve Yegge, one of the guys
+who's in this space.
+
+90
+00:06:51,029 --> 00:06:56,248
+He said, “I was amazed to see
+that I could generate Emacs Lisp
+
+91
+00:06:56,273 --> 00:07:02,079
+using ChatGPT 3.5.”
+
+92
+00:07:02,104 --> 00:07:07,280
+We look back at these tools and they're
+very primitive, looking at them today.
+
+93
+00:07:07,305 --> 00:07:12,382
+But even then I think we could see there's
+a little bit of something different
+
+94
+00:07:12,407 --> 00:07:17,002
+going on. There's probably
+a reason why they announced GPT-3.5
+
+95
+00:07:17,027 --> 00:07:20,383
+but not 3.4 and not 3.3, right?
+
+96
+00:07:20,408 --> 00:07:23,831
+There's something special going on there.
+
+97
+00:07:23,856 --> 00:07:30,016
+Looking at the Lean space,
+especially in the Mathlib Initiative,
+
+98
+00:07:30,041 --> 00:07:36,833
+the Mathlib project,
+last year was around this time
+
+99
+00:07:36,858 --> 00:07:41,173
+when the commitment went vertical,
+
+100
+00:07:41,198 --> 00:07:46,409
+or nearly vertical.
+
+101
+00:07:46,434 --> 00:07:51,384
+Before that time there were a number
+of people who were using AI tools to help
+
+102
+00:07:51,409 --> 00:07:56,865
+with writing Lean and doing
+traditional mathematics stuff.
+
+103
+00:07:56,890 --> 00:08:00,445
+But as you say, the tools
+weren't necessarily the best.
+
+104
+00:08:00,470 --> 00:08:05,633
+They required quite a lot of hand-holding.
+You needed to be a very patient,
+
+105
+00:08:05,658 --> 00:08:11,053
+very dedicated user to get high-quality
+output out of these things.
+
+106
+00:08:11,078 --> 00:08:16,597
+But then as the models got better
+and better, straightforward users,
+
+107
+00:08:16,622 --> 00:08:22,392
+people who are not necessarily trained
+in these AI tools, could get very
+
+108
+00:08:22,417 --> 00:08:28,725
+high-quality results starting
+around this time last year.
+
+109
+00:08:28,750 --> 00:08:33,809
+The Mathlib folks were under pressure.
+
+110
+00:08:33,834 --> 00:08:38,073
+They have an immense
+number of PRs to review.
+
+111
+00:08:38,098 --> 00:08:41,701
+The Mathlib project is a bit unusual.
+
+112
+00:08:41,726 --> 00:08:48,479
+That's all just human mathematicians,
+and very good mathematicians.
+
+113
+00:08:48,504 --> 00:08:50,659
+They just don't have all that much time.
+
+114
+00:08:50,684 --> 00:08:54,542
+They're obviously teaching
+or they have other things going on.
+
+115
+00:08:54,567 --> 00:08:59,049
+At the same time other folks
+could see what was coming.
+
+116
+00:08:59,074 --> 00:09:03,487
+There was some philanthropic organization,
+Renaissance Philanthropy,
+
+117
+00:09:03,512 --> 00:09:08,436
+that started funding Mathlib contributors
+
+118
+00:09:08,461 --> 00:09:13,407
+and Mathlib reviewers because they could
+see that Mathlib is very important.
+
+119
+00:09:13,432 --> 00:09:19,887
+It's important that it grows, but we just
+cannot manage the flood of incoming stuff.
+
+120
+00:09:19,912 --> 00:09:22,249
+And not to say that it's all junk.
+
+121
+00:09:22,274 --> 00:09:26,808
+It's good stuff, but we just
+can't review it, right?
+
+122
+00:09:26,833 --> 00:09:30,589
+I think we talk a lot about spam
+and junk and stuff like that,
+
+123
+00:09:30,614 --> 00:09:34,570
+and that's obviously true,
+but there's also a flood of great stuff.
+
+124
+00:09:34,595 --> 00:09:38,974
+You hinted at some of these landmark
+achievements that are going on daily
+
+125
+00:09:38,999 --> 00:09:45,787
+or weekly at this point, but that's
+been going on for a little while now.
+
+126
+00:09:45,812 --> 00:09:49,232
+On a smaller scale, right?
+Maybe not landmark results,
+
+127
+00:09:49,257 --> 00:09:54,320
+but lots of really great progress
+going on, and it's just too much.
+
+128
+00:09:54,345 --> 00:09:57,609
+I can see that some players
+have stepped up in this space
+
+129
+00:09:57,634 --> 00:10:01,139
+and put money on the table to try
+to pay for people to review
+
+130
+00:10:01,164 --> 00:10:05,388
+and keep up the high quality standards.
+
+131
+00:10:05,413 --> 00:10:08,002
+It's an amazing time.
+
+132
+00:10:08,027 --> 00:10:13,464
+It was really about a year ago that things
+really blew up also on the Lean side.
+
+133
+00:10:13,489 --> 00:10:18,683
+That's amazing. There's so many cool
+things happening on a daily basis.
+
+134
+00:10:18,708 --> 00:10:23,677
+I log in and something else changed.
+When I prepared the agenda for this talk,
+
+135
+00:10:23,702 --> 00:10:29,481
+I was going to mention, of course,
+the huge breakthrough of having,
+
+136
+00:10:29,506 --> 00:10:33,892
+I think, this Anthropic
+mathematician, Levent Alpöge,
+
+137
+00:10:33,917 --> 00:10:38,960
+I hope I say his name correctly,
+proving the Riemann hypothesis.
+
+138
+00:10:38,985 --> 00:10:41,732
+I thought, well, that's going
+to be the big thing.
+
+139
+00:10:41,757 --> 00:10:47,050
+Yesterday I noticed that he put out
+a couple of more proofs for huge problems
+
+140
+00:10:47,075 --> 00:10:51,848
+in number theory, like the abc
+conjecture and a couple of others.
+
+141
+00:10:51,873 --> 00:10:55,497
+It's impossible to prepare an agenda
+for something related to AI
+
+142
+00:10:55,522 --> 00:10:59,859
+or Lean these days that's
+going to be actually up
+
+143
+00:10:59,884 --> 00:11:04,446
+to date by the time you need
+to use it. That's incredible.
+
+144
+00:11:04,471 --> 00:11:09,975
+One of the things since
+the early beginnings of
+
+145
+00:11:10,000 --> 00:11:16,130
+ChatGPT was the impact
+this might have on education.
+
+146
+00:11:16,155 --> 00:11:22,301
+Not just broader education
+in terms of university
+
+147
+00:11:22,326 --> 00:11:28,003
+and maybe high schools, and of course
+other levels, but also the way
+
+148
+00:11:28,028 --> 00:11:33,927
+we can help our children get
+better and improve and learn.
+
+149
+00:11:33,952 --> 00:11:38,062
+I'm very curious to see what Lucas has
+to say about this with regard to
+
+150
+00:11:38,088 --> 00:11:43,265
+how his work changed, but also
+if you can already see a change
+
+151
+00:11:43,290 --> 00:11:46,613
+in how you teach and
+how the students learn.
+
+152
+00:11:46,638 --> 00:11:52,174
+Because I bet the students are using
+these tools all the time, right?
+
+153
+00:11:52,199 --> 00:11:58,363
+Maybe I can start in that field
+looking from the research perspective.
+
+154
+00:11:58,388 --> 00:12:04,693
+As you said, that was November 2022.
+
+155
+00:12:04,718 --> 00:12:08,225
+I remember that I had a research
+collaboration with TII,
+
+156
+00:12:08,250 --> 00:12:11,868
+the Technology Innovation
+Institute in Abu Dhabi.
+
+157
+00:12:11,893 --> 00:12:16,375
+They were also developing
+a language model.
+
+158
+00:12:16,400 --> 00:12:22,956
+With that launch of ChatGPT
+in 2022, we started
+
+159
+00:12:22,981 --> 00:12:29,141
+looking at the integration
+of formal verification with LLMs.
+
+160
+00:12:29,166 --> 00:12:33,121
+The first piece of research we did was
+
+161
+00:12:33,146 --> 00:12:36,145
+about program repair.
+
+162
+00:12:36,170 --> 00:12:41,242
+There's a paper with the title
+“Self-Healing Software”
+
+163
+00:12:41,267 --> 00:12:45,912
+that we put on arXiv in May 2023.
+
+164
+00:12:45,937 --> 00:12:48,944
+The paper has already
+more than 200 citations.
+
+165
+00:12:48,969 --> 00:12:54,066
+We started looking at
+how we can get a broken program and
+
+166
+00:12:54,091 --> 00:13:00,179
+then ask it to produce a patch,
+and then let's verify that patch.
+
+167
+00:13:00,204 --> 00:13:05,808
+I remember the outcome was quite bad
+because most of the patches
+
+168
+00:13:05,833 --> 00:13:11,671
+that ChatGPT used
+to produce couldn't compile.
+
+169
+00:13:11,696 --> 00:13:15,242
+But then you used to get
+feedback from the verifier.
+
+170
+00:13:15,267 --> 00:13:17,899
+As you know, it's connected to Clang,
+
+171
+00:13:17,924 --> 00:13:22,525
+and when it doesn't compile you get
+the warnings. All those messages used
+
+172
+00:13:22,550 --> 00:13:28,015
+to help ChatGPT fix the program
+in a loop, right?
+
+173
+00:13:28,040 --> 00:13:31,694
+Then we could check
+and also pass compilation.
+
+174
+00:13:31,719 --> 00:13:35,445
+The next step,
+now let's do the verification.
+
+175
+00:13:35,470 --> 00:13:39,920
+We did a very simple experiment
+to verify the program,
+
+176
+00:13:39,945 --> 00:13:44,325
+for example with a few
+unwindings of the loops.
+
+177
+00:13:44,350 --> 00:13:48,436
+I remember that we put one
+or two unwinds only, and
+
+178
+00:13:48,461 --> 00:13:55,162
+then 67% of the programs could fail,
+for example, for out-of-bounds.
+
+179
+00:13:55,187 --> 00:13:59,379
+I remember that we put some graphs to say,
+what are the most common mistakes
+
+180
+00:13:59,404 --> 00:14:02,953
+that ChatGPT used to make for C programs?
+
+181
+00:14:02,978 --> 00:14:06,155
+Out-of-bounds, arithmetic
+overflow, memory leaks.
+
+182
+00:14:06,180 --> 00:14:11,734
+It was horrible.
+
+183
+00:14:11,759 --> 00:14:16,219
+That was the start in terms of research.
+
+184
+00:14:16,244 --> 00:14:21,751
+From that point our group started working
+quite a lot at the intersection of LLMs
+
+185
+00:14:21,776 --> 00:14:24,665
+and formal verification, on both sides.
+
+186
+00:14:24,690 --> 00:14:28,334
+For example, also using LLMs
+to help scalability
+
+187
+00:14:28,359 --> 00:14:32,727
+in formal verification,
+to produce invariants.
+
+188
+00:14:32,752 --> 00:14:38,301
+Always with that goal that you never
+trust what comes from the LLM, right?
+
+189
+00:14:38,326 --> 00:14:42,150
+Always use the verifier
+to check and then give feedback.
+
+190
+00:14:42,175 --> 00:14:46,412
+We started exploring many
+ideas at that intersection.
+
+191
+00:14:46,437 --> 00:14:50,580
+The research went quite
+well in that field.
+
+192
+00:14:50,605 --> 00:14:54,852
+We managed to get some good
+papers out in the group.
+
+193
+00:14:54,877 --> 00:15:00,713
+Even in terms of my citations, before LLMs
+it used to be like 300 citations per year,
+
+194
+00:15:00,738 --> 00:15:04,287
+400. Now I'm getting 1,600
+
+195
+00:15:04,312 --> 00:15:08,876
+because of those papers on
+LLMs and formal methods.
+
+196
+00:15:08,901 --> 00:15:12,888
+For teaching, that has
+changed quite a lot.
+
+197
+00:15:12,913 --> 00:15:16,147
+In the past, at least here in Manchester,
+
+198
+00:15:16,172 --> 00:15:21,466
+we used to have a balance
+with the coursework, where the students
+
+199
+00:15:21,491 --> 00:15:25,954
+could do the work at home and then submit,
+and then you mark, and the exam.
+
+200
+00:15:25,979 --> 00:15:30,773
+It varies, for example 50/50, 60/40.
+
+201
+00:15:30,798 --> 00:15:33,960
+It was a balance between the exam
+
+202
+00:15:33,985 --> 00:15:38,007
+and also the coursework
+that the students used to do.
+
+203
+00:15:38,032 --> 00:15:40,118
+Nowadays it's changing, right?
+
+204
+00:15:40,143 --> 00:15:44,553
+It's 80% exam and 20% coursework
+
+205
+00:15:44,578 --> 00:15:48,105
+because we know
+that everyone is using LLMs.
+
+206
+00:15:48,130 --> 00:15:52,656
+They're getting better.
+They're getting better, as you have seen,
+
+207
+00:15:52,681 --> 00:15:56,096
+not only in our daily work
+for software engineering,
+
+208
+00:15:56,121 --> 00:16:01,509
+but also to solve the coursework
+that you give to students.
+
+209
+00:16:01,534 --> 00:16:07,651
+So we put 80% for the exam,
+20% for coursework.
+
+210
+00:16:07,676 --> 00:16:10,306
+Sometimes we put some recommendations.
+
+211
+00:16:10,331 --> 00:16:15,930
+“Look, you have to try to do
+it by yourself for your learning.”
+
+212
+00:16:15,955 --> 00:16:21,349
+But it's difficult, right?
+Things are changing quite a lot.
+
+213
+00:16:21,374 --> 00:16:25,633
+We try to find ways
+
+214
+00:16:25,658 --> 00:16:31,554
+that they can use the LLMs in a way
+that can help them to learn as well.
+
+215
+00:16:31,579 --> 00:16:36,605
+We give guidelines on how they
+can use the LLMs and so on.
+
+216
+00:16:36,630 --> 00:16:40,661
+It's a phase that's changing
+the way that you teach,
+
+217
+00:16:40,686 --> 00:16:44,488
+for sure, I would say.
+
+218
+00:16:44,513 --> 00:16:50,830
+Okay, so this 80/20, that means
+this 20% where they have to do…
+
+219
+00:16:50,855 --> 00:16:51,930
+Yeah, coursework.
+
+220
+00:16:51,955 --> 00:16:57,610
+Coursework is basically,
+if they get home and fire up ChatGPT
+
+221
+00:16:57,635 --> 00:17:01,264
+and get it done, they get at least
+those 20% almost for free, right?
+
+222
+00:17:01,289 --> 00:17:05,046
+Or do you have a face-to-face meeting
+
+223
+00:17:05,071 --> 00:17:08,158
+where the student tries to explain
+what happened in those 20%?
+
+224
+00:17:08,183 --> 00:17:11,425
+Yeah, that's the point.
+That's the point that we even discussed.
+
+225
+00:17:11,450 --> 00:17:14,283
+In the past especially,
+I don't know for you guys,
+
+226
+00:17:14,308 --> 00:17:17,744
+but for me in Brazil,
+the cohort is quite small.
+
+227
+00:17:17,769 --> 00:17:21,638
+Our cohorts for engineering,
+computer science,
+
+228
+00:17:21,663 --> 00:17:25,097
+like 40, 50, 60 students.
+
+229
+00:17:25,122 --> 00:17:30,833
+There's a lot of those activities that you
+have face to face with the professor,
+
+230
+00:17:30,858 --> 00:17:37,113
+and then do some seminar or some exam
+that's based on questions one-to-one.
+
+231
+00:17:37,138 --> 00:17:38,557
+You have that contact.
+
+232
+00:17:38,582 --> 00:17:44,161
+But then, for example, here
+in Manchester we have a cohort of 400,
+
+233
+00:17:44,186 --> 00:17:45,581
+500.
+
+234
+00:17:45,606 --> 00:17:51,430
+During COVID I remember
+we had like 600, 700 students.
+
+235
+00:17:51,455 --> 00:17:56,289
+In particular, when I started here
+in the MSc, it was a small cohort.
+
+236
+00:17:56,314 --> 00:18:01,645
+I teach software security in the MSc,
+and when I started here I had like 30,
+
+237
+00:18:01,670 --> 00:18:05,221
+40 students. I used to do something
+like I used to do in Brazil,
+
+238
+00:18:05,246 --> 00:18:08,491
+for example get some seminars
+for the students.
+
+239
+00:18:08,516 --> 00:18:12,185
+“Here are the research papers.
+Work on that research paper.
+
+240
+00:18:12,210 --> 00:18:16,835
+Prepare a presentation. Try to implement
+that approach and the experiments.
+
+241
+00:18:16,860 --> 00:18:21,580
+Try to see whether we can advance what the
+authors have done, and then you present.”
+
+242
+00:18:21,605 --> 00:18:25,092
+You present in front of the class,
+and then you ask questions,
+
+243
+00:18:25,117 --> 00:18:28,750
+have that interaction.
+The students love that kind of activity.
+
+244
+00:18:28,775 --> 00:18:33,676
+I've done this for four or five years, but
+then they increased the number of students
+
+245
+00:18:33,701 --> 00:18:40,513
+and with a hundred it's
+impossible to do that.
+
+246
+00:18:40,538 --> 00:18:45,059
+The type of activity that you
+do face to face is more in labs.
+
+247
+00:18:45,084 --> 00:18:51,784
+You give the lab and then we can interact
+with the student and ask questions.
+
+248
+00:18:51,809 --> 00:18:56,909
+They can have that conversation
+with the academics,
+
+249
+00:18:56,934 --> 00:19:01,983
+including me as the professor of the
+course, but also teaching assistants.
+
+250
+00:19:02,008 --> 00:19:07,163
+So yes, there is, but not that much
+because of the size of the cohort.
+
+251
+00:19:07,188 --> 00:19:09,254
+Of course.
+
+252
+00:19:09,279 --> 00:19:13,092
+That's very interesting.
+One of the things that I wanted
+
+253
+00:19:13,117 --> 00:19:18,737
+to explore a little bit is going a little
+bit deeper into what I mentioned before,
+
+254
+00:19:18,762 --> 00:19:25,133
+how AI is impacting
+mathematics through Lean.
+
+255
+00:19:25,158 --> 00:19:27,624
+How Lean is blowing up.
+
+256
+00:19:27,649 --> 00:19:32,967
+I saw tweets saying, “By 2030,
+Lean is going to be the new Python,
+
+257
+00:19:32,992 --> 00:19:37,008
+where everyone is going
+to be writing Lean.”
+
+258
+00:19:37,033 --> 00:19:41,350
+It doesn't mean that everyone agrees
+with it, but these ideas are starting
+
+259
+00:19:41,375 --> 00:19:47,172
+to materialize because you see
+Lean basically everywhere now.
+
+260
+00:19:47,197 --> 00:19:51,829
+At least in my bubble, everything is Lean,
+
+261
+00:19:51,854 --> 00:19:54,209
+formalized in Lean or proved in Lean.
+
+262
+00:19:54,234 --> 00:19:59,404
+Everyone wants to get into this Lean idea.
+
+263
+00:19:59,429 --> 00:20:05,113
+It's quite mind-blowing
+because in one sense AI
+
+264
+00:20:05,138 --> 00:20:11,629
+first attacked programming, pure coding.
+
+265
+00:20:11,654 --> 00:20:18,463
+People who used to write beautiful,
+highly optimized code to do,
+
+266
+00:20:18,488 --> 00:20:24,652
+I don't know, some numerical
+methods or develop an extremely
+
+267
+00:20:24,677 --> 00:20:30,239
+complex customer relationship
+management system or whatever.
+
+268
+00:20:30,264 --> 00:20:35,375
+There are very complex problems
+in coding that required minute details
+
+269
+00:20:35,400 --> 00:20:37,827
+and a lot of attention to detail.
+
+270
+00:20:37,852 --> 00:20:41,010
+Slowly you started to see
+the LLMs getting better
+
+271
+00:20:41,035 --> 00:20:44,719
+and taking that space.
+
+272
+00:20:44,744 --> 00:20:49,200
+Because Lean almost reduces the problem
+
+273
+00:20:49,225 --> 00:20:55,983
+of proving mathematics to coding, LLMs
+
+274
+00:20:56,008 --> 00:21:02,102
+are really now good at proving
+new conjectures, right?
+
+275
+00:21:02,127 --> 00:21:06,259
+If Lean didn't exist, if you had no way
+
+276
+00:21:06,284 --> 00:21:11,331
+to reduce the problem of mathematics
+
+277
+00:21:11,356 --> 00:21:16,909
+and provability of a theorem
+or conjecture into coding,
+
+278
+00:21:16,934 --> 00:21:20,188
+if you didn't have this syntax
+and this whole system,
+
+279
+00:21:20,213 --> 00:21:22,699
+then you wouldn't be able to attack it.
+
+280
+00:21:22,724 --> 00:21:26,378
+Sometimes I think about anything.
+
+281
+00:21:26,403 --> 00:21:29,220
+If you have a problem
+that you want solved,
+
+282
+00:21:29,245 --> 00:21:33,077
+if you are able to think of a system
+that reduces that problem
+
+283
+00:21:33,102 --> 00:21:37,627
+to coding, you'll be able to attack
+it using LLMs. I don't know, maybe biology
+
+284
+00:21:37,652 --> 00:21:44,043
+or some other complex
+problem of the sciences.
+
+285
+00:21:44,068 --> 00:21:49,427
+We're seeing now that you
+have these humongous problems
+
+286
+00:21:49,452 --> 00:21:54,254
+that for decades nobody managed to solve
+and they're being solved in Lean.
+
+287
+00:21:54,279 --> 00:21:57,929
+You have Mathlib,
+
+288
+00:21:57,954 --> 00:22:04,431
+CSLib trying to formalize different areas.
+
+289
+00:22:04,456 --> 00:22:08,396
+I've seen, from the outside
+of the community,
+
+290
+00:22:08,421 --> 00:22:13,671
+videos of mathematicians mourning almost
+
+291
+00:22:13,696 --> 00:22:20,230
+the death of mathematics as they know it
+and wondering, what is the future here?
+
+292
+00:22:20,255 --> 00:22:25,193
+I just wanted to have a feeling
+for where you stand, Jesse,
+
+293
+00:22:25,218 --> 00:22:31,530
+in how you see these dynamics
+that are changing so fast. If you want
+
+294
+00:22:31,555 --> 00:22:35,400
+to give a perspective of what's
+happening from inside the community.
+
+295
+00:22:35,425 --> 00:22:39,659
+You started the Leaning
+
+296
+00:22:39,684 --> 00:22:43,990
+In workshop two years ago and I assume
+
+297
+00:22:44,015 --> 00:22:49,810
+that it's going to have more
+and more weight within the community.
+
+298
+00:22:49,835 --> 00:22:53,829
+Where do you see this going forward and
+
+299
+00:22:53,854 --> 00:22:58,303
+what is the goal here?
+
+300
+00:22:58,328 --> 00:23:04,253
+It's really crazy because for
+
+301
+00:23:04,278 --> 00:23:10,333
+so long mathematicians have known
+about this formalization stuff.
+
+302
+00:23:10,358 --> 00:23:16,038
+When I was doing my PhD, and I wrapped up
+in 2009, I was also doing things
+
+303
+00:23:16,062 --> 00:23:21,838
+like theorem proving and proof
+assistants targeting mathematics.
+
+304
+00:23:21,863 --> 00:23:26,029
+So not software verification,
+but mathematics.
+
+305
+00:23:26,054 --> 00:23:28,869
+My audience was mathematicians.
+
+306
+00:23:28,894 --> 00:23:31,643
+It was interesting because at that time,
+
+307
+00:23:31,668 --> 00:23:35,014
+yes, there were a few mathematicians
+who knew about these things.
+
+308
+00:23:35,039 --> 00:23:40,419
+They knew about these weird logicians
+who are trying to model the world,
+
+309
+00:23:40,444 --> 00:23:44,069
+including mathematics, and trying
+to prove things in mathematics,
+
+310
+00:23:44,094 --> 00:23:47,934
+with some very limited success.
+
+311
+00:23:47,959 --> 00:23:51,708
+At that time there were things
+like the Kepler conjecture,
+
+312
+00:23:51,733 --> 00:23:54,906
+which is about the optimum
+way of packing spheres,
+
+313
+00:23:54,931 --> 00:24:00,294
+the way that you see oranges
+stacked in a grocery store.
+
+314
+00:24:00,319 --> 00:24:04,717
+The mathematician Kepler
+essentially stated as a conjecture
+
+315
+00:24:04,742 --> 00:24:08,414
+that this is the best way of taking
+spheres and optimally packing them
+
+316
+00:24:08,439 --> 00:24:13,285
+in three-dimensional space.
+At the time that I was working on that,
+
+317
+00:24:13,310 --> 00:24:15,950
+people were doing a formalization of
+that theorem.
+
+318
+00:24:15,975 --> 00:24:21,324
+Thomas Hales was the mathematician's name,
+in a system called HOL Light,
+
+319
+00:24:21,349 --> 00:24:24,280
+which still exists.
+
+320
+00:24:24,305 --> 00:24:29,048
+But this was regarded
+as a very unusual thing to do.
+
+321
+00:24:29,073 --> 00:24:32,536
+Sure, there's maybe four
+or five mathematicians in the world
+
+322
+00:24:32,561 --> 00:24:36,287
+who are formalizing their mathematics,
+
+323
+00:24:36,312 --> 00:24:41,230
+but we don't really do that, right?
+
+324
+00:24:41,255 --> 00:24:43,508
+Mathematics is just way too big.
+
+325
+00:24:43,533 --> 00:24:48,275
+It's way too hard.
+It's kind of a bizarre proposition.
+
+326
+00:24:48,300 --> 00:24:52,396
+You have to be a kind of crazy person
+to say things like “Let's formalize
+
+327
+00:24:52,421 --> 00:24:58,187
+mathematics,” even though it's
+in principle possible.
+
+328
+00:24:58,212 --> 00:25:00,290
+But then things evolved.
+
+329
+00:25:00,315 --> 00:25:05,249
+What's funny is
+that shortly after I moved on,
+
+330
+00:25:05,274 --> 00:25:11,655
+I had a postdoc in Portugal and I remember
+learning about the announcement of Lean 1,
+
+331
+00:25:11,680 --> 00:25:16,568
+v1, by Leo. It was very closely tied
+
+332
+00:25:16,593 --> 00:25:20,218
+to some kind of mathematics research
+project going on at the time.
+
+333
+00:25:20,243 --> 00:25:24,940
+I think Leo had a vision. His vision has
+been pretty consistent all these years,
+
+334
+00:25:24,965 --> 00:25:28,744
+but it didn't get that much traction.
+
+335
+00:25:28,769 --> 00:25:33,222
+Then there was Lean v2,
+but the real thing was Lean v3.
+
+336
+00:25:33,247 --> 00:25:37,945
+I think that was 2014,
+2015, something like that,
+
+337
+00:25:37,970 --> 00:25:42,992
+when he started to do things and
+that started to get more people on board.
+
+338
+00:25:43,017 --> 00:25:46,261
+At that point you started to see
+more mainstream mathematicians.
+
+339
+00:25:46,286 --> 00:25:52,851
+At least it's a small number, it's really
+small, but it's more than four or five.
+
+340
+00:25:52,876 --> 00:25:57,743
+Just remember, think about
+COVID times, exponential growth.
+
+341
+00:25:57,768 --> 00:26:01,793
+Just because you go from four
+or five to nine or ten,
+
+342
+00:26:01,818 --> 00:26:05,629
+that actually is a big growth.
+
+343
+00:26:05,654 --> 00:26:07,709
+Then we started with Lean v4.
+
+344
+00:26:07,734 --> 00:26:12,098
+I think that was in 2019, 2020,
+2021, something like that.
+
+345
+00:26:12,123 --> 00:26:15,109
+That's the current version
+of Lean, by the way.
+
+346
+00:26:15,134 --> 00:26:18,875
+Then you started to see
+things like Mathlib get more
+
+347
+00:26:18,900 --> 00:26:22,707
+and more serious and grow
+and get more and more attention.
+
+348
+00:26:22,732 --> 00:26:26,893
+Again, it takes a certain special kind
+of mathematician to be attracted to this.
+
+349
+00:26:26,918 --> 00:26:30,311
+Not all mathematicians really
+like this kind of thing.
+
+350
+00:26:30,336 --> 00:26:33,833
+It's very fussy.
+“Mathematics isn't programming.
+
+351
+00:26:33,858 --> 00:26:36,625
+How dare you?
+This is a kind of offensive thing
+
+352
+00:26:36,650 --> 00:26:41,670
+that you're doing here by
+programming mathematics.”
+
+353
+00:26:41,695 --> 00:26:43,933
+Then LLMs came into the picture
+
+354
+00:26:43,958 --> 00:26:49,523
+and really scrambled things quite a bit.
+
+355
+00:26:49,548 --> 00:26:54,670
+I think there are many
+interesting questions given
+
+356
+00:26:54,695 --> 00:26:59,431
+that we see all these results just
+falling away every day or every week.
+
+357
+00:26:59,456 --> 00:27:03,167
+One question is whether
+we still will have mathematics
+
+358
+00:27:03,192 --> 00:27:06,605
+prizes.
+
+359
+00:27:06,630 --> 00:27:11,997
+Here's a bit of an unusual question.
+
+360
+00:27:12,022 --> 00:27:16,153
+Does Levent deserve,
+like, the Wolf's medal
+
+361
+00:27:16,178 --> 00:27:21,292
+for using Claude?
+
+362
+00:27:21,317 --> 00:27:24,593
+Or name your prize.
+
+363
+00:27:24,618 --> 00:27:30,711
+Mathematics has a number of very
+prestigious, incredible prizes.
+
+364
+00:27:30,736 --> 00:27:34,436
+But do you get a prize
+for being an extremely talented
+
+365
+00:27:34,461 --> 00:27:39,003
+user of Claude?
+
+366
+00:27:39,028 --> 00:27:42,431
+People are at different levels
+in their use of Claude
+
+367
+00:27:42,456 --> 00:27:45,574
+and these other tools
+in general, and that's fine.
+
+368
+00:27:45,599 --> 00:27:50,138
+As you can imagine, it requires a lot
+of dedication, a lot of time and resources
+
+369
+00:27:50,163 --> 00:27:55,473
+to solve these problems, together
+with a certain skill of using Claude.
+
+370
+00:27:55,498 --> 00:28:01,152
+I'm sure he has really incredible skills
+and loops and stuff like that.
+
+371
+00:28:01,177 --> 00:28:05,284
+I'm sure he's an extremely advanced
+user of Claude, but that's usually not
+
+372
+00:28:05,309 --> 00:28:08,987
+what we mean when we think,
+“Let's give this guy a Nobel Prize
+
+373
+00:28:09,012 --> 00:28:14,023
+or the Wolf Prize,”
+or other kinds of prizes.
+
+374
+00:28:14,048 --> 00:28:20,410
+I wonder if that's part
+of the picture here.
+
+375
+00:28:20,435 --> 00:28:25,027
+I think also Terence Tao has been
+part of this discussion as well.
+
+376
+00:28:25,052 --> 00:28:29,795
+Terence Tao was very early
+in the whole AI meets mathematics,
+
+377
+00:28:29,820 --> 00:28:34,346
+LLM and mathematics discussion.
+
+378
+00:28:34,371 --> 00:28:39,175
+He was very early on promoting
+this and drawing attention to
+
+379
+00:28:39,200 --> 00:28:44,690
+how things like ChatGPT can be useful
+in mathematics. “This is not a toy.
+
+380
+00:28:44,715 --> 00:28:48,647
+We need to take this seriously.
+Here are some interesting results.”
+
+381
+00:28:48,672 --> 00:28:52,218
+You can still find some videos
+from Terence Tao from two
+
+382
+00:28:52,243 --> 00:28:56,468
+or three years ago on YouTube
+where he's sitting at his desktop
+
+383
+00:28:56,493 --> 00:29:03,083
+and doing a kind of formalization
+with ChatGPT or something like that.
+
+384
+00:29:03,108 --> 00:29:08,311
+But then what's interesting is that he
+and other mathematicians in the last six
+
+385
+00:29:08,336 --> 00:29:15,002
+months or year or so are singing
+a different song about this stuff.
+
+386
+00:29:15,027 --> 00:29:17,420
+Namely, wondering what's going on here.
+
+387
+00:29:17,445 --> 00:29:21,013
+We've transformed mathematics from
+
+388
+00:29:21,038 --> 00:29:25,083
+a scientific enterprise where
+we're trying to find out new things
+
+389
+00:29:25,108 --> 00:29:30,517
+about the world into an engineering
+enterprise where we just build something
+
+390
+00:29:30,542 --> 00:29:35,331
+and then walk away and move on
+to the next project.
+
+391
+00:29:35,356 --> 00:29:40,219
+Just a quick word here.
+
+392
+00:29:40,244 --> 00:29:43,192
+I saw a video of Terence saying
+
+393
+00:29:43,217 --> 00:29:47,475
+that this is basically the
+industrialization of mathematics, right?
+
+394
+00:29:47,500 --> 00:29:51,375
+Where we're just turning
+these into factories.
+
+395
+00:29:51,400 --> 00:29:56,160
+That's right. I think it's
+a really deep question.
+
+396
+00:29:56,185 --> 00:30:00,312
+In mathematics, on the one hand,
+we want to prove results.
+
+397
+00:30:00,337 --> 00:30:06,008
+We want to get our definitions right,
+
+398
+00:30:06,033 --> 00:30:10,255
+with the goal of proving
+a theorem or answering
+
+399
+00:30:10,280 --> 00:30:16,024
+a question, which is a kind of result.
+
+400
+00:30:16,049 --> 00:30:19,388
+But at the end of the day I think
+people are wondering, actually,
+
+401
+00:30:19,413 --> 00:30:20,869
+I think that's not quite it.
+
+402
+00:30:20,894 --> 00:30:25,643
+I think the practice of mathematics is
+what it's about.
+
+403
+00:30:25,668 --> 00:30:28,520
+The results matter, of course.
+We have questions.
+
+404
+00:30:28,545 --> 00:30:33,686
+We want to answer these questions. But
+there's much more to it than that, right?
+
+405
+00:30:33,711 --> 00:30:38,780
+We can't just say, “Well,
+the Riemann hypothesis is true.
+
+406
+00:30:38,805 --> 00:30:41,603
+Next.”
+
+407
+00:30:41,628 --> 00:30:44,717
+There has to be more
+to the picture than that.
+
+408
+00:30:44,742 --> 00:30:49,582
+I think that's what some
+mathematicians are saying, and I agree.
+
+409
+00:30:49,607 --> 00:30:53,723
+I think programmers have been struggling
+with this for maybe a bit longer,
+
+410
+00:30:53,748 --> 00:30:59,333
+because a lot of these major mathematical
+results understandably are a bit
+
+411
+00:30:59,358 --> 00:31:05,307
+trickier than improving
+my TypeScript or something.
+
+412
+00:31:05,332 --> 00:31:10,174
+Which is not to say that's trivial,
+but a lot of heavy mathematics is heavy
+
+413
+00:31:10,199 --> 00:31:14,867
+for a reason, right?
+
+414
+00:31:14,892 --> 00:31:21,086
+Programmers were the first ones
+to get cut by the knives, so to speak.
+
+415
+00:31:21,111 --> 00:31:25,741
+But mathematicians are
+getting cut as well.
+
+416
+00:31:25,766 --> 00:31:27,798
+It's a really good question.
+
+417
+00:31:27,823 --> 00:31:32,078
+Other parts of science, too,
+are presumably in scope.
+
+418
+00:31:32,103 --> 00:31:36,429
+We see all these results from Anthropic
+and OpenAI about mathematics,
+
+419
+00:31:36,454 --> 00:31:40,165
+but they're also doing stuff
+in other parts of science as well,
+
+420
+00:31:40,190 --> 00:31:46,954
+like drug development and physics
+and stuff like that, and biology.
+
+421
+00:31:46,979 --> 00:31:50,042
+Absolutely. I'm curious, Lucas.
+
+422
+00:31:50,067 --> 00:31:54,349
+You've been working on ESBMC
+since, if I'm not mistaken,
+
+423
+00:31:54,374 --> 00:31:57,239
+2009 or something?
+
+424
+00:31:57,264 --> 00:32:02,163
+2008. I think the first
+paper came in 2009.
+
+425
+00:32:02,188 --> 00:32:08,747
+For a long time you've been
+a proponent of bounded model checking
+
+426
+00:32:08,772 --> 00:32:11,616
+for software verification.
+
+427
+00:32:11,641 --> 00:32:18,126
+How do you see Lean
+coming into the picture?
+
+428
+00:32:18,151 --> 00:32:19,927
+It's interesting, in a way,
+
+429
+00:32:19,952 --> 00:32:25,428
+when you read the background
+of Lean from Leonardo.
+
+430
+00:32:25,453 --> 00:32:28,887
+His idea of Lean was, if I'm not mistaken,
+
+431
+00:32:28,912 --> 00:32:31,643
+actually to use it
+for software verification.
+
+432
+00:32:31,668 --> 00:32:34,862
+It was an interesting turn
+of events when the first people
+
+433
+00:32:34,887 --> 00:32:38,510
+that were really interested
+in Lean were mathematicians.
+
+434
+00:32:38,535 --> 00:32:44,066
+But Leonardo de Moura, coming from
+developing, I think, Yices and then Z3 and
+
+435
+00:32:44,091 --> 00:32:49,628
+so on, comes from a software
+verification background, SMT and so on.
+
+436
+00:32:49,653 --> 00:32:54,665
+How do you see Lean coming into
+the picture and what are you
+
+437
+00:32:54,690 --> 00:32:58,266
+and your group doing in this regard?
+
+438
+00:32:58,291 --> 00:33:01,584
+That's quite interesting, the question.
+
+439
+00:33:01,609 --> 00:33:04,019
+I think the main aspect here
+
+440
+00:33:04,044 --> 00:33:09,627
+when you work on software
+verification is we had two issues.
+
+441
+00:33:09,652 --> 00:33:12,106
+One was usability, and scalability.
+
+442
+00:33:12,131 --> 00:33:18,537
+But with generative AI, the usability,
+we have improved it a lot.
+
+443
+00:33:18,562 --> 00:33:25,342
+How people can use, for example, even
+interactive provers, all that explosion
+
+444
+00:33:25,367 --> 00:33:30,221
+that generative AI has caused for people
+to use. It's much easier, right?
+
+445
+00:33:30,246 --> 00:33:36,314
+And then scalability is the main issue.
+
+446
+00:33:36,339 --> 00:33:42,800
+We're connected to SMT since
+the beginning, in 2008.
+
+447
+00:33:42,825 --> 00:33:47,999
+We communicate with the SMT
+solvers via API or via SMT-LIB,
+
+448
+00:33:48,024 --> 00:33:53,439
+in two different ways. But something
+that you suffer quite a lot is,
+
+449
+00:33:53,464 --> 00:33:57,478
+okay, you've got the program and then we
+do all the analysis, create the equations,
+
+450
+00:33:57,503 --> 00:34:00,218
+send to the solver, and
+then the solver gets stuck.
+
+451
+00:34:00,243 --> 00:34:04,409
+You don't get any outcome from the solver.
+
+452
+00:34:04,434 --> 00:34:10,851
+I saw one of the articles
+from Leonardo de Moura.
+
+453
+00:34:10,876 --> 00:34:15,716
+That was one of the motivations why
+he created Lean, because he wants
+
+454
+00:34:15,741 --> 00:34:20,893
+to develop it in such a way that you can,
+for example, deploy those tactics,
+
+455
+00:34:20,918 --> 00:34:26,618
+do it in a way so that you don't
+get stuck with the SMT solver.
+
+456
+00:34:26,643 --> 00:34:30,889
+Most of the research that I've done
+in that field is with respect
+
+457
+00:34:30,914 --> 00:34:36,493
+to scalability for program verification.
+
+458
+00:34:36,518 --> 00:34:41,024
+Solvers have all those theories
+of integer linear arithmetic,
+
+459
+00:34:41,049 --> 00:34:46,160
+real arithmetic, bit vectors,
+theory of arrays and so on.
+
+460
+00:34:46,185 --> 00:34:49,517
+To verify programs we need
+
+461
+00:34:49,542 --> 00:34:53,195
+to reason at the bit level.
+
+462
+00:34:53,220 --> 00:34:57,808
+If you try, for example,
+to use unbounded integers,
+
+463
+00:34:57,833 --> 00:35:01,395
+reuse from the mathematical
+domain, you cannot capture
+
+464
+00:35:01,420 --> 00:35:05,858
+how the program is going
+to run on a digital computer.
+
+465
+00:35:05,883 --> 00:35:12,075
+I think the first point is to have
+a bit-precise verification engine
+
+466
+00:35:12,100 --> 00:35:16,055
+that can capture the semantics
+of the digital computer.
+
+467
+00:35:16,080 --> 00:35:21,944
+In that respect I know that recently Lean
+has integrated what they call Leanwuzla.
+
+468
+00:35:21,969 --> 00:35:27,355
+They have an SMT solver
+as a back end to handle bit vectors.
+
+469
+00:35:27,380 --> 00:35:33,365
+I have tried to play a bit with Leanwuzla,
+but they are not at the stage
+
+470
+00:35:33,390 --> 00:35:38,747
+of the other state-of-the-art
+SMT solvers yet for bit vectors.
+
+471
+00:35:38,772 --> 00:35:41,163
+Then comes the other part
+about the integers
+
+472
+00:35:41,188 --> 00:35:44,910
+and reals from the mathematical domain.
+
+473
+00:35:44,935 --> 00:35:51,599
+For some types of properties we can
+model and then use those theories.
+
+474
+00:35:51,624 --> 00:35:57,798
+I think Jesse even has
+experience with TypeScript.
+
+475
+00:35:57,823 --> 00:36:00,968
+But if you want to build
+a verifier that can handle
+
+476
+00:36:00,993 --> 00:36:04,516
+those industrial programming languages,
+it needs to be bit-precise.
+
+477
+00:36:04,542 --> 00:36:08,130
+For Lean, in this case,
+you have to create,
+
+478
+00:36:08,155 --> 00:36:12,308
+for example, a memory model
+
+479
+00:36:12,333 --> 00:36:17,446
+so you can tell how you can read
+and write data from and to the memory.
+
+480
+00:36:17,471 --> 00:36:23,793
+There's a lot of work if you want to use
+Lean for mainstream software verification.
+
+481
+00:36:23,818 --> 00:36:25,550
+Maybe Jesse can say a few words,
+
+482
+00:36:25,575 --> 00:36:29,991
+but I'm not aware of a software
+verification engine that can reason
+
+483
+00:36:30,016 --> 00:36:34,507
+accurately about bit precision as it's
+required for digital computers using Lean.
+
+484
+00:36:34,532 --> 00:36:39,036
+I think there's still a lot of work to be
+done in order to create that memory model,
+
+485
+00:36:39,061 --> 00:36:44,383
+so that you can reason precisely
+about the semantics of the computers.
+
+486
+00:36:44,408 --> 00:36:48,385
+For mathematics, wonderful, right?
+You can see all the successes here.
+
+487
+00:36:48,410 --> 00:36:52,655
+I think one of the reasons is
+because of generative AI.
+
+488
+00:36:52,680 --> 00:36:57,084
+As Jesse even pointed out,
+people use Claude
+
+489
+00:36:57,109 --> 00:37:01,849
+in a wise way together
+with Lean to do those proofs.
+
+490
+00:37:01,874 --> 00:37:06,343
+But for software verification I think
+there's still work to be done.
+
+491
+00:37:06,368 --> 00:37:08,722
+If you want to have Lean
+in the mainstream,
+
+492
+00:37:08,747 --> 00:37:11,635
+I don't think that we are there yet.
+
+493
+00:37:11,660 --> 00:37:17,694
+I think Jesse is more expert than me here
+in Lean and can tell some examples
+
+494
+00:37:17,719 --> 00:37:23,626
+of software verification platforms
+that are built on top of Lean.
+
+495
+00:37:23,651 --> 00:37:25,943
+I think you're absolutely right,
+
+496
+00:37:25,968 --> 00:37:31,060
+and I think this is a recognized
+weakness among the core Lean folks.
+
+497
+00:37:31,085 --> 00:37:36,542
+I think they are trying to position Lean
+in this way, but they're not there yet.
+
+498
+00:37:36,567 --> 00:37:40,536
+One of the biggest
+successes they had this year
+
+499
+00:37:40,561 --> 00:37:45,261
+was finally having a model
+for floating-point numbers,
+
+500
+00:37:45,286 --> 00:37:49,913
+for IEEE 64-bit floating-point numbers.
+
+501
+00:37:49,938 --> 00:37:55,289
+Up until, what was it, May
+or June, July of this year,
+
+502
+00:37:55,314 --> 00:38:01,133
+the floating data type was just what's
+called opaque, which means it exists
+
+503
+00:38:01,158 --> 00:38:06,169
+as a built-in type
+but there's nothing true about it.
+
+504
+00:38:06,194 --> 00:38:11,552
+I mean, x = x is true about that
+
+505
+00:38:11,577 --> 00:38:17,184
+and 2 + 2 = 4 is true about floats,
+
+506
+00:38:17,209 --> 00:38:21,904
+but that's it.
+They finally opened that up.
+
+507
+00:38:21,929 --> 00:38:25,774
+I think you're going to see more and more
+pressure as more and more people try
+
+508
+00:38:25,799 --> 00:38:30,001
+to build on Lean and try to build
+more serious things on top of Lean.
+
+509
+00:38:30,026 --> 00:38:34,309
+There's going to be more pressure
+to expand that library and maybe catch up
+
+510
+00:38:34,334 --> 00:38:38,742
+with some of the tools
+that are perhaps more well known in
+
+511
+00:38:38,767 --> 00:38:42,788
+that space.
+
+512
+00:38:42,813 --> 00:38:48,332
+The Lean folks also tried to build up more
+and more of their verification stuff.
+
+513
+00:38:48,357 --> 00:38:53,950
+I think there's a bit of a challenge
+because what we're talking
+
+514
+00:38:53,975 --> 00:38:58,551
+about on the one hand is using Lean
+to do verification in Lean.
+
+515
+00:38:58,576 --> 00:39:03,535
+That's one task. Then there's using
+Lean as a kind of trusted base,
+
+516
+00:39:03,560 --> 00:39:07,645
+but you have to build
+a bridge to Lean first.
+
+517
+00:39:07,670 --> 00:39:11,866
+That bridge might be a complicated bridge,
+
+518
+00:39:11,891 --> 00:39:17,150
+maybe with question marks along the way.
+
+519
+00:39:17,175 --> 00:39:22,214
+I think that's the space that we're
+in today. We see these Rust things.
+
+520
+00:39:22,239 --> 00:39:27,551
+We see, with your work,
+Lucas, more C things going on.
+
+521
+00:39:27,576 --> 00:39:32,085
+I think it's an exciting time. I'm looking
+forward to seeing what the Lean folks do
+
+522
+00:39:32,110 --> 00:39:36,763
+with improving their own verification
+story and then seeing what they can offer
+
+523
+00:39:36,788 --> 00:39:41,762
+to the people who are
+building bridges to Lean.
+
+524
+00:39:41,787 --> 00:39:46,924
+The Lean folks obviously support that,
+but that's not their world.
+
+525
+00:39:46,949 --> 00:39:51,406
+They want you to build a bridge.
+
+526
+00:39:51,431 --> 00:39:56,463
+They're happy to stay within their little
+box of Lean, which is a big box.
+
+527
+00:39:56,488 --> 00:40:02,701
+It's a nice box, but they know that's
+not the only box out there, right?
+
+528
+00:40:02,726 --> 00:40:06,942
+That's really interesting.
+This brings me to an interesting question
+
+529
+00:40:06,967 --> 00:40:10,285
+that I've been struggling
+with throughout this year,
+
+530
+00:40:10,310 --> 00:40:16,054
+and I think we've
+privately discussed this.
+
+531
+00:40:16,079 --> 00:40:20,396
+I have been experimenting,
+just for a little bit of context,
+
+532
+00:40:20,421 --> 00:40:26,779
+with the ability of integrating ESBMC,
+
+533
+00:40:26,804 --> 00:40:31,780
+in this case a software verifier,
+in the harness loop.
+
+534
+00:40:31,805 --> 00:40:34,271
+In this case I was working with Claude,
+
+535
+00:40:34,296 --> 00:40:39,453
+but it could be with Codex or OMP,
+whatever harness you use.
+
+536
+00:40:39,478 --> 00:40:44,764
+Of course ESBMC is very
+interesting because even
+
+537
+00:40:44,789 --> 00:40:50,244
+if you don't specify any other properties,
+ESBMC will have built-in properties
+
+538
+00:40:50,269 --> 00:40:54,485
+that will check things
+like integer overflow,
+
+539
+00:40:54,510 --> 00:40:58,245
+out-of-bounds memory access and so on.
+
+540
+00:40:58,270 --> 00:41:03,491
+But sometimes you want
+to specify functional
+
+541
+00:41:03,516 --> 00:41:08,361
+properties of your function that you
+
+542
+00:41:08,386 --> 00:41:13,545
+as the developer know about, and you want
+to make sure that they are correct.
+
+543
+00:41:13,570 --> 00:41:18,932
+There's an interesting shift now
+because as LLMs start developing a lot
+
+544
+00:41:18,957 --> 00:41:23,999
+of the code, you start to lose
+that ability to know exactly
+
+545
+00:41:24,024 --> 00:41:29,581
+which functional properties
+are true in this piece of code.
+
+546
+00:41:29,606 --> 00:41:35,159
+One of the most complex problems
+that I've been struggling
+
+547
+00:41:35,184 --> 00:41:38,911
+to think about the way forward on is,
+
+548
+00:41:38,936 --> 00:41:43,321
+how can we generate these
+functional properties
+
+549
+00:41:43,346 --> 00:41:46,731
+for a given piece of code?
+
+550
+00:41:46,756 --> 00:41:51,444
+An LLM generates thousands
+and thousands of lines of code
+
+551
+00:41:51,469 --> 00:41:53,483
+and no functional properties.
+
+552
+00:41:53,508 --> 00:41:57,245
+A human, because it generates so fast,
+
+553
+00:41:57,270 --> 00:42:01,487
+cannot generate all of these
+functional properties one by one.
+
+554
+00:42:01,512 --> 00:42:03,856
+First, they won't
+understand most of the code.
+
+555
+00:42:03,881 --> 00:42:07,639
+If they're going to understand it,
+it's going to take a huge amount of time.
+
+556
+00:42:07,664 --> 00:42:11,971
+It's going to counter the productivity
+that LLMs can bring.
+
+557
+00:42:11,996 --> 00:42:15,359
+I'm wondering if maybe
+we can start with Lucas.
+
+558
+00:42:15,384 --> 00:42:19,012
+What is the research here?
+Is there any research?
+
+559
+00:42:19,037 --> 00:42:22,469
+Are there any results or any ideas of
+how this can be moved forward?
+
+560
+00:42:22,494 --> 00:42:26,175
+There is, yeah. I think I can mention
+
+561
+00:42:26,200 --> 00:42:29,663
+the NASA project that's called FRET.
+
+562
+00:42:29,688 --> 00:42:33,066
+I think that's quite a successful project.
+
+563
+00:42:33,091 --> 00:42:37,798
+They go for the natural
+language requirements and
+
+564
+00:42:37,823 --> 00:42:44,518
+then they formalize them in,
+for example, LTL, linear temporal logic.
+
+565
+00:42:44,543 --> 00:42:46,782
+They have that framework.
+
+566
+00:42:46,807 --> 00:42:53,393
+From the LTL, for example, even
+in ESBMC we can handle the LTL formulas.
+
+567
+00:42:53,418 --> 00:42:56,361
+We convert the LTL formulas
+to Büchi automata,
+
+568
+00:42:56,386 --> 00:42:59,409
+and then from the Büchi automata
+we translate to whatever.
+
+569
+00:42:59,434 --> 00:43:04,952
+It can be C, Python, C++.
+
+570
+00:43:04,977 --> 00:43:09,859
+I have also one PhD student working on
+that topic in my group.
+
+571
+00:43:09,884 --> 00:43:13,424
+The main point comes down
+to the specification.
+
+572
+00:43:13,449 --> 00:43:16,910
+Sometimes the specification is vague.
+
+573
+00:43:16,935 --> 00:43:20,546
+You can use FRET to transform it,
+but it's vague.
+
+574
+00:43:20,571 --> 00:43:25,565
+Then you give it to the verifier,
+so it finds a counterexample.
+
+575
+00:43:25,590 --> 00:43:29,021
+Say, “The speed should
+be a reasonable value.”
+
+576
+00:43:29,046 --> 00:43:32,749
+But what's reasonable here?
+
+577
+00:43:32,774 --> 00:43:39,066
+When you couple that with the software
+verifier, we get counterexamples.
+
+578
+00:43:39,091 --> 00:43:44,085
+Say, “Look, something goes wrong here.”
+This vague specification.
+
+579
+00:43:44,110 --> 00:43:49,099
+I think a lot of effort needs to go
+into actually doing the shift left,
+
+580
+00:43:49,124 --> 00:43:53,560
+so that you work on
+a precise specification.
+
+581
+00:43:53,585 --> 00:43:58,559
+Now to know which language you can use for
+the specification to capture everything
+
+582
+00:43:58,584 --> 00:44:03,284
+that you want, I think
+that's an open question.
+
+583
+00:44:03,309 --> 00:44:06,223
+I would say that FRET from
+NASA is a good example,
+
+584
+00:44:06,248 --> 00:44:09,062
+Paulo, that you can go from
+natural language to LTL.
+
+585
+00:44:09,087 --> 00:44:13,417
+And then LTL, for example,
+even ESBMC handles LTL.
+
+586
+00:44:13,442 --> 00:44:19,057
+But I think the main point is
+about the spec, the specification.
+
+587
+00:44:19,082 --> 00:44:22,510
+I think this definitely
+is a gap at the moment
+
+588
+00:44:22,535 --> 00:44:27,245
+in deploying software
+verification at scale.
+
+589
+00:44:27,270 --> 00:44:31,107
+What do you think about this,
+Jesse, if you have any insight
+
+590
+00:44:31,132 --> 00:44:35,671
+to add here?
+
+591
+00:44:35,696 --> 00:44:40,372
+I can tell you that on the Mathlib side
+
+592
+00:44:40,397 --> 00:44:45,579
+and the CSLib side there are
+some amazing efforts going on
+
+593
+00:44:45,604 --> 00:44:51,077
+with promoting AI-friendly workflows.
+
+594
+00:44:51,102 --> 00:44:56,467
+One thing I can mention is the Tau
+Ceti program, or the project.
+
+595
+00:44:56,492 --> 00:45:02,300
+That's a version of Mathlib
+where it's kind of “AI is welcome.”
+
+596
+00:45:02,325 --> 00:45:08,984
+Mathlib as such, they really strongly
+prefer that it's people in control there.
+
+597
+00:45:09,009 --> 00:45:12,917
+Yes, possibly with some AI assistance,
+but it's very much a very slow,
+
+598
+00:45:12,942 --> 00:45:15,811
+traditional human review process.
+
+599
+00:45:15,836 --> 00:45:20,703
+That Tau Ceti program emerged
+to make an AI-friendly space.
+
+600
+00:45:20,728 --> 00:45:24,833
+Of course people want to do
+that in this agentic age.
+
+601
+00:45:24,858 --> 00:45:29,929
+But I can tell you that their CI needs
+are very heavy, as you might imagine.
+
+602
+00:45:29,954 --> 00:45:35,599
+They have hundreds or even
+thousands of PRs coming in per day.
+
+603
+00:45:35,624 --> 00:45:42,419
+Building Mathlib is big,
+that's a huge effort.
+
+604
+00:45:42,444 --> 00:45:47,735
+We have this giant mass, and if you change
+one line in the middle of this giant
+
+605
+00:45:47,760 --> 00:45:52,867
+dependency tree, that might
+trigger a huge rebuild.
+
+606
+00:45:52,892 --> 00:45:56,698
+Now take that and multiply
+it by thousands per day,
+
+607
+00:45:56,723 --> 00:46:00,055
+and you have a tremendous
+pressure on these things.
+
+608
+00:46:00,080 --> 00:46:05,804
+I think cloud providers are very happy
+about this because they get paid.
+
+609
+00:46:05,829 --> 00:46:08,148
+It requires us to be a bit tricky,
+
+610
+00:46:08,173 --> 00:46:12,262
+a bit clever about dependency
+management and stuff like that.
+
+611
+00:46:12,287 --> 00:46:14,491
+It's the same on the CSLib side.
+
+612
+00:46:14,516 --> 00:46:19,079
+They're also ramping up some
+projects there for AI-friendly,
+
+613
+00:46:19,104 --> 00:46:22,355
+vast amounts of build time.
+
+614
+00:46:22,380 --> 00:46:28,329
+I'm not sure if we have
+a good answer to this yet.
+
+615
+00:46:28,354 --> 00:46:33,545
+There's a couple of aspects. There's the
+technical aspect that I've talked about,
+
+616
+00:46:33,570 --> 00:46:38,433
+and then the human aspect, losing sense
+of what's even there in the library.
+
+617
+00:46:38,458 --> 00:46:40,961
+What do we want to prove?
+
+618
+00:46:40,986 --> 00:46:43,290
+It's one thing to take a function and say,
+
+619
+00:46:43,315 --> 00:46:47,188
+“I want to state a functional property
+here about that function, which I wrote,
+
+620
+00:46:47,213 --> 00:46:50,775
+or my colleague wrote, and I know
+about it.” Then there's things like,
+
+621
+00:46:50,800 --> 00:46:54,356
+“Add functional dependencies to everything
+that was added in this diff.”
+
+622
+00:46:54,381 --> 00:46:58,042
+You don't even know what's
+in the diff, right?
+
+623
+00:46:58,067 --> 00:47:00,804
+It's a kind of uncontrolled,
+
+624
+00:47:00,829 --> 00:47:05,537
+or apparently uncontrolled, scenario.
+
+625
+00:47:05,562 --> 00:47:08,119
+And all this is being checked at scale.
+
+626
+00:47:08,144 --> 00:47:11,749
+I don't know. It's a fascinating time.
+
+627
+00:47:11,774 --> 00:47:15,046
+I wonder if we might actually
+start bumping into occasions
+
+628
+00:47:15,071 --> 00:47:20,743
+where some critical bugs start seeping in
+and we kind of didn't even know about it.
+
+629
+00:47:20,768 --> 00:47:23,302
+And it was all kind of proved correct.
+
+630
+00:47:23,327 --> 00:47:27,138
+So where's the issue?
+
+631
+00:47:27,163 --> 00:47:30,516
+Yeah, anyway.
+
+632
+00:47:30,541 --> 00:47:33,200
+Okay, you said something interesting.
+
+633
+00:47:33,225 --> 00:47:37,984
+Critical bugs seeping in,
+but everything is proved correct.
+
+634
+00:47:38,009 --> 00:47:43,303
+So how could this happen? How do
+we envisage this happening, for example?
+
+635
+00:47:43,328 --> 00:47:48,693
+Well, this is maybe a bit stupid
+and I'm sure an LLM would catch this.
+
+636
+00:47:48,718 --> 00:47:52,114
+But just imagine that we had a spec
+that said something like,
+
+637
+00:47:52,139 --> 00:47:55,888
+“The output is supposed
+to be double the input.”
+
+638
+00:47:55,913 --> 00:48:00,829
+And then that gets interpreted
+as multiplying by three.
+
+639
+00:48:00,854 --> 00:48:04,780
+And then we prove, “Oh yeah,
+that actually multiplies by three.”
+
+640
+00:48:04,805 --> 00:48:08,564
+So everything is kind of correct,
+
+641
+00:48:08,589 --> 00:48:13,451
+but we didn't watch the translation
+from the spec to the code.
+
+642
+00:48:13,476 --> 00:48:17,065
+Okay, so we go back to
+what Lucas was saying.
+
+643
+00:48:17,090 --> 00:48:23,033
+The specs say something, we make a mistake
+in the translation and then everything
+
+644
+00:48:23,058 --> 00:48:27,668
+is proved correct according to the
+implementation, but not what we wanted.
+
+645
+00:48:27,693 --> 00:48:30,738
+Exactly right. Just
+to go back to this image,
+
+646
+00:48:30,763 --> 00:48:35,917
+the strength of a chain
+is the weakest link, right?
+
+647
+00:48:35,942 --> 00:48:39,043
+For all the program correctness
+stuff and verification stuff,
+
+648
+00:48:39,068 --> 00:48:42,579
+there's usually a couple
+of layers of translation
+
+649
+00:48:42,604 --> 00:48:46,485
+and steps that we take.
+
+650
+00:48:46,510 --> 00:48:50,444
+Lean might, let's say that's bulletproof.
+
+651
+00:48:50,469 --> 00:48:55,094
+Maybe that's even true.
+But if we map something to Lean
+
+652
+00:48:55,119 --> 00:48:59,958
+and the mapping is 90% correct,
+
+653
+00:48:59,983 --> 00:49:05,335
+then the whole thing
+is only 90% correct, right?
+
+654
+00:49:05,360 --> 00:49:08,815
+That's one of my biggest fears
+that comes out here,
+
+655
+00:49:08,840 --> 00:49:13,850
+where we still have a world in which
+there are bugs, but they're harder to find
+
+656
+00:49:13,875 --> 00:49:19,071
+and somehow they passed all the tests and
+something went wrong at a different place
+
+657
+00:49:19,096 --> 00:49:22,413
+that we weren't expecting.
+
+658
+00:49:22,438 --> 00:49:25,161
+Lucas, do you want
+to add something to this?
+
+659
+00:49:25,186 --> 00:49:27,441
+Yeah, I think that's the point.
+
+660
+00:49:27,466 --> 00:49:33,755
+I can add something here
+because I started using
+
+661
+00:49:33,780 --> 00:49:39,670
+LLM agents to write code
+for me like one year ago.
+
+662
+00:49:39,695 --> 00:49:43,581
+I've been deploying agents, for example,
+
+663
+00:49:43,606 --> 00:49:47,557
+for my daily work on ESBMC.
+
+664
+00:49:47,582 --> 00:49:54,047
+I built many skills
+to help write code for me.
+
+665
+00:49:54,072 --> 00:49:58,082
+For example, I use many for bug fixing.
+
+666
+00:49:58,107 --> 00:50:02,335
+I have issues, and then I have agents
+
+667
+00:50:02,360 --> 00:50:05,105
+to propose those patches.
+
+668
+00:50:05,130 --> 00:50:08,716
+Again, under that principle,
+you never trust the patch,
+
+669
+00:50:08,741 --> 00:50:10,903
+the code that the LLM wrote.
+
+670
+00:50:10,928 --> 00:50:16,970
+Then you do things like,
+let's check reachability of that patch.
+
+671
+00:50:16,995 --> 00:50:20,846
+We use ESBMC to verify ESBMC.
+
+672
+00:50:20,871 --> 00:50:24,919
+We check that all those lines
+that the LLM has added
+
+673
+00:50:24,944 --> 00:50:29,087
+in that patch are reachable.
+
+674
+00:50:29,112 --> 00:50:33,393
+We also check for the safety properties,
+
+675
+00:50:33,418 --> 00:50:37,646
+like buffer overflow,
+arithmetic overflow, blah blah blah.
+
+676
+00:50:37,671 --> 00:50:42,400
+We check for cyclomatic complexity.
+
+677
+00:50:42,425 --> 00:50:47,452
+You also do coverage analysis,
+run regression tests.
+
+678
+00:50:47,477 --> 00:50:51,816
+We do many things as part of the CI.
+
+679
+00:50:51,841 --> 00:50:58,479
+Once you have all those checks green,
+
+680
+00:50:58,504 --> 00:51:04,375
+now let's look at the code
+and review what the LLM has done.
+
+681
+00:51:04,400 --> 00:51:07,187
+But even so, as Jesse has pointed out,
+
+682
+00:51:07,212 --> 00:51:12,407
+sometimes we miss some bugs.
+
+683
+00:51:12,432 --> 00:51:16,836
+The agentic workflow now helps a lot.
+
+684
+00:51:16,861 --> 00:51:21,900
+You can create those skills, even,
+for example, also use sanitizers.
+
+685
+00:51:21,925 --> 00:51:26,461
+You imagine what you can do
+to improve the quality of the code,
+
+686
+00:51:26,486 --> 00:51:32,167
+but even so sometimes
+one bug goes unnoticed.
+
+687
+00:51:32,192 --> 00:51:34,902
+I think we're progressing,
+we're improving,
+
+688
+00:51:34,927 --> 00:51:39,659
+trying to minimize the bugs that you ship.
+
+689
+00:51:39,684 --> 00:51:42,822
+That's the way I now work on ESBMC.
+
+690
+00:51:42,847 --> 00:51:47,276
+Something that I also experienced
+with the LLM, some traps as well.
+
+691
+00:51:47,301 --> 00:51:53,467
+For example, get verifiers like ESBMC,
+nowadays I think Paulo is running ESBMC.
+
+692
+00:51:53,492 --> 00:51:56,923
+There are many options, right?
+
+693
+00:51:56,948 --> 00:52:00,804
+Oh yeah.
+
+694
+00:52:00,829 --> 00:52:05,442
+As I said, I use ESBMC to verify ESBMC,
+but then via an agentic approach.
+
+695
+00:52:05,467 --> 00:52:10,816
+The LLM goes there and uses
+--no-unwinding-assertions.
+
+696
+00:52:10,841 --> 00:52:15,992
+It means that it's going to do just
+a bounded check and it's not going
+
+697
+00:52:16,017 --> 00:52:21,813
+to come up with a proof
+that the code is correct for any input.
+
+698
+00:52:21,838 --> 00:52:25,957
+Sometimes some assumptions about
+the environment that they add are false.
+
+699
+00:52:25,982 --> 00:52:29,515
+Let's say I have an assumption here
+and that assumption is false.
+
+700
+00:52:29,540 --> 00:52:32,321
+Then I have an assert
+after that assumption.
+
+701
+00:52:32,346 --> 00:52:38,374
+You get verification success, but
+because the assumption was wrong, right?
+
+702
+00:52:38,399 --> 00:52:40,446
+I think Jesse also pointed this out.
+
+703
+00:52:40,471 --> 00:52:44,023
+You still need the human
+to look at this, interact.
+
+704
+00:52:44,048 --> 00:52:48,784
+It's not fully automated yet, right? You
+build the skills, try to automate this,
+
+705
+00:52:48,809 --> 00:52:52,913
+but you still need the humans
+in the loop to check.
+
+706
+00:52:52,938 --> 00:52:56,961
+It makes sense. The power comes
+from having the knowledge of how
+
+707
+00:52:56,986 --> 00:53:00,405
+to do things and using the tools,
+rather than using the tools without…
+
+708
+00:53:00,430 --> 00:53:04,230
+Yeah. I think that was Jesse
+about the mathematicians, right?
+
+709
+00:53:04,255 --> 00:53:08,626
+That they use Claude
+and Lean. The same way.
+
+710
+00:53:08,651 --> 00:53:11,674
+For the last ten minutes I want
+
+711
+00:53:11,699 --> 00:53:17,827
+to go on a quick guess,
+
+712
+00:53:17,852 --> 00:53:21,079
+let's say, of what is going to come.
+
+713
+00:53:21,104 --> 00:53:24,356
+To remove any pressure from these guesses,
+
+714
+00:53:24,381 --> 00:53:28,476
+I want to say something
+that I found interesting.
+
+715
+00:53:28,501 --> 00:53:34,045
+A couple of months ago there was
+a release of a large amount of proofs,
+
+716
+00:53:34,070 --> 00:53:39,299
+I think from OpenAI, where they
+proved the quasi-Riemann hypothesis.
+
+717
+00:53:39,324 --> 00:53:44,808
+Not long after, Lex Fridman had
+
+718
+00:53:44,833 --> 00:53:50,690
+three guests on his podcast talking
+about AI and maths and so on.
+
+719
+00:53:50,715 --> 00:53:55,569
+Terence Tao also was talking about
+the quasi-Riemann hypothesis proof
+
+720
+00:53:55,594 --> 00:53:59,830
+and he said something like, well,
+the quasi-Riemann hypothesis was proved,
+
+721
+00:53:59,855 --> 00:54:04,915
+but I do think that for the Riemann
+hypothesis we'll actually need
+
+722
+00:54:04,940 --> 00:54:09,752
+some new maths and it might be
+until 2050 or something like that
+
+723
+00:54:09,777 --> 00:54:14,091
+that it's going to take until we actually
+prove the full Riemann hypothesis.
+
+724
+00:54:14,116 --> 00:54:17,085
+A few weeks later,
+or a few days later even,
+
+725
+00:54:17,110 --> 00:54:20,699
+suddenly the Riemann hypothesis
+was proved. Mind-blowing.
+
+726
+00:54:20,724 --> 00:54:25,600
+It's impossible at this point
+to actually guess what's going
+
+727
+00:54:25,625 --> 00:54:29,610
+to happen tomorrow, but let's have a go.
+
+728
+00:54:29,635 --> 00:54:36,175
+My question is,
+what is software engineering,
+
+729
+00:54:36,200 --> 00:54:41,668
+what we do as a job, and I'm going
+to extend a little bit into education
+
+730
+00:54:41,693 --> 00:54:47,690
+if Lucas can answer that, going
+to look like five years down the line?
+
+731
+00:54:47,715 --> 00:54:53,338
+Let's say one year and five years down
+the line. What are the milestones?
+
+732
+00:54:53,363 --> 00:54:55,739
+Lucas, do you want to start?
+
+733
+00:54:55,764 --> 00:55:02,186
+I think the way
+that we're moving in software
+
+734
+00:55:02,211 --> 00:55:07,072
+engineering, the engineers actually are
+going to work at the specification level.
+
+735
+00:55:07,097 --> 00:55:13,295
+We're making a lot of progress to try
+to automate all these steps that go from
+
+736
+00:55:13,320 --> 00:55:19,546
+the spec to the code and then check
+whether the code meets the implementation.
+
+737
+00:55:19,571 --> 00:55:24,281
+It's about the prediction
+that you're asking here.
+
+738
+00:55:24,306 --> 00:55:30,151
+For me, I think the agents
+will write the how, how
+
+739
+00:55:30,176 --> 00:55:36,559
+to implement that spec, and the verifiers
+in that case are going to check whether
+
+740
+00:55:36,584 --> 00:55:42,437
+that code actually meets the spec.
+
+741
+00:55:42,462 --> 00:55:49,137
+We know that overall program
+verification is undecidable.
+
+742
+00:55:49,162 --> 00:55:55,401
+Even in the situation
+that you manage to decide,
+
+743
+00:55:55,426 --> 00:56:00,074
+we still end up in an NP-complete problem.
+
+744
+00:56:00,099 --> 00:56:04,470
+I think also in that field AI, LLMs,
+
+745
+00:56:04,495 --> 00:56:10,615
+they're going to help a lot to improve
+the scalability of software verifiers
+
+746
+00:56:10,640 --> 00:56:13,918
+that can be integrated
+as part of this workflow.
+
+747
+00:56:13,943 --> 00:56:18,732
+My view is that in software engineering
+people will focus more on the spec level
+
+748
+00:56:18,757 --> 00:56:22,123
+because then you have all the machinery
+to do the implementation,
+
+749
+00:56:22,148 --> 00:56:25,099
+check whether the implementation
+meets the spec and so on.
+
+750
+00:56:25,124 --> 00:56:27,706
+I think that's the way
+the field is moving.
+
+751
+00:56:27,731 --> 00:56:32,726
+Makes sense. Do you want to have a word
+before we go to Jesse on education?
+
+752
+00:56:32,751 --> 00:56:37,348
+How do you think education is going
+to change in the next five
+
+753
+00:56:37,373 --> 00:56:41,939
+years?
+
+754
+00:56:41,964 --> 00:56:45,710
+Everyone is using LLMs, right?
+
+755
+00:56:45,735 --> 00:56:50,888
+I think we have
+to work together with them.
+
+756
+00:56:50,913 --> 00:56:57,249
+The students can use them in different
+ways to try to learn some concepts,
+
+757
+00:56:57,274 --> 00:57:01,855
+do the proofreading of what they do, etc.
+
+758
+00:57:01,880 --> 00:57:06,776
+I think we have to find ways that we can
+work together under the assumption
+
+759
+00:57:06,801 --> 00:57:09,962
+that the students will use
+that technology,
+
+760
+00:57:09,987 --> 00:57:14,036
+and how the technology can
+help them with the learning.
+
+761
+00:57:14,061 --> 00:57:18,555
+That's the way we're moving. Right now
+it's a transformation. Talk to everyone
+
+762
+00:57:18,580 --> 00:57:22,498
+in the field, people are still learning
+how to cope with this transformation.
+
+763
+00:57:22,523 --> 00:57:26,559
+I don't think that I have an answer
+for you to that question, but the way
+
+764
+00:57:26,584 --> 00:57:29,284
+that I work with my courses at the uni,
+
+765
+00:57:29,309 --> 00:57:32,655
+I work on the assumption, okay,
+students are going to use this.
+
+766
+00:57:32,680 --> 00:57:36,413
+If they're going to use it, how can
+you design, for example, some questions
+
+767
+00:57:36,438 --> 00:57:41,751
+in my coursework so it's not going to be
+something easy, they ask the question,
+
+768
+00:57:41,776 --> 00:57:47,090
+respond, but something that they have
+to reason about the output of the LLM?
+
+769
+00:57:47,115 --> 00:57:49,591
+How can those things work together?
+
+770
+00:57:49,616 --> 00:57:52,707
+That's the way that I try
+to lead my course.
+
+771
+00:57:52,732 --> 00:57:56,453
+It's a transformation, so we are learning.
+
+772
+00:57:56,478 --> 00:57:59,004
+Okay, and you, Jesse?
+
+773
+00:57:59,029 --> 00:58:03,473
+In terms of software engineering, maths,
+
+774
+00:58:03,498 --> 00:58:09,425
+we can go into other fields,
+but your feeling also about education.
+
+775
+00:58:09,450 --> 00:58:14,333
+If you want to go a little
+bit into maybe even education
+
+776
+00:58:14,358 --> 00:58:18,803
+of our own children, how we can help them.
+
+777
+00:58:18,828 --> 00:58:23,765
+How do you see things changing
+over the next few years?
+
+778
+00:58:23,790 --> 00:58:29,369
+Gosh, I think my guess is
+
+779
+00:58:29,394 --> 00:58:33,741
+that we're going to be using these things
+more and more as research assistants,
+
+780
+00:58:33,766 --> 00:58:39,209
+especially in middle school,
+high school, teenage years.
+
+781
+00:58:39,234 --> 00:58:43,806
+I think we already start
+to see that to some extent.
+
+782
+00:58:43,831 --> 00:58:50,556
+And then at the university level,
+undergraduate and graduate level.
+
+783
+00:58:50,581 --> 00:58:55,298
+What's interesting is that some people
+are fearing that there's a kind of,
+
+784
+00:58:55,323 --> 00:59:00,091
+let's say it's called deskilling,
+the loss of skill,
+
+785
+00:59:00,116 --> 00:59:03,266
+loss of cognitive skill
+or loss of reasoning ability,
+
+786
+00:59:03,291 --> 00:59:08,957
+or loss of interest in trying
+to find out what's true.
+
+787
+00:59:08,982 --> 00:59:11,234
+I think to some extent that's right,
+
+788
+00:59:11,259 --> 00:59:17,882
+but I might expect a bit of a golden
+age going on in some sense.
+
+789
+00:59:17,907 --> 00:59:21,350
+I think a lot of the basic
+stuff is going to be understood,
+
+790
+00:59:21,375 --> 00:59:27,218
+or at least more widely understood. A lot
+of what used to be really difficult things
+
+791
+00:59:27,243 --> 00:59:31,033
+to get into, maybe students might
+want to step into these areas.
+
+792
+00:59:31,058 --> 00:59:35,587
+They have understandable questions
+about certain things.
+
+793
+00:59:35,612 --> 00:59:41,275
+They can just step into these areas,
+even at, let's say, teenage years.
+
+794
+00:59:41,300 --> 00:59:44,707
+They can start to get
+interested in math stuff,
+
+795
+00:59:44,732 --> 00:59:49,208
+science stuff in all different ways.
+
+796
+00:59:49,233 --> 00:59:53,906
+I think it's going to be very turbulent.
+You're going to have, on the one hand,
+
+797
+00:59:53,931 --> 01:00:00,635
+probably many students who are perhaps
+getting higher grades than they deserve.
+
+798
+01:00:00,660 --> 01:00:02,975
+That's always been true, right?
+
+799
+01:00:03,000 --> 01:00:07,597
+Now it's really going to be true.
+
+800
+01:00:07,622 --> 01:00:13,225
+The possibility of students getting
+their bachelor's degree or a master's
+
+801
+01:00:13,250 --> 01:00:17,446
+degree even though they probably
+didn't really do much work for that.
+
+802
+01:00:17,471 --> 01:00:22,948
+There might be a first few years where
+that might happen and we probably have
+
+803
+01:00:22,973 --> 01:00:28,927
+to change the rules, change
+what we mean by bachelor's degree,
+
+804
+01:00:28,952 --> 01:00:33,963
+master's degree, even PhD and beyond.
+
+805
+01:00:33,988 --> 01:00:37,190
+In this transition phase
+there might be turbulence.
+
+806
+01:00:37,215 --> 01:00:41,012
+There might be scandals,
+there might be embarrassing things
+
+807
+01:00:41,037 --> 01:00:45,780
+that happen.
+
+808
+01:00:45,805 --> 01:00:50,859
+At the same time I also think that there's
+a bit of a golden age coming here
+
+809
+01:00:50,884 --> 01:00:55,038
+where a lot of new avenues
+of research and a lot of roads
+
+810
+01:00:55,063 --> 01:01:00,236
+that were previously closed,
+or “That's too high of a climb.
+
+811
+01:01:00,261 --> 01:01:04,136
+I'm not going to do that. I can't do
+that.” But now it's not like this anymore.
+
+812
+01:01:04,161 --> 01:01:07,810
+It's more like this.
+
+813
+01:01:07,835 --> 01:01:10,603
+As for software engineering, I don't know.
+
+814
+01:01:10,628 --> 01:01:15,138
+I feel like to some extent
+we're already today living
+
+815
+01:01:15,163 --> 01:01:19,663
+in a world where things
+have already transitioned.
+
+816
+01:01:19,688 --> 01:01:22,042
+I feel really bad especially for people
+
+817
+01:01:22,067 --> 01:01:25,198
+who are just getting started
+in software engineering.
+
+818
+01:01:25,223 --> 01:01:29,855
+People who are really good
+at high school, they're 18,
+
+819
+01:01:29,880 --> 01:01:33,837
+19, 20 years old and they want to go
+into programming or something like that.
+
+820
+01:01:33,862 --> 01:01:37,037
+Or they just finished
+their bachelor's degree, for instance.
+
+821
+01:01:37,062 --> 01:01:38,890
+I think that's going to be tough.
+
+822
+01:01:38,915 --> 01:01:42,627
+I can understand that for people more
+in the middle and the senior level,
+
+823
+01:01:42,652 --> 01:01:46,049
+like Lucas was saying, things like
+a specification might become more
+
+824
+01:01:46,074 --> 01:01:50,365
+and more valuable. That level
+of thinking is going to be more
+
+825
+01:01:50,390 --> 01:01:56,255
+and more important.
+
+826
+01:01:56,280 --> 01:01:58,640
+I agree.
+
+827
+01:01:58,665 --> 01:02:04,008
+I think I'm personally very excited about…
+
+828
+01:02:04,033 --> 01:02:08,129
+I'm not involved in academia
+or teaching at university,
+
+829
+01:02:08,154 --> 01:02:13,469
+but I'm also very excited, with teenage
+children, how I can use these tools
+
+830
+01:02:13,494 --> 01:02:19,681
+to better help them to improve themselves,
+
+831
+01:02:19,706 --> 01:02:25,355
+to learn and to sometimes even
+step into areas that alone
+
+832
+01:02:25,380 --> 01:02:30,647
+they would probably feel like they
+wouldn't be capable, it would be too much.
+
+833
+01:02:30,672 --> 01:02:35,150
+When I think about LLMs
+for education, I always think,
+
+834
+01:02:35,175 --> 01:02:39,017
+okay, everyone can have
+their own extremely patient tutor
+
+835
+01:02:39,042 --> 01:02:44,470
+that will explain the same thing
+in a hundred different ways.
+
+836
+01:02:44,495 --> 01:02:48,817
+Visually, in prose, as a poem, as a song,
+
+837
+01:02:48,842 --> 01:02:52,723
+as a comic book, in crazy areas.
+
+838
+01:02:52,748 --> 01:02:58,447
+I have to say, for example,
+one of the things that really excited me
+
+839
+01:02:58,472 --> 01:03:04,244
+reading at university was
+this comic book about logic.
+
+840
+01:03:04,269 --> 01:03:07,881
+I think it was called Logicomix.
+
+841
+01:03:07,906 --> 01:03:11,424
+I think that really motivated me
+
+842
+01:03:11,449 --> 01:03:15,192
+to learn a little bit more about logic.
+
+843
+01:03:15,217 --> 01:03:18,619
+If we have more of those available
+
+844
+01:03:18,644 --> 01:03:23,573
+for all sorts of areas,
+
+845
+01:03:23,598 --> 01:03:28,559
+and if children themselves can create
+these for things that they want
+
+846
+01:03:28,584 --> 01:03:33,035
+to learn, it's just great.
+
+847
+01:03:33,060 --> 01:03:37,859
+With regard to software engineering,
+
+848
+01:03:37,884 --> 01:03:42,926
+I do see that the lower
+levels of programming,
+
+849
+01:03:42,951 --> 01:03:49,222
+the coding and the creation
+of tests and so on,
+
+850
+01:03:49,247 --> 01:03:53,796
+are being eaten away and mostly
+have already been eaten away.
+
+851
+01:03:53,821 --> 01:03:57,898
+We're left with the strategy, right?
+
+852
+01:03:57,923 --> 01:03:59,990
+How to implement something,
+
+853
+01:04:00,015 --> 01:04:05,217
+how to connect two components together.
+
+854
+01:04:05,242 --> 01:04:11,337
+In the end, it's my opinion that it's
+making software engineering more human.
+
+855
+01:04:11,362 --> 01:04:16,973
+It's making you more collaborative,
+because now we have our components
+
+856
+01:04:16,998 --> 01:04:20,625
+that we developed with LLMs and we need
+to chat with each other and come
+
+857
+01:04:20,650 --> 01:04:25,120
+to an agreement on how we're going to turn
+these different components into a larger
+
+858
+01:04:25,145 --> 01:04:29,253
+system that's going to benefit me
+and it's going to benefit you.
+
+859
+01:04:29,278 --> 01:04:34,841
+The problem I see is that we had
+traditionally a lot of people
+
+860
+01:04:34,866 --> 01:04:41,489
+in programming that were almost like these
+
+861
+01:04:41,514 --> 01:04:47,425
+lone wolves, that saw themselves
+as artisans of code,
+
+862
+01:04:47,450 --> 01:04:52,693
+that would think through every
+single keyword, every single comma
+
+863
+01:04:52,718 --> 01:04:58,193
+and semicolon and
+how the code looks and so on.
+
+864
+01:04:58,218 --> 01:05:03,992
+I think those people are
+already having a realization
+
+865
+01:05:04,017 --> 01:05:08,568
+that this part of coding is gone.
+
+866
+01:05:08,593 --> 01:05:12,090
+And the part that's not gone,
+it will be gone soon.
+
+867
+01:05:12,115 --> 01:05:15,458
+What's left is a very human part.
+
+868
+01:05:15,483 --> 01:05:20,230
+Like you said, Jesse, if you go into
+university thinking you're going
+
+869
+01:05:20,255 --> 01:05:24,151
+to do this artisan thing of coding,
+and you're going to be living alone
+
+870
+01:05:24,176 --> 01:05:28,330
+in your bedroom without talking
+to anyone and just pushing amazing code,
+
+871
+01:05:28,355 --> 01:05:34,701
+one function per day, that's over.
+
+872
+01:05:34,726 --> 01:05:39,362
+But I am personally still
+very excited about the future,
+
+873
+01:05:39,387 --> 01:05:45,533
+about software engineering and sciences
+in general and even more about education.
+
+874
+01:05:45,558 --> 01:05:50,025
+Lucas, last words for today.
+
+875
+01:05:50,050 --> 01:05:53,994
+Just to complement what you said
+about the specification,
+
+876
+01:05:54,019 --> 01:05:57,691
+if you look at other fields,
+for example people from electrical
+
+877
+01:05:57,716 --> 01:06:01,241
+or control engineering,
+those people use a lot of MATLAB.
+
+878
+01:06:01,266 --> 01:06:07,299
+In some sense they work at the spec level,
+more on the mathematical representation.
+
+879
+01:06:07,324 --> 01:06:11,087
+They use Simulink, the blocks
+that they connect, the components, etc.
+
+880
+01:06:11,112 --> 01:06:13,806
+Click on the button and
+then produce the C code
+
+881
+01:06:13,831 --> 01:06:16,353
+that is going to run on
+some other platform.
+
+882
+01:06:16,378 --> 01:06:20,724
+In other fields that already happens.
+
+883
+01:06:20,749 --> 01:06:25,933
+Then you have all the tool support
+for people to work on this.
+
+884
+01:06:25,958 --> 01:06:32,304
+For the other part about
+education, as I mentioned,
+
+885
+01:06:32,329 --> 01:06:36,634
+we want to make sure that these
+students understand the concepts,
+
+886
+01:06:36,659 --> 01:06:40,572
+the theory, even if they use those LLMs.
+
+887
+01:06:40,597 --> 01:06:46,102
+For example, what's happened here very
+recently with final year projects.
+
+888
+01:06:46,127 --> 01:06:50,103
+They try to use the LLM to help
+them to work on the final year,
+
+889
+01:06:50,128 --> 01:06:53,401
+but then they have a defense.
+
+890
+01:06:53,426 --> 01:06:57,870
+They have a presentation that they
+have to give and present the work,
+
+891
+01:06:57,895 --> 01:07:02,193
+and then we as academics have
+to ask questions to make sure
+
+892
+01:07:02,218 --> 01:07:06,049
+that they understand what they have done.
+
+893
+01:07:06,074 --> 01:07:09,866
+That creates a bit more work
+
+894
+01:07:09,891 --> 01:07:13,366
+for us to make sure that we have
+that face-to-face interaction.
+
+895
+01:07:13,391 --> 01:07:17,833
+We ask the right questions and then
+they can answer. Sometimes they get lost
+
+896
+01:07:17,858 --> 01:07:22,193
+because they use an LLM and they
+don't know much what's happening.
+
+897
+01:07:22,218 --> 01:07:24,153
+As I said, it's a transformation.
+
+898
+01:07:24,178 --> 01:07:27,830
+I think everyone in the field
+of education is now learning how
+
+899
+01:07:27,855 --> 01:07:31,929
+to cope with that technology.
+
+900
+01:07:31,954 --> 01:07:36,672
+Thank you. Jesse, last words?
+
+901
+01:07:36,697 --> 01:07:39,569
+I also want to echo that I feel
+
+902
+01:07:39,594 --> 01:07:44,591
+that these tools enable a much
+more human side of programming.
+
+903
+01:07:44,616 --> 01:07:48,268
+I mean, yes, I get
+that it destroys part of it,
+
+904
+01:07:48,293 --> 01:07:52,497
+but it also opens up another
+part of it that was always there.
+
+905
+01:07:52,522 --> 01:07:54,968
+It's just harder to get to.
+
+906
+01:07:54,993 --> 01:07:59,702
+Only the most senior programmers
+could do work at the kind of level
+
+907
+01:07:59,727 --> 01:08:04,589
+that we're doing now.
+I'm having a great time.
+
+908
+01:08:04,614 --> 01:08:10,937
+It's a lot of fun and I wish and hope
+that other people can enjoy that as well.
+
+909
+01:08:10,962 --> 01:08:15,186
+Well, thank you very much. I think
+we have been now just past the hour.
+
+910
+01:08:15,211 --> 01:08:17,725
+I really, really want
+to thank you for this time.
+
+911
+01:08:17,750 --> 01:08:22,375
+I really, really enjoyed this chat and I
+hope to see you again soon. So bye-bye.
+
+912
+01:08:22,400 --> 01:08:24,455
+– Thank you, Paulo.
+– Bye-bye, everyone.
+
+913
+01:08:24,480 --> 01:08:26,395
+– Bye-bye.
+– Ciao.
+
+914
+01:08:26,500 --> 01:08:29,300
+[Instrumental theme returns]
+

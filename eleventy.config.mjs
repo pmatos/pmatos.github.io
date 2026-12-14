@@ -34,7 +34,10 @@ export default function (eleventyConfig) {
     .addPassthroughCopy({ "src/_11ty/_static/favicon": "favicon" })
     .addPassthroughCopy({ "src/_11ty/_static/img": "img" })
     .addPassthroughCopy({ "src/_11ty/_static/examples": "examples" })
-    .addPassthroughCopy({ "src/_11ty/_static/fonts": "fonts" });
+    .addPassthroughCopy({ "src/_11ty/_static/fonts": "fonts" })
+    .addPassthroughCopy({ "src/_11ty/_static/media": "media" });
+  // Downloadable transcripts are copied as they are, never rendered.
+  eleventyConfig.ignores.add("src/_11ty/_static/media/**");
 
   plate(eleventyConfig);
 

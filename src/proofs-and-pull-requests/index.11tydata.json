@@ -1,0 +1,5276 @@
+{
+ "episode": {
+  "title": "AI, Verification and Proofs",
+  "series": "Proofs and Pull Requests",
+  "credit": "A conversation with Jesse Alama and Lucas Cordeiro, moderated by Paulo Matos",
+  "recorded": "2026-12-09",
+  "duration": 4118.5,
+  "clock": "1:08:38",
+  "speakers": [
+   "Paulo Matos",
+   "Lucas Cordeiro",
+   "Jesse Alama"
+  ],
+  "chapters": [
+   {
+    "start": 0,
+    "end": 12,
+    "title": "Proofs and Pull Requests",
+    "id": "proofs-and-pull-requests",
+    "letter": "A",
+    "clock": "0:00",
+    "mins": 0,
+    "hasText": false
+   },
+   {
+    "start": 12,
+    "end": 183,
+    "title": "Introductions",
+    "id": "introductions",
+    "letter": "B",
+    "clock": "0:12",
+    "mins": 3,
+    "hasText": true
+   },
+   {
+    "start": 183,
+    "end": 443,
+    "title": "When AI became an engineering tool",
+    "id": "when-ai-became-an-engineering-tool",
+    "letter": "C",
+    "clock": "3:03",
+    "mins": 4,
+    "hasText": true
+   },
+   {
+    "start": 443,
+    "end": 712,
+    "title": "Lean and the Mathlib review queue",
+    "id": "lean-and-the-mathlib-review-queue",
+    "letter": "D",
+    "clock": "7:23",
+    "mins": 4,
+    "hasText": true
+   },
+   {
+    "start": 712,
+    "end": 908,
+    "title": "Repairing programs with a verifier",
+    "id": "repairing-programs-with-a-verifier",
+    "letter": "E",
+    "clock": "11:52",
+    "mins": 3,
+    "hasText": true
+   },
+   {
+    "start": 908,
+    "end": 1147,
+    "title": "What counts as coursework now?",
+    "id": "what-counts-as-coursework-now",
+    "letter": "F",
+    "clock": "15:08",
+    "mins": 4,
+    "hasText": true
+   },
+   {
+    "start": 1147,
+    "end": 1601,
+    "title": "Can you turn mathematics into code?",
+    "id": "can-you-turn-mathematics-into-code",
+    "letter": "G",
+    "clock": "19:07",
+    "mins": 8,
+    "hasText": true
+   },
+   {
+    "start": 1601,
+    "end": 1906,
+    "title": "Who deserves the prize?",
+    "id": "who-deserves-the-prize",
+    "letter": "H",
+    "clock": "26:41",
+    "mins": 5,
+    "hasText": true
+   },
+   {
+    "start": 1906,
+    "end": 2402,
+    "title": "What a software verifier needs from Lean",
+    "id": "what-a-software-verifier-needs-from-lean",
+    "letter": "I",
+    "clock": "31:46",
+    "mins": 8,
+    "hasText": true
+   },
+   {
+    "start": 2402,
+    "end": 2675,
+    "title": "Who writes the specification?",
+    "id": "who-writes-the-specification",
+    "letter": "J",
+    "clock": "40:02",
+    "mins": 5,
+    "hasText": true
+   },
+   {
+    "start": 2675,
+    "end": 2828,
+    "title": "Tau Ceti and the cost of checking changes",
+    "id": "tau-ceti-and-the-cost-of-checking-changes",
+    "letter": "K",
+    "clock": "44:35",
+    "mins": 3,
+    "hasText": true
+   },
+   {
+    "start": 2828,
+    "end": 2962,
+    "title": "How can a bug survive a proof?",
+    "id": "how-can-a-bug-survive-a-proof",
+    "letter": "L",
+    "clock": "47:08",
+    "mins": 2,
+    "hasText": true
+   },
+   {
+    "start": 2962,
+    "end": 3188,
+    "title": "Lucas uses ESBMC to verify ESBMC",
+    "id": "lucas-uses-esbmc-to-verify-esbmc",
+    "letter": "M",
+    "clock": "49:22",
+    "mins": 4,
+    "hasText": true
+   },
+   {
+    "start": 3188,
+    "end": 3387,
+    "title": "What will software engineers do in five years?",
+    "id": "what-will-software-engineers-do-in-five-years",
+    "letter": "N",
+    "clock": "53:08",
+    "mins": 3,
+    "hasText": true
+   },
+   {
+    "start": 3387,
+    "end": 3716,
+    "title": "How do you teach when everyone has an AI tutor?",
+    "id": "how-do-you-teach-when-everyone-has-an-ai-tutor",
+    "letter": "O",
+    "clock": "56:27",
+    "mins": 5,
+    "hasText": true
+   },
+   {
+    "start": 3716,
+    "end": 4106,
+    "title": "The human side of programming",
+    "id": "the-human-side-of-programming",
+    "letter": "P",
+    "clock": "1:01:56",
+    "mins": 6,
+    "hasText": true
+   },
+   {
+    "start": 4106,
+    "end": 4118.5,
+    "title": "Closing credits",
+    "id": "closing-credits",
+    "letter": "Q",
+    "clock": "1:08:26",
+    "mins": 0,
+    "hasText": false
+   }
+  ],
+  "paragraphs": [
+   {
+    "id": "t12",
+    "t": 12.0,
+    "clock": "0:12",
+    "speaker": "Paulo Matos",
+    "ch": 1,
+    "segs": [
+     {
+      "t": 12.0,
+      "text": "First of all, thank you very much for coming."
+     },
+     {
+      "t": 15.43,
+      "text": "I want to start just with a brief round of introductions."
+     },
+     {
+      "t": 19.34,
+      "text": "Mine is going to be very brief."
+     },
+     {
+      "t": 21.69,
+      "text": "I am currently a compiler engineer at Igalia."
+     },
+     {
+      "t": 25.27,
+      "text": "I’ve been extremely interested in agentic AI, agentic coding,"
+     },
+     {
+      "t": 30.58,
+      "text": "what you can do with these tools, not just for software engineering but"
+     },
+     {
+      "t": 36.33,
+      "text": "also software verification and even personal uses of AI."
+     }
+    ]
+   },
+   {
+    "id": "t42",
+    "t": 42.91,
+    "clock": "0:42",
+    "speaker": "Paulo Matos",
+    "ch": 1,
+    "segs": [
+     {
+      "t": 42.91,
+      "text": "The amount of things that you can do with them!"
+     },
+     {
+      "t": 46.91,
+      "text": "That’s why I’m interested in talking to you,"
+     },
+     {
+      "t": 49.73,
+      "text": "because you guys are the real experts."
+     },
+     {
+      "t": 51.94,
+      "text": "If you can introduce yourselves, maybe we can start with Lucas. Go ahead."
+     }
+    ]
+   },
+   {
+    "id": "t57",
+    "t": 57.45,
+    "clock": "0:57",
+    "speaker": "Lucas Cordeiro",
+    "ch": 1,
+    "segs": [
+     {
+      "t": 57.45,
+      "text": "Yeah, good. I’m a professor of computer science at the University of Manchester."
+     },
+     {
+      "t": 62.06,
+      "text": "I lead the Systems and Software Security research group here,"
+     },
+     {
+      "t": 68.29,
+      "text": "and I’m also the Director of Business Engagement and Innovation."
+     },
+     {
+      "t": 73.14,
+      "text": "My research here lies in the field of program analysis,"
+     },
+     {
+      "t": 77.36,
+      "text": "program synthesis, software testing, security."
+     },
+     {
+      "t": 81.7,
+      "text": "I’m also involved in a few research projects related"
+     },
+     {
+      "t": 86.41,
+      "text": "to automated reasoning and software verification."
+     }
+    ]
+   },
+   {
+    "id": "t91",
+    "t": 91.38,
+    "clock": "1:31",
+    "speaker": "Lucas Cordeiro",
+    "ch": 1,
+    "segs": [
+     {
+      "t": 91.38,
+      "text": "I’m also the leading developer of the ESBMC tool, which is a software verifier"
+     },
+     {
+      "t": 97.2,
+      "text": "that can handle some industrial programming languages,"
+     },
+     {
+      "t": 100.81,
+      "text": "connected to SMT solvers. Now, recently, connected to Lean as well."
+     },
+     {
+      "t": 105.39,
+      "text": "So that’s about me."
+     }
+    ]
+   },
+   {
+    "id": "t108",
+    "t": 108.4,
+    "clock": "1:48",
+    "speaker": "Paulo Matos",
+    "ch": 1,
+    "segs": [
+     {
+      "t": 108.4,
+      "text": "Thank you, Lucas. What about you, Jesse?"
+     }
+    ]
+   },
+   {
+    "id": "t111",
+    "t": 111.99,
+    "clock": "1:51",
+    "speaker": "Jesse Alama",
+    "ch": 1,
+    "segs": [
+     {
+      "t": 111.99,
+      "text": "I’m Jesse. I was originally a compiler engineer at Igalia."
+     },
+     {
+      "t": 116.3,
+      "text": "There’s been some reorganization internally there,"
+     },
+     {
+      "t": 121.76,
+      "text": "and now I work on things that are more closely related to web languages."
+     },
+     {
+      "t": 126.63,
+      "text": "Things like TypeScript, JavaScript, WebAssembly to some extent."
+     },
+     {
+      "t": 132.54,
+      "text": "There’s some other things out there in the ecosystem, like source maps,"
+     },
+     {
+      "t": 136.4,
+      "text": "which is related to a lot of tooling in the web languages space."
+     }
+    ]
+   },
+   {
+    "id": "t141",
+    "t": 141.35,
+    "clock": "2:21",
+    "speaker": "Jesse Alama",
+    "ch": 1,
+    "segs": [
+     {
+      "t": 141.35,
+      "text": "I also have been using Lean for quite a long time."
+     },
+     {
+      "t": 145.98,
+      "text": "I help out with the Mathlib project."
+     },
+     {
+      "t": 148.78,
+      "text": "I help out with the CSLib, a computer science library project."
+     },
+     {
+      "t": 154.25,
+      "text": "For the last few years I’ve been organizing a Lean conference,"
+     },
+     {
+      "t": 158.27,
+      "text": "a one-day conference hosted usually in Berlin, in Germany."
+     },
+     {
+      "t": 164.52,
+      "text": "The upcoming edition will be February 25th, 2027."
+     },
+     {
+      "t": 169.82,
+      "text": "It’s an exciting time for Lean and for software engineering."
+     },
+     {
+      "t": 175.28,
+      "text": "It’s really a Wild West frontier"
+     },
+     {
+      "t": 179.68,
+      "text": "mentality."
+     }
+    ]
+   },
+   {
+    "id": "t183",
+    "t": 183.67,
+    "clock": "3:03",
+    "speaker": "Paulo Matos",
+    "ch": 2,
+    "segs": [
+     {
+      "t": 183.67,
+      "text": "Thank you."
+     },
+     {
+      "t": 185.86,
+      "text": "This leads us very well into where I would like to start."
+     },
+     {
+      "t": 191.64,
+      "text": "There are two things. One happened recently,"
+     },
+     {
+      "t": 195.49,
+      "text": "which was the fourth anniversary of the ChatGPT announcement."
+     },
+     {
+      "t": 200.04,
+      "text": "If you remember, ChatGPT was announced November 30th,"
+     },
+     {
+      "t": 206.18,
+      "text": "2022. I remember I started using it a couple of weeks later."
+     },
+     {
+      "t": 211.66,
+      "text": "For some reason I didn’t pick it up straight away."
+     }
+    ]
+   },
+   {
+    "id": "t215",
+    "t": 215.26,
+    "clock": "3:35",
+    "speaker": "Paulo Matos",
+    "ch": 2,
+    "segs": [
+     {
+      "t": 215.26,
+      "text": "I think mid-December I started using it."
+     },
+     {
+      "t": 218.36,
+      "text": "I remember being at a family Christmas dinner and talking about this amazing"
+     },
+     {
+      "t": 222.85,
+      "text": "thing that you could talk to and it would reply almost as if it was a human."
+     },
+     {
+      "t": 228.72,
+      "text": "It was great. And here we are four years later."
+     }
+    ]
+   },
+   {
+    "id": "t231",
+    "t": 231.57,
+    "clock": "3:51",
+    "speaker": "Paulo Matos",
+    "ch": 2,
+    "segs": [
+     {
+      "t": 231.57,
+      "text": "The other thing that is going to be an anniversary is,"
+     },
+     {
+      "t": 236.78,
+      "text": "I think a lot of people, a big percentage of developers,"
+     },
+     {
+      "t": 242.53,
+      "text": "had a large"
+     },
+     {
+      "t": 246.39,
+      "text": "revelation last Christmas season."
+     },
+     {
+      "t": 251.07,
+      "text": "A lot of people point to the release of Opus,"
+     },
+     {
+      "t": 255.48,
+      "text": "if I’m not mistaken it was Opus 4.5,"
+     },
+     {
+      "t": 259.08,
+      "text": "just before or around the Christmas season last year."
+     },
+     {
+      "t": 264.49,
+      "text": "For a lot of people it was the moment where AI went from “It can’t do any"
+     },
+     {
+      "t": 269.21,
+      "text": "coding, it makes a lot of mistakes” to “Okay, this is getting serious now.”"
+     }
+    ]
+   },
+   {
+    "id": "t274",
+    "t": 274.73,
+    "clock": "4:34",
+    "speaker": "Paulo Matos",
+    "ch": 2,
+    "segs": [
+     {
+      "t": 274.73,
+      "text": "We’re coming up to this anniversary"
+     },
+     {
+      "t": 278.92,
+      "text": "and I just wanted to ask you,"
+     },
+     {
+      "t": 282.71,
+      "text": "over this past year of 2026,"
+     },
+     {
+      "t": 288.18,
+      "text": "you probably already experimented with it before,"
+     },
+     {
+      "t": 291.44,
+      "text": "but this year was the year where companies and even people"
+     },
+     {
+      "t": 296.32,
+      "text": "who have never done any coding started using it for all sorts of things."
+     },
+     {
+      "t": 300.41,
+      "text": "How did work change, both for you, Lucas,"
+     },
+     {
+      "t": 306.67,
+      "text": "in academia and teaching, but also Jesse, doing formal verification?"
+     },
+     {
+      "t": 313.11,
+      "text": "Jesse, what’s your take on this? How did things change?"
+     },
+     {
+      "t": 317.88,
+      "text": "What is most exciting for you at the moment?"
+     }
+    ]
+   },
+   {
+    "id": "t323",
+    "t": 323.03,
+    "clock": "5:23",
+    "speaker": "Jesse Alama",
+    "ch": 2,
+    "segs": [
+     {
+      "t": 323.03,
+      "text": "I can talk about things a little bit on the Lean side."
+     },
+     {
+      "t": 328.01,
+      "text": "On the software engineering side,"
+     },
+     {
+      "t": 331.32,
+      "text": "I think my story is perhaps a bit similar to yours."
+     },
+     {
+      "t": 334.28,
+      "text": "I remember the ChatGPT announcement, but also similar to you,"
+     },
+     {
+      "t": 338.62,
+      "text": "I didn’t immediately pick it up."
+     },
+     {
+      "t": 341.76,
+      "text": "I remember some internal chats at Igalia around that time."
+     },
+     {
+      "t": 347.77,
+      "text": "People were really excited and somehow I didn’t really get excited."
+     }
+    ]
+   },
+   {
+    "id": "t353",
+    "t": 353.59,
+    "clock": "5:53",
+    "speaker": "Jesse Alama",
+    "ch": 2,
+    "segs": [
+     {
+      "t": 353.59,
+      "text": "I didn’t try it. I didn’t log in. I didn’t sign up for an account."
+     },
+     {
+      "t": 356.96,
+      "text": "Not because of any skepticism, but more like,"
+     },
+     {
+      "t": 359.37,
+      "text": "this was the first time people were doing these things. It sounds like a game."
+     },
+     {
+      "t": 363.75,
+      "text": "Everyone’s so excited. It’s like a new video game to play or a new chatbot."
+     },
+     {
+      "t": 369.63,
+      "text": "Initially I didn’t consider it as a tool for engineering."
+     },
+     {
+      "t": 374.76,
+      "text": "It was more like a funny website, like a meme website or something like that."
+     },
+     {
+      "t": 381.0,
+      "text": "Looking back in hindsight, that’s perhaps a bit embarrassing, but I’ve grown up."
+     }
+    ]
+   },
+   {
+    "id": "t387",
+    "t": 387.62,
+    "clock": "6:27",
+    "speaker": "Jesse Alama",
+    "ch": 2,
+    "segs": [
+     {
+      "t": 387.62,
+      "text": "I think people have been using these tools"
+     },
+     {
+      "t": 390.87,
+      "text": "to different degrees for some time now."
+     },
+     {
+      "t": 394.64,
+      "text": "Looking back at some of the people who were very early in the AI space,"
+     },
+     {
+      "t": 399.03,
+      "text": "people were getting some traction out of ChatGPT 3.5 right away."
+     },
+     {
+      "t": 404.49,
+      "text": "I remember listening to a talk by, I think,"
+     },
+     {
+      "t": 407.88,
+      "text": "Steve Yegge, one of the guys who’s in this space."
+     },
+     {
+      "t": 411.03,
+      "text": "He said, “I was amazed to see that I could generate Emacs Lisp"
+     },
+     {
+      "t": 416.27,
+      "text": "using ChatGPT 3.5.”"
+     }
+    ]
+   },
+   {
+    "id": "t422",
+    "t": 422.1,
+    "clock": "7:02",
+    "speaker": "Jesse Alama",
+    "ch": 2,
+    "segs": [
+     {
+      "t": 422.1,
+      "text": "We look back at these tools and they’re very primitive, looking at them today."
+     },
+     {
+      "t": 427.31,
+      "text": "But even then I think we could see there’s a little bit of something different"
+     },
+     {
+      "t": 432.41,
+      "text": "going on. There’s probably a reason why they announced GPT-3.5"
+     },
+     {
+      "t": 437.03,
+      "text": "but not 3.4 and not 3.3, right?"
+     },
+     {
+      "t": 440.41,
+      "text": "There’s something special going on there."
+     }
+    ]
+   },
+   {
+    "id": "t443",
+    "t": 443.86,
+    "clock": "7:23",
+    "speaker": "Jesse Alama",
+    "ch": 3,
+    "segs": [
+     {
+      "t": 443.86,
+      "text": "Looking at the Lean space, especially in the Mathlib Initiative,"
+     },
+     {
+      "t": 450.04,
+      "text": "the Mathlib project, last year was around this time"
+     },
+     {
+      "t": 456.86,
+      "text": "when the commit rate went vertical,"
+     },
+     {
+      "t": 461.2,
+      "text": "or nearly vertical."
+     },
+     {
+      "t": 466.43,
+      "text": "Before that time there were a number of people who were using AI tools to help"
+     },
+     {
+      "t": 471.41,
+      "text": "with writing Lean and doing traditional mathematics stuff."
+     },
+     {
+      "t": 476.89,
+      "text": "But as you say, the tools weren’t necessarily the best."
+     },
+     {
+      "t": 480.47,
+      "text": "They required quite a lot of hand-holding. You needed to be a very patient,"
+     },
+     {
+      "t": 485.66,
+      "text": "very dedicated user to get high-quality output out of these things."
+     }
+    ]
+   },
+   {
+    "id": "t491",
+    "t": 491.08,
+    "clock": "8:11",
+    "speaker": "Jesse Alama",
+    "ch": 3,
+    "segs": [
+     {
+      "t": 491.08,
+      "text": "But then as the models got better and better, straightforward users,"
+     },
+     {
+      "t": 496.62,
+      "text": "people who are not necessarily trained in these AI tools, could get very"
+     },
+     {
+      "t": 502.42,
+      "text": "high-quality results starting around this time last year."
+     },
+     {
+      "t": 508.75,
+      "text": "The Mathlib folks were under pressure."
+     },
+     {
+      "t": 513.83,
+      "text": "They have an immense number of PRs to review."
+     },
+     {
+      "t": 518.1,
+      "text": "The Mathlib project is a bit unusual."
+     },
+     {
+      "t": 521.73,
+      "text": "That’s all just human mathematicians, and very good mathematicians."
+     },
+     {
+      "t": 528.5,
+      "text": "They just don’t have all that much time."
+     },
+     {
+      "t": 530.68,
+      "text": "They’re obviously teaching or they have other things going on."
+     }
+    ]
+   },
+   {
+    "id": "t534",
+    "t": 534.57,
+    "clock": "8:54",
+    "speaker": "Jesse Alama",
+    "ch": 3,
+    "segs": [
+     {
+      "t": 534.57,
+      "text": "At the same time other folks could see what was coming."
+     },
+     {
+      "t": 539.07,
+      "text": "There was some philanthropic organization, Renaissance Philanthropy,"
+     },
+     {
+      "t": 543.51,
+      "text": "that started funding Mathlib contributors"
+     },
+     {
+      "t": 548.46,
+      "text": "and Mathlib reviewers because they could see that Mathlib is very important."
+     },
+     {
+      "t": 553.43,
+      "text": "It’s important that it grows, but we just cannot manage the flood of incoming stuff."
+     }
+    ]
+   },
+   {
+    "id": "t559",
+    "t": 559.91,
+    "clock": "9:19",
+    "speaker": "Jesse Alama",
+    "ch": 3,
+    "segs": [
+     {
+      "t": 559.91,
+      "text": "And not to say that it’s all junk."
+     },
+     {
+      "t": 562.27,
+      "text": "It’s good stuff, but we just can’t review it, right?"
+     },
+     {
+      "t": 566.83,
+      "text": "I think we talk a lot about spam and junk and stuff like that,"
+     },
+     {
+      "t": 570.61,
+      "text": "and that’s obviously true, but there’s also a flood of great stuff."
+     },
+     {
+      "t": 574.6,
+      "text": "You hinted at some of these landmark achievements that are going on daily"
+     },
+     {
+      "t": 579.0,
+      "text": "or weekly at this point, but that’s been going on for a little while now."
+     },
+     {
+      "t": 585.81,
+      "text": "On a smaller scale, right? Maybe not landmark results,"
+     },
+     {
+      "t": 589.26,
+      "text": "but lots of really great progress going on, and it’s just too much."
+     }
+    ]
+   },
+   {
+    "id": "t594",
+    "t": 594.34,
+    "clock": "9:54",
+    "speaker": "Jesse Alama",
+    "ch": 3,
+    "segs": [
+     {
+      "t": 594.34,
+      "text": "I can see that some players have stepped up in this space"
+     },
+     {
+      "t": 597.63,
+      "text": "and put money on the table to try to pay for people to review"
+     },
+     {
+      "t": 601.16,
+      "text": "and keep up the high quality standards."
+     },
+     {
+      "t": 605.41,
+      "text": "It’s an amazing time."
+     },
+     {
+      "t": 608.03,
+      "text": "It was really about a year ago that things really blew up also on the Lean side."
+     }
+    ]
+   },
+   {
+    "id": "t613",
+    "t": 613.49,
+    "clock": "10:13",
+    "speaker": "Paulo Matos",
+    "ch": 3,
+    "segs": [
+     {
+      "t": 613.49,
+      "text": "That’s amazing. There’s so many cool things happening on a daily basis."
+     },
+     {
+      "t": 618.71,
+      "text": "I log in and something else changed. When I prepared the agenda for this talk,"
+     },
+     {
+      "t": 623.7,
+      "text": "I was going to mention, of course, the huge breakthrough of having,"
+     },
+     {
+      "t": 629.51,
+      "text": "I think, this Anthropic mathematician, Levent Alpöge,"
+     },
+     {
+      "t": 633.92,
+      "text": "I hope I say his name correctly, proving the Riemann hypothesis."
+     },
+     {
+      "t": 638.99,
+      "text": "I thought, well, that’s going to be the big thing."
+     }
+    ]
+   },
+   {
+    "id": "t641",
+    "t": 641.76,
+    "clock": "10:41",
+    "speaker": "Paulo Matos",
+    "ch": 3,
+    "segs": [
+     {
+      "t": 641.76,
+      "text": "Yesterday I noticed that he put out a couple of more proofs for huge problems"
+     },
+     {
+      "t": 647.08,
+      "text": "in number theory, like the abc conjecture and a couple of others."
+     },
+     {
+      "t": 651.87,
+      "text": "It’s impossible to prepare an agenda for something related to AI"
+     },
+     {
+      "t": 655.52,
+      "text": "or Lean these days that’s going to be actually up"
+     },
+     {
+      "t": 659.88,
+      "text": "to date by the time you need to use it. That’s incredible."
+     }
+    ]
+   },
+   {
+    "id": "t664",
+    "t": 664.47,
+    "clock": "11:04",
+    "speaker": "Paulo Matos",
+    "ch": 3,
+    "segs": [
+     {
+      "t": 664.47,
+      "text": "One of the things since the early beginnings of"
+     },
+     {
+      "t": 670.0,
+      "text": "ChatGPT was the impact this might have on education."
+     },
+     {
+      "t": 676.15,
+      "text": "Not just broader education in terms of university"
+     },
+     {
+      "t": 682.33,
+      "text": "and maybe high schools, and of course other levels, but also the way"
+     },
+     {
+      "t": 688.03,
+      "text": "we can help our children get better and improve and learn."
+     },
+     {
+      "t": 693.95,
+      "text": "I’m very curious to see what Lucas has to say about this with regard to"
+     },
+     {
+      "t": 698.09,
+      "text": "how his work changed, but also if you can already see a change"
+     },
+     {
+      "t": 703.29,
+      "text": "in how you teach and how the students learn."
+     },
+     {
+      "t": 706.64,
+      "text": "Because I bet the students are using these tools all the time, right?"
+     }
+    ]
+   },
+   {
+    "id": "t712",
+    "t": 712.2,
+    "clock": "11:52",
+    "speaker": "Lucas Cordeiro",
+    "ch": 4,
+    "segs": [
+     {
+      "t": 712.2,
+      "text": "Maybe I can start in that field looking from the research perspective."
+     },
+     {
+      "t": 718.39,
+      "text": "As you said, that was November 2022."
+     },
+     {
+      "t": 724.72,
+      "text": "I remember that I had a research collaboration with TII,"
+     },
+     {
+      "t": 728.25,
+      "text": "the Technology Innovation Institute in Abu Dhabi."
+     },
+     {
+      "t": 731.89,
+      "text": "They were also developing a language model."
+     },
+     {
+      "t": 736.4,
+      "text": "With that launch of ChatGPT in 2022, we started"
+     },
+     {
+      "t": 742.98,
+      "text": "looking at the integration of formal verification with LLMs."
+     }
+    ]
+   },
+   {
+    "id": "t749",
+    "t": 749.17,
+    "clock": "12:29",
+    "speaker": "Lucas Cordeiro",
+    "ch": 4,
+    "segs": [
+     {
+      "t": 749.17,
+      "text": "The first piece of research we did was"
+     },
+     {
+      "t": 753.15,
+      "text": "about program repair."
+     },
+     {
+      "t": 756.17,
+      "text": "There’s a paper with the title “Self-Healing Software”"
+     },
+     {
+      "t": 761.27,
+      "text": "that we put on arXiv in May 2023."
+     },
+     {
+      "t": 765.94,
+      "text": "The paper has already more than 200 citations."
+     },
+     {
+      "t": 768.97,
+      "text": "We started looking at how we can get a broken program and"
+     },
+     {
+      "t": 774.09,
+      "text": "then ask it to produce a patch, and then let’s verify that patch."
+     }
+    ]
+   },
+   {
+    "id": "t780",
+    "t": 780.2,
+    "clock": "13:00",
+    "speaker": "Lucas Cordeiro",
+    "ch": 4,
+    "segs": [
+     {
+      "t": 780.2,
+      "text": "I remember the outcome was quite bad because most of the patches"
+     },
+     {
+      "t": 785.83,
+      "text": "that ChatGPT used to produce couldn’t compile."
+     },
+     {
+      "t": 791.7,
+      "text": "But then you used to get feedback from the verifier."
+     },
+     {
+      "t": 795.27,
+      "text": "As you know, it’s connected to Clang,"
+     },
+     {
+      "t": 797.92,
+      "text": "and when it doesn’t compile you get the warnings. All those messages used"
+     },
+     {
+      "t": 802.55,
+      "text": "to help ChatGPT fix the program in a loop, right?"
+     },
+     {
+      "t": 808.04,
+      "text": "Then we could check and also pass compilation."
+     }
+    ]
+   },
+   {
+    "id": "t811",
+    "t": 811.72,
+    "clock": "13:31",
+    "speaker": "Lucas Cordeiro",
+    "ch": 4,
+    "segs": [
+     {
+      "t": 811.72,
+      "text": "The next step, now let’s do the verification."
+     },
+     {
+      "t": 815.47,
+      "text": "We did a very simple experiment to verify the program,"
+     },
+     {
+      "t": 819.95,
+      "text": "for example with a few unwindings of the loops."
+     },
+     {
+      "t": 824.35,
+      "text": "I remember that we put one or two unwinds only, and"
+     },
+     {
+      "t": 828.46,
+      "text": "then 67% of the programs could fail, for example, for out-of-bounds."
+     },
+     {
+      "t": 835.19,
+      "text": "I remember that we put some graphs to say, what are the most common mistakes"
+     },
+     {
+      "t": 839.4,
+      "text": "that ChatGPT used to make for C programs?"
+     },
+     {
+      "t": 842.98,
+      "text": "Out-of-bounds, arithmetic overflow, memory leaks."
+     },
+     {
+      "t": 846.18,
+      "text": "It was horrible."
+     }
+    ]
+   },
+   {
+    "id": "t851",
+    "t": 851.76,
+    "clock": "14:11",
+    "speaker": "Lucas Cordeiro",
+    "ch": 4,
+    "segs": [
+     {
+      "t": 851.76,
+      "text": "That was the start in terms of research."
+     },
+     {
+      "t": 856.24,
+      "text": "From that point our group started working quite a lot at the intersection of LLMs"
+     },
+     {
+      "t": 861.78,
+      "text": "and formal verification, on both sides."
+     },
+     {
+      "t": 864.69,
+      "text": "For example, also using LLMs to help scalability"
+     },
+     {
+      "t": 868.36,
+      "text": "in formal verification, to produce invariants."
+     },
+     {
+      "t": 872.75,
+      "text": "Always with that goal that you never trust what comes from the LLM, right?"
+     },
+     {
+      "t": 878.33,
+      "text": "Always use the verifier to check and then give feedback."
+     }
+    ]
+   },
+   {
+    "id": "t882",
+    "t": 882.18,
+    "clock": "14:42",
+    "speaker": "Lucas Cordeiro",
+    "ch": 4,
+    "segs": [
+     {
+      "t": 882.18,
+      "text": "We started exploring many ideas at that intersection."
+     },
+     {
+      "t": 886.44,
+      "text": "The research went quite well in that field."
+     },
+     {
+      "t": 890.61,
+      "text": "We managed to get some good papers out in the group."
+     },
+     {
+      "t": 894.88,
+      "text": "Even in terms of my citations, before LLMs it used to be like 300 citations per year,"
+     },
+     {
+      "t": 900.74,
+      "text": "400. Now I’m getting 1,600"
+     },
+     {
+      "t": 904.31,
+      "text": "because of those papers on LLMs and formal methods."
+     }
+    ]
+   },
+   {
+    "id": "t908",
+    "t": 908.9,
+    "clock": "15:08",
+    "speaker": "Lucas Cordeiro",
+    "ch": 5,
+    "segs": [
+     {
+      "t": 908.9,
+      "text": "For teaching, that has changed quite a lot."
+     },
+     {
+      "t": 912.91,
+      "text": "In the past, at least here in Manchester,"
+     },
+     {
+      "t": 916.17,
+      "text": "we used to have a balance with the coursework, where the students"
+     },
+     {
+      "t": 921.49,
+      "text": "could do the work at home and then submit, and then you mark, and the exam."
+     },
+     {
+      "t": 925.98,
+      "text": "It varies, for example 50/50, 60/40."
+     },
+     {
+      "t": 930.8,
+      "text": "It was a balance between the exam"
+     },
+     {
+      "t": 933.99,
+      "text": "and also the coursework that the students used to do."
+     }
+    ]
+   },
+   {
+    "id": "t938",
+    "t": 938.03,
+    "clock": "15:38",
+    "speaker": "Lucas Cordeiro",
+    "ch": 5,
+    "segs": [
+     {
+      "t": 938.03,
+      "text": "Nowadays it’s changing, right?"
+     },
+     {
+      "t": 940.14,
+      "text": "It’s 80% exam and 20% coursework"
+     },
+     {
+      "t": 944.58,
+      "text": "because we know that everyone is using LLMs."
+     },
+     {
+      "t": 948.13,
+      "text": "They’re getting better. They’re getting better, as you have seen,"
+     },
+     {
+      "t": 952.68,
+      "text": "not only in our daily work for software engineering,"
+     },
+     {
+      "t": 956.12,
+      "text": "but also to solve the coursework that you give to students."
+     },
+     {
+      "t": 961.53,
+      "text": "So we put 80% for the exam, 20% for coursework."
+     }
+    ]
+   },
+   {
+    "id": "t967",
+    "t": 967.68,
+    "clock": "16:07",
+    "speaker": "Lucas Cordeiro",
+    "ch": 5,
+    "segs": [
+     {
+      "t": 967.68,
+      "text": "Sometimes we put some recommendations."
+     },
+     {
+      "t": 970.33,
+      "text": "“Look, you have to try to do it by yourself for your learning.”"
+     },
+     {
+      "t": 975.96,
+      "text": "But it’s difficult, right? Things are changing quite a lot."
+     },
+     {
+      "t": 981.37,
+      "text": "We try to find ways"
+     },
+     {
+      "t": 985.66,
+      "text": "that they can use the LLMs in a way that can help them to learn as well."
+     },
+     {
+      "t": 991.58,
+      "text": "We give guidelines on how they can use the LLMs and so on."
+     },
+     {
+      "t": 996.63,
+      "text": "It’s a phase that’s changing the way that you teach,"
+     },
+     {
+      "t": 1000.69,
+      "text": "for sure, I would say."
+     }
+    ]
+   },
+   {
+    "id": "t1004",
+    "t": 1004.51,
+    "clock": "16:44",
+    "speaker": "Paulo Matos",
+    "ch": 5,
+    "segs": [
+     {
+      "t": 1004.51,
+      "text": "Okay, so this 80/20, that means this 20% where they have to do…"
+     }
+    ]
+   },
+   {
+    "id": "t1011",
+    "t": 1011.07,
+    "clock": "16:51",
+    "speaker": "Lucas Cordeiro",
+    "ch": 5,
+    "segs": [
+     {
+      "t": 1011.07,
+      "text": "Yeah, coursework."
+     }
+    ]
+   },
+   {
+    "id": "t1011b",
+    "t": 1011.95,
+    "clock": "16:51",
+    "speaker": "Paulo Matos",
+    "ch": 5,
+    "segs": [
+     {
+      "t": 1011.95,
+      "text": "Coursework is basically, if they get home and fire up ChatGPT"
+     },
+     {
+      "t": 1017.63,
+      "text": "and get it done, they get at least those 20% almost for free, right?"
+     },
+     {
+      "t": 1021.29,
+      "text": "Or do you have a face-to-face meeting"
+     },
+     {
+      "t": 1025.07,
+      "text": "where the student tries to explain what happened in those 20%?"
+     }
+    ]
+   },
+   {
+    "id": "t1028",
+    "t": 1028.18,
+    "clock": "17:08",
+    "speaker": "Lucas Cordeiro",
+    "ch": 5,
+    "segs": [
+     {
+      "t": 1028.18,
+      "text": "Yeah, that’s the point. That’s the point that we even discussed."
+     },
+     {
+      "t": 1031.45,
+      "text": "In the past especially, I don’t know for you guys,"
+     },
+     {
+      "t": 1034.31,
+      "text": "but for me in Brazil, the cohort is quite small."
+     },
+     {
+      "t": 1037.77,
+      "text": "Our cohorts for engineering, computer science,"
+     },
+     {
+      "t": 1041.66,
+      "text": "like 40, 50, 60 students."
+     },
+     {
+      "t": 1045.12,
+      "text": "There’s a lot of those activities that you have face to face with the professor,"
+     },
+     {
+      "t": 1050.86,
+      "text": "and then do some seminar or some exam that’s based on questions one-to-one."
+     },
+     {
+      "t": 1057.14,
+      "text": "You have that contact."
+     }
+    ]
+   },
+   {
+    "id": "t1058",
+    "t": 1058.58,
+    "clock": "17:38",
+    "speaker": "Lucas Cordeiro",
+    "ch": 5,
+    "segs": [
+     {
+      "t": 1058.58,
+      "text": "But then, for example, here in Manchester we have a cohort of 400,"
+     },
+     {
+      "t": 1064.19,
+      "text": "500."
+     },
+     {
+      "t": 1065.61,
+      "text": "During COVID I remember we had like 600, 700 students."
+     },
+     {
+      "t": 1071.45,
+      "text": "In particular, when I started here in the MSc, it was a small cohort."
+     },
+     {
+      "t": 1076.31,
+      "text": "I teach software security in the MSc, and when I started here I had like 30,"
+     },
+     {
+      "t": 1081.67,
+      "text": "40 students. I used to do something like I used to do in Brazil,"
+     },
+     {
+      "t": 1085.25,
+      "text": "for example get some seminars for the students."
+     }
+    ]
+   },
+   {
+    "id": "t1088",
+    "t": 1088.52,
+    "clock": "18:08",
+    "speaker": "Lucas Cordeiro",
+    "ch": 5,
+    "segs": [
+     {
+      "t": 1088.52,
+      "text": "“Here are the research papers. Work on that research paper."
+     },
+     {
+      "t": 1092.21,
+      "text": "Prepare a presentation. Try to implement that approach and the experiments."
+     },
+     {
+      "t": 1096.86,
+      "text": "Try to see whether we can advance what the authors have done, and then you present.”"
+     },
+     {
+      "t": 1101.61,
+      "text": "You present in front of the class, and then you ask questions,"
+     },
+     {
+      "t": 1105.12,
+      "text": "have that interaction. The students love that kind of activity."
+     },
+     {
+      "t": 1108.78,
+      "text": "I’ve done this for four or five years, but then they increased the number of students"
+     },
+     {
+      "t": 1113.7,
+      "text": "and with a hundred it’s impossible to do that."
+     }
+    ]
+   },
+   {
+    "id": "t1120",
+    "t": 1120.54,
+    "clock": "18:40",
+    "speaker": "Lucas Cordeiro",
+    "ch": 5,
+    "segs": [
+     {
+      "t": 1120.54,
+      "text": "The type of activity that you do face to face is more in labs."
+     },
+     {
+      "t": 1125.08,
+      "text": "You give the lab and then we can interact with the student and ask questions."
+     },
+     {
+      "t": 1131.81,
+      "text": "They can have that conversation with the academics,"
+     },
+     {
+      "t": 1136.93,
+      "text": "including me as the professor of the course, but also teaching assistants."
+     },
+     {
+      "t": 1142.01,
+      "text": "So yes, there is, but not that much because of the size of the cohort."
+     }
+    ]
+   },
+   {
+    "id": "t1147",
+    "t": 1147.19,
+    "clock": "19:07",
+    "speaker": "Paulo Matos",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1147.19,
+      "text": "Of course."
+     },
+     {
+      "t": 1149.28,
+      "text": "That’s very interesting. One of the things that I wanted"
+     },
+     {
+      "t": 1153.12,
+      "text": "to explore a little bit is going a little bit deeper into what I mentioned before,"
+     },
+     {
+      "t": 1158.76,
+      "text": "how AI is impacting mathematics through Lean."
+     },
+     {
+      "t": 1165.16,
+      "text": "How Lean is blowing up."
+     },
+     {
+      "t": 1167.65,
+      "text": "I saw tweets saying, “By 2030, Lean is going to be the new Python,"
+     },
+     {
+      "t": 1172.99,
+      "text": "where everyone is going to be writing Lean.”"
+     }
+    ]
+   },
+   {
+    "id": "t1177",
+    "t": 1177.03,
+    "clock": "19:37",
+    "speaker": "Paulo Matos",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1177.03,
+      "text": "It doesn’t mean that everyone agrees with it, but these ideas are starting"
+     },
+     {
+      "t": 1181.38,
+      "text": "to materialize because you see Lean basically everywhere now."
+     },
+     {
+      "t": 1187.2,
+      "text": "At least in my bubble, everything is Lean,"
+     },
+     {
+      "t": 1191.85,
+      "text": "formalized in Lean or proved in Lean."
+     },
+     {
+      "t": 1194.23,
+      "text": "Everyone wants to get into this Lean idea."
+     }
+    ]
+   },
+   {
+    "id": "t1199",
+    "t": 1199.43,
+    "clock": "19:59",
+    "speaker": "Paulo Matos",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1199.43,
+      "text": "It’s quite mind-blowing because in one sense AI"
+     },
+     {
+      "t": 1205.14,
+      "text": "first attacked programming, pure coding."
+     },
+     {
+      "t": 1211.65,
+      "text": "People who used to write beautiful, highly optimized code to do,"
+     },
+     {
+      "t": 1218.49,
+      "text": "I don’t know, some numerical methods or develop an extremely"
+     },
+     {
+      "t": 1224.68,
+      "text": "complex customer relationship management system or whatever."
+     },
+     {
+      "t": 1230.26,
+      "text": "There are very complex problems in coding that required minute details"
+     },
+     {
+      "t": 1235.4,
+      "text": "and a lot of attention to detail."
+     },
+     {
+      "t": 1237.85,
+      "text": "Slowly you started to see the LLMs getting better"
+     },
+     {
+      "t": 1241.04,
+      "text": "and taking that space."
+     }
+    ]
+   },
+   {
+    "id": "t1244",
+    "t": 1244.74,
+    "clock": "20:44",
+    "speaker": "Paulo Matos",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1244.74,
+      "text": "Because Lean almost reduces the problem"
+     },
+     {
+      "t": 1249.22,
+      "text": "of proving mathematics to coding, LLMs"
+     },
+     {
+      "t": 1256.01,
+      "text": "are really now good at proving new conjectures, right?"
+     },
+     {
+      "t": 1262.13,
+      "text": "If Lean didn’t exist, if you had no way"
+     },
+     {
+      "t": 1266.28,
+      "text": "to reduce the problem of mathematics"
+     },
+     {
+      "t": 1271.36,
+      "text": "and provability of a theorem or conjecture into coding,"
+     },
+     {
+      "t": 1276.93,
+      "text": "if you didn’t have this syntax and this whole system,"
+     },
+     {
+      "t": 1280.21,
+      "text": "then you wouldn’t be able to attack it."
+     }
+    ]
+   },
+   {
+    "id": "t1282",
+    "t": 1282.72,
+    "clock": "21:22",
+    "speaker": "Paulo Matos",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1282.72,
+      "text": "Sometimes I think about anything."
+     },
+     {
+      "t": 1286.4,
+      "text": "If you have a problem that you want solved,"
+     },
+     {
+      "t": 1289.24,
+      "text": "if you are able to think of a system that reduces that problem"
+     },
+     {
+      "t": 1293.1,
+      "text": "to coding, you’ll be able to attack it using LLMs. I don’t know, maybe biology"
+     },
+     {
+      "t": 1297.65,
+      "text": "or some other complex problem of the sciences."
+     }
+    ]
+   },
+   {
+    "id": "t1304",
+    "t": 1304.07,
+    "clock": "21:44",
+    "speaker": "Paulo Matos",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1304.07,
+      "text": "We’re seeing now that you have these humongous problems"
+     },
+     {
+      "t": 1309.45,
+      "text": "that for decades nobody managed to solve and they’re being solved in Lean."
+     },
+     {
+      "t": 1314.28,
+      "text": "You have Mathlib,"
+     },
+     {
+      "t": 1317.95,
+      "text": "CSLib trying to formalize different areas."
+     },
+     {
+      "t": 1324.46,
+      "text": "I’ve seen, from the outside of the community,"
+     },
+     {
+      "t": 1328.42,
+      "text": "videos of mathematicians mourning almost"
+     },
+     {
+      "t": 1333.7,
+      "text": "the death of mathematics as they know it and wondering, what is the future here?"
+     }
+    ]
+   },
+   {
+    "id": "t1340",
+    "t": 1340.26,
+    "clock": "22:20",
+    "speaker": "Paulo Matos",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1340.26,
+      "text": "I just wanted to have a feeling for where you stand, Jesse,"
+     },
+     {
+      "t": 1345.22,
+      "text": "in how you see these dynamics that are changing so fast. If you want"
+     },
+     {
+      "t": 1351.56,
+      "text": "to give a perspective of what’s happening from inside the community."
+     },
+     {
+      "t": 1355.42,
+      "text": "You started the Leaning"
+     },
+     {
+      "t": 1359.68,
+      "text": "In workshop two years ago and I assume"
+     },
+     {
+      "t": 1364.02,
+      "text": "that it’s going to have more and more weight within the community."
+     },
+     {
+      "t": 1369.84,
+      "text": "Where do you see this going forward and"
+     },
+     {
+      "t": 1373.85,
+      "text": "what is the goal here?"
+     }
+    ]
+   },
+   {
+    "id": "t1378",
+    "t": 1378.33,
+    "clock": "22:58",
+    "speaker": "Jesse Alama",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1378.33,
+      "text": "It’s really crazy because for"
+     },
+     {
+      "t": 1384.28,
+      "text": "so long mathematicians have known about this formalization stuff."
+     },
+     {
+      "t": 1390.36,
+      "text": "When I was doing my PhD, and I wrapped up in 2009, I was also doing things"
+     },
+     {
+      "t": 1396.06,
+      "text": "like theorem proving and proof assistants targeting mathematics."
+     },
+     {
+      "t": 1401.86,
+      "text": "So not software verification, but mathematics."
+     },
+     {
+      "t": 1406.05,
+      "text": "My audience was mathematicians."
+     }
+    ]
+   },
+   {
+    "id": "t1408",
+    "t": 1408.89,
+    "clock": "23:28",
+    "speaker": "Jesse Alama",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1408.89,
+      "text": "It was interesting because at that time,"
+     },
+     {
+      "t": 1411.67,
+      "text": "yes, there were a few mathematicians who knew about these things."
+     },
+     {
+      "t": 1415.04,
+      "text": "They knew about these weird logicians who are trying to model the world,"
+     },
+     {
+      "t": 1420.44,
+      "text": "including mathematics, and trying to prove things in mathematics,"
+     },
+     {
+      "t": 1424.09,
+      "text": "with some very limited success."
+     }
+    ]
+   },
+   {
+    "id": "t1427",
+    "t": 1427.96,
+    "clock": "23:47",
+    "speaker": "Jesse Alama",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1427.96,
+      "text": "At that time there were things like the Kepler conjecture,"
+     },
+     {
+      "t": 1431.73,
+      "text": "which is about the optimum way of packing spheres,"
+     },
+     {
+      "t": 1434.93,
+      "text": "the way that you see oranges stacked in a grocery store."
+     },
+     {
+      "t": 1440.32,
+      "text": "The mathematician Kepler essentially stated as a conjecture"
+     },
+     {
+      "t": 1444.74,
+      "text": "that this is the best way of taking spheres and optimally packing them"
+     },
+     {
+      "t": 1448.44,
+      "text": "in three-dimensional space. At the time that I was working on that,"
+     },
+     {
+      "t": 1453.31,
+      "text": "people were doing a formalization of that theorem."
+     },
+     {
+      "t": 1455.97,
+      "text": "Thomas Hales was the mathematician’s name, in a system called HOL Light,"
+     },
+     {
+      "t": 1461.35,
+      "text": "which still exists."
+     }
+    ]
+   },
+   {
+    "id": "t1464",
+    "t": 1464.31,
+    "clock": "24:24",
+    "speaker": "Jesse Alama",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1464.31,
+      "text": "But this was regarded as a very unusual thing to do."
+     },
+     {
+      "t": 1469.07,
+      "text": "Sure, there’s maybe four or five mathematicians in the world"
+     },
+     {
+      "t": 1472.56,
+      "text": "who are formalizing their mathematics,"
+     },
+     {
+      "t": 1476.31,
+      "text": "but we don’t really do that, right?"
+     },
+     {
+      "t": 1481.26,
+      "text": "Mathematics is just way too big."
+     },
+     {
+      "t": 1483.53,
+      "text": "It’s way too hard. It’s kind of a bizarre proposition."
+     },
+     {
+      "t": 1488.3,
+      "text": "You have to be a kind of crazy person to say things like “Let’s formalize"
+     },
+     {
+      "t": 1492.42,
+      "text": "mathematics,” even though it’s in principle possible."
+     }
+    ]
+   },
+   {
+    "id": "t1498",
+    "t": 1498.21,
+    "clock": "24:58",
+    "speaker": "Jesse Alama",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1498.21,
+      "text": "But then things evolved."
+     },
+     {
+      "t": 1500.32,
+      "text": "What’s funny is that shortly after I moved on,"
+     },
+     {
+      "t": 1505.27,
+      "text": "I had a postdoc in Portugal and I remember learning about the announcement of Lean 1,"
+     },
+     {
+      "t": 1511.68,
+      "text": "v1, by Leo. It was very closely tied"
+     },
+     {
+      "t": 1516.59,
+      "text": "to some kind of mathematics research project going on at the time."
+     },
+     {
+      "t": 1520.24,
+      "text": "I think Leo had a vision. His vision has been pretty consistent all these years,"
+     },
+     {
+      "t": 1524.96,
+      "text": "but it didn’t get that much traction."
+     }
+    ]
+   },
+   {
+    "id": "t1528",
+    "t": 1528.77,
+    "clock": "25:28",
+    "speaker": "Jesse Alama",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1528.77,
+      "text": "Then there was Lean v2, but the real thing was Lean v3."
+     },
+     {
+      "t": 1533.25,
+      "text": "I think that was 2014, 2015, something like that,"
+     },
+     {
+      "t": 1537.97,
+      "text": "when he started to do things and that started to get more people on board."
+     },
+     {
+      "t": 1543.02,
+      "text": "At that point you started to see more mainstream mathematicians."
+     },
+     {
+      "t": 1546.29,
+      "text": "At least it’s a small number, it’s really small, but it’s more than four or five."
+     },
+     {
+      "t": 1552.88,
+      "text": "Just remember, think about COVID times, exponential growth."
+     },
+     {
+      "t": 1557.77,
+      "text": "Just because you go from four or five to nine or ten,"
+     },
+     {
+      "t": 1561.82,
+      "text": "that actually is a big growth."
+     }
+    ]
+   },
+   {
+    "id": "t1565",
+    "t": 1565.65,
+    "clock": "26:05",
+    "speaker": "Jesse Alama",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1565.65,
+      "text": "Then we started with Lean v4."
+     },
+     {
+      "t": 1567.73,
+      "text": "I think that was in 2019, 2020, 2021, something like that."
+     },
+     {
+      "t": 1572.12,
+      "text": "That’s the current version of Lean, by the way."
+     },
+     {
+      "t": 1575.13,
+      "text": "Then you started to see things like Mathlib get more"
+     },
+     {
+      "t": 1578.9,
+      "text": "and more serious and grow and get more and more attention."
+     }
+    ]
+   },
+   {
+    "id": "t1582",
+    "t": 1582.73,
+    "clock": "26:22",
+    "speaker": "Jesse Alama",
+    "ch": 6,
+    "segs": [
+     {
+      "t": 1582.73,
+      "text": "Again, it takes a certain special kind of mathematician to be attracted to this."
+     },
+     {
+      "t": 1586.92,
+      "text": "Not all mathematicians really like this kind of thing."
+     },
+     {
+      "t": 1590.34,
+      "text": "It’s very fussy. “Mathematics isn’t programming."
+     },
+     {
+      "t": 1593.86,
+      "text": "How dare you? This is a kind of offensive thing"
+     },
+     {
+      "t": 1596.65,
+      "text": "that you’re doing here by programming mathematics.”"
+     }
+    ]
+   },
+   {
+    "id": "t1601",
+    "t": 1601.7,
+    "clock": "26:41",
+    "speaker": "Jesse Alama",
+    "ch": 7,
+    "segs": [
+     {
+      "t": 1601.7,
+      "text": "Then LLMs came into the picture"
+     },
+     {
+      "t": 1603.96,
+      "text": "and really scrambled things quite a bit."
+     },
+     {
+      "t": 1609.55,
+      "text": "I think there are many interesting questions given"
+     },
+     {
+      "t": 1614.69,
+      "text": "that we see all these results just falling away every day or every week."
+     },
+     {
+      "t": 1619.46,
+      "text": "One question is whether we still will have mathematics"
+     },
+     {
+      "t": 1623.19,
+      "text": "prizes."
+     }
+    ]
+   },
+   {
+    "id": "t1626",
+    "t": 1626.63,
+    "clock": "27:06",
+    "speaker": "Jesse Alama",
+    "ch": 7,
+    "segs": [
+     {
+      "t": 1626.63,
+      "text": "Here’s a bit of an unusual question."
+     },
+     {
+      "t": 1632.02,
+      "text": "Does Levent deserve, like, the Wolf Prize"
+     },
+     {
+      "t": 1636.18,
+      "text": "for using Claude?"
+     },
+     {
+      "t": 1641.32,
+      "text": "Or name your prize."
+     },
+     {
+      "t": 1644.62,
+      "text": "Mathematics has a number of very prestigious, incredible prizes."
+     },
+     {
+      "t": 1650.74,
+      "text": "But do you get a prize for being an extremely talented"
+     },
+     {
+      "t": 1654.46,
+      "text": "user of Claude?"
+     }
+    ]
+   },
+   {
+    "id": "t1659",
+    "t": 1659.03,
+    "clock": "27:39",
+    "speaker": "Jesse Alama",
+    "ch": 7,
+    "segs": [
+     {
+      "t": 1659.03,
+      "text": "People are at different levels in their use of Claude"
+     },
+     {
+      "t": 1662.46,
+      "text": "and these other tools in general, and that’s fine."
+     },
+     {
+      "t": 1665.6,
+      "text": "As you can imagine, it requires a lot of dedication, a lot of time and resources"
+     },
+     {
+      "t": 1670.16,
+      "text": "to solve these problems, together with a certain skill of using Claude."
+     },
+     {
+      "t": 1675.5,
+      "text": "I’m sure he has really incredible skills and loops and stuff like that."
+     },
+     {
+      "t": 1681.18,
+      "text": "I’m sure he’s an extremely advanced user of Claude, but that’s usually not"
+     },
+     {
+      "t": 1685.31,
+      "text": "what we mean when we think, “Let’s give this guy a Nobel Prize"
+     },
+     {
+      "t": 1689.01,
+      "text": "or the Wolf Prize,” or other kinds of prizes."
+     }
+    ]
+   },
+   {
+    "id": "t1694",
+    "t": 1694.05,
+    "clock": "28:14",
+    "speaker": "Jesse Alama",
+    "ch": 7,
+    "segs": [
+     {
+      "t": 1694.05,
+      "text": "I wonder if that’s part of the picture here."
+     },
+     {
+      "t": 1700.43,
+      "text": "I think also Terence Tao has been part of this discussion as well."
+     },
+     {
+      "t": 1705.05,
+      "text": "Terence Tao was very early in the whole AI meets mathematics,"
+     },
+     {
+      "t": 1709.82,
+      "text": "LLM and mathematics discussion."
+     },
+     {
+      "t": 1714.37,
+      "text": "He was very early on promoting this and drawing attention to"
+     },
+     {
+      "t": 1719.2,
+      "text": "how things like ChatGPT can be useful in mathematics. “This is not a toy."
+     },
+     {
+      "t": 1724.71,
+      "text": "We need to take this seriously. Here are some interesting results.”"
+     }
+    ]
+   },
+   {
+    "id": "t1728",
+    "t": 1728.67,
+    "clock": "28:48",
+    "speaker": "Jesse Alama",
+    "ch": 7,
+    "segs": [
+     {
+      "t": 1728.67,
+      "text": "You can still find some videos from Terence Tao from two"
+     },
+     {
+      "t": 1732.24,
+      "text": "or three years ago on YouTube where he’s sitting at his desktop"
+     },
+     {
+      "t": 1736.49,
+      "text": "and doing a kind of formalization with ChatGPT or something like that."
+     },
+     {
+      "t": 1743.11,
+      "text": "But then what’s interesting is that he and other mathematicians in the last six"
+     },
+     {
+      "t": 1748.34,
+      "text": "months or year or so are singing a different song about this stuff."
+     }
+    ]
+   },
+   {
+    "id": "t1755",
+    "t": 1755.03,
+    "clock": "29:15",
+    "speaker": "Jesse Alama",
+    "ch": 7,
+    "segs": [
+     {
+      "t": 1755.03,
+      "text": "Namely, wondering what’s going on here."
+     },
+     {
+      "t": 1757.44,
+      "text": "We’ve transformed mathematics from"
+     },
+     {
+      "t": 1761.04,
+      "text": "a scientific enterprise where we’re trying to find out new things"
+     },
+     {
+      "t": 1765.11,
+      "text": "about the world into an engineering enterprise where we just build something"
+     },
+     {
+      "t": 1770.54,
+      "text": "and then walk away and move on to the next project."
+     }
+    ]
+   },
+   {
+    "id": "t1775",
+    "t": 1775.36,
+    "clock": "29:35",
+    "speaker": "Paulo Matos",
+    "ch": 7,
+    "segs": [
+     {
+      "t": 1775.36,
+      "text": "Just a quick word here."
+     },
+     {
+      "t": 1780.24,
+      "text": "I saw a video of Terence saying"
+     },
+     {
+      "t": 1783.22,
+      "text": "that this is basically the industrialization of mathematics, right?"
+     },
+     {
+      "t": 1787.5,
+      "text": "Where we’re just turning these into factories."
+     }
+    ]
+   },
+   {
+    "id": "t1791",
+    "t": 1791.4,
+    "clock": "29:51",
+    "speaker": "Jesse Alama",
+    "ch": 7,
+    "segs": [
+     {
+      "t": 1791.4,
+      "text": "That’s right. I think it’s a really deep question."
+     },
+     {
+      "t": 1796.18,
+      "text": "In mathematics, on the one hand, we want to prove results."
+     },
+     {
+      "t": 1800.34,
+      "text": "We want to get our definitions right,"
+     },
+     {
+      "t": 1806.03,
+      "text": "with the goal of proving a theorem or answering"
+     },
+     {
+      "t": 1810.28,
+      "text": "a question, which is a kind of result."
+     },
+     {
+      "t": 1816.05,
+      "text": "But at the end of the day I think people are wondering, actually,"
+     },
+     {
+      "t": 1819.41,
+      "text": "I think that’s not quite it."
+     }
+    ]
+   },
+   {
+    "id": "t1820",
+    "t": 1820.89,
+    "clock": "30:20",
+    "speaker": "Jesse Alama",
+    "ch": 7,
+    "segs": [
+     {
+      "t": 1820.89,
+      "text": "I think the practice of mathematics is what it’s about."
+     },
+     {
+      "t": 1825.67,
+      "text": "The results matter, of course. We have questions."
+     },
+     {
+      "t": 1828.55,
+      "text": "We want to answer these questions. But there’s much more to it than that, right?"
+     },
+     {
+      "t": 1833.71,
+      "text": "We can’t just say, “Well, the Riemann hypothesis is true."
+     },
+     {
+      "t": 1838.81,
+      "text": "Next.”"
+     },
+     {
+      "t": 1841.63,
+      "text": "There has to be more to the picture than that."
+     },
+     {
+      "t": 1844.74,
+      "text": "I think that’s what some mathematicians are saying, and I agree."
+     }
+    ]
+   },
+   {
+    "id": "t1849",
+    "t": 1849.61,
+    "clock": "30:49",
+    "speaker": "Jesse Alama",
+    "ch": 7,
+    "segs": [
+     {
+      "t": 1849.61,
+      "text": "I think programmers have been struggling with this for maybe a bit longer,"
+     },
+     {
+      "t": 1853.75,
+      "text": "because a lot of these major mathematical results understandably are a bit"
+     },
+     {
+      "t": 1859.36,
+      "text": "trickier than improving my TypeScript or something."
+     },
+     {
+      "t": 1865.33,
+      "text": "Which is not to say that’s trivial, but a lot of heavy mathematics is heavy"
+     },
+     {
+      "t": 1870.2,
+      "text": "for a reason, right?"
+     },
+     {
+      "t": 1874.89,
+      "text": "Programmers were the first ones to get cut by the knives, so to speak."
+     },
+     {
+      "t": 1881.11,
+      "text": "But mathematicians are getting cut as well."
+     }
+    ]
+   },
+   {
+    "id": "t1885",
+    "t": 1885.77,
+    "clock": "31:25",
+    "speaker": "Jesse Alama",
+    "ch": 7,
+    "segs": [
+     {
+      "t": 1885.77,
+      "text": "It’s a really good question."
+     },
+     {
+      "t": 1887.82,
+      "text": "Other parts of science, too, are presumably in scope."
+     },
+     {
+      "t": 1892.1,
+      "text": "We see all these results from Anthropic and OpenAI about mathematics,"
+     },
+     {
+      "t": 1896.45,
+      "text": "but they’re also doing stuff in other parts of science as well,"
+     },
+     {
+      "t": 1900.19,
+      "text": "like drug development and physics and stuff like that, and biology."
+     }
+    ]
+   },
+   {
+    "id": "t1906",
+    "t": 1906.98,
+    "clock": "31:46",
+    "speaker": "Paulo Matos",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 1906.98,
+      "text": "Absolutely. I’m curious, Lucas."
+     },
+     {
+      "t": 1910.07,
+      "text": "You’ve been working on ESBMC since, if I’m not mistaken,"
+     },
+     {
+      "t": 1914.37,
+      "text": "2009 or something?"
+     }
+    ]
+   },
+   {
+    "id": "t1917",
+    "t": 1917.26,
+    "clock": "31:57",
+    "speaker": "Lucas Cordeiro",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 1917.26,
+      "text": "2008. I think the first paper came in 2009."
+     }
+    ]
+   },
+   {
+    "id": "t1922",
+    "t": 1922.19,
+    "clock": "32:02",
+    "speaker": "Paulo Matos",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 1922.19,
+      "text": "For a long time you’ve been a proponent of bounded model checking"
+     },
+     {
+      "t": 1928.77,
+      "text": "for software verification."
+     },
+     {
+      "t": 1931.64,
+      "text": "How do you see Lean coming into the picture?"
+     },
+     {
+      "t": 1938.15,
+      "text": "It’s interesting, in a way,"
+     },
+     {
+      "t": 1939.95,
+      "text": "when you read the background of Lean from Leonardo."
+     },
+     {
+      "t": 1945.45,
+      "text": "His idea of Lean was, if I’m not mistaken,"
+     },
+     {
+      "t": 1948.91,
+      "text": "actually to use it for software verification."
+     },
+     {
+      "t": 1951.67,
+      "text": "It was an interesting turn of events when the first people"
+     },
+     {
+      "t": 1954.89,
+      "text": "that were really interested in Lean were mathematicians."
+     }
+    ]
+   },
+   {
+    "id": "t1958",
+    "t": 1958.54,
+    "clock": "32:38",
+    "speaker": "Paulo Matos",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 1958.54,
+      "text": "But Leonardo de Moura, coming from developing, I think, Yices and then Z3 and"
+     },
+     {
+      "t": 1964.09,
+      "text": "so on, comes from a software verification background, SMT and so on."
+     },
+     {
+      "t": 1969.65,
+      "text": "How do you see Lean coming into the picture and what are you"
+     },
+     {
+      "t": 1974.69,
+      "text": "and your group doing in this regard?"
+     }
+    ]
+   },
+   {
+    "id": "t1978",
+    "t": 1978.29,
+    "clock": "32:58",
+    "speaker": "Lucas Cordeiro",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 1978.29,
+      "text": "That’s quite interesting, the question."
+     },
+     {
+      "t": 1981.61,
+      "text": "I think the main aspect here"
+     },
+     {
+      "t": 1984.04,
+      "text": "when you work on software verification is we had two issues."
+     },
+     {
+      "t": 1989.65,
+      "text": "One was usability, the other scalability."
+     },
+     {
+      "t": 1992.13,
+      "text": "But with generative AI, the usability, we have improved it a lot."
+     },
+     {
+      "t": 1998.56,
+      "text": "How people can use, for example, even interactive provers, all that explosion"
+     },
+     {
+      "t": 2005.37,
+      "text": "that generative AI has caused for people to use. It’s much easier, right?"
+     },
+     {
+      "t": 2010.25,
+      "text": "And then scalability is the main issue."
+     }
+    ]
+   },
+   {
+    "id": "t2016",
+    "t": 2016.34,
+    "clock": "33:36",
+    "speaker": "Lucas Cordeiro",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2016.34,
+      "text": "We’re connected to SMT since the beginning, in 2008."
+     },
+     {
+      "t": 2022.83,
+      "text": "We communicate with the SMT solvers via API or via SMT-LIB,"
+     },
+     {
+      "t": 2028.02,
+      "text": "in two different ways. But something that you suffer quite a lot is,"
+     },
+     {
+      "t": 2033.46,
+      "text": "okay, you’ve got the program and then we do all the analysis, create the equations,"
+     },
+     {
+      "t": 2037.5,
+      "text": "send to the solver, and then the solver gets stuck."
+     },
+     {
+      "t": 2040.24,
+      "text": "You don’t get any outcome from the solver."
+     }
+    ]
+   },
+   {
+    "id": "t2044",
+    "t": 2044.43,
+    "clock": "34:04",
+    "speaker": "Lucas Cordeiro",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2044.43,
+      "text": "I saw one of the articles from Leonardo de Moura."
+     },
+     {
+      "t": 2050.88,
+      "text": "That was one of the motivations why he created Lean, because he wants"
+     },
+     {
+      "t": 2055.74,
+      "text": "to develop it in such a way that you can, for example, deploy those tactics,"
+     },
+     {
+      "t": 2060.92,
+      "text": "do it in a way so that you don’t get stuck with the SMT solver."
+     },
+     {
+      "t": 2066.64,
+      "text": "Most of the research that I’ve done in that field is with respect"
+     },
+     {
+      "t": 2070.91,
+      "text": "to scalability for program verification."
+     }
+    ]
+   },
+   {
+    "id": "t2076",
+    "t": 2076.52,
+    "clock": "34:36",
+    "speaker": "Lucas Cordeiro",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2076.52,
+      "text": "Solvers have all those theories of integer linear arithmetic,"
+     },
+     {
+      "t": 2081.05,
+      "text": "real arithmetic, bit vectors, theory of arrays and so on."
+     },
+     {
+      "t": 2086.18,
+      "text": "To verify programs we need"
+     },
+     {
+      "t": 2089.54,
+      "text": "to reason at the bit level."
+     },
+     {
+      "t": 2093.22,
+      "text": "If you try, for example, to use unbounded integers,"
+     },
+     {
+      "t": 2097.83,
+      "text": "reuse from the mathematical domain, you cannot capture"
+     },
+     {
+      "t": 2101.42,
+      "text": "how the program is going to run on a digital computer."
+     }
+    ]
+   },
+   {
+    "id": "t2105",
+    "t": 2105.88,
+    "clock": "35:05",
+    "speaker": "Lucas Cordeiro",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2105.88,
+      "text": "I think the first point is to have a bit-precise verification engine"
+     },
+     {
+      "t": 2112.1,
+      "text": "that can capture the semantics of the digital computer."
+     },
+     {
+      "t": 2116.08,
+      "text": "In that respect I know that recently Lean has integrated what they call Leanwuzla."
+     },
+     {
+      "t": 2121.97,
+      "text": "They have an SMT solver as a back end to handle bit vectors."
+     },
+     {
+      "t": 2127.38,
+      "text": "I have tried to play a bit with Leanwuzla, but they are not at the stage"
+     },
+     {
+      "t": 2133.39,
+      "text": "of the other state-of-the-art SMT solvers yet for bit vectors."
+     }
+    ]
+   },
+   {
+    "id": "t2138",
+    "t": 2138.77,
+    "clock": "35:38",
+    "speaker": "Lucas Cordeiro",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2138.77,
+      "text": "Then comes the other part about the integers"
+     },
+     {
+      "t": 2141.19,
+      "text": "and reals from the mathematical domain."
+     },
+     {
+      "t": 2144.93,
+      "text": "For some types of properties we can model and then use those theories."
+     },
+     {
+      "t": 2151.62,
+      "text": "I think Jesse even has experience with TypeScript."
+     },
+     {
+      "t": 2157.82,
+      "text": "But if you want to build a verifier that can handle"
+     },
+     {
+      "t": 2160.99,
+      "text": "those industrial programming languages, it needs to be bit-precise."
+     }
+    ]
+   },
+   {
+    "id": "t2164",
+    "t": 2164.54,
+    "clock": "36:04",
+    "speaker": "Lucas Cordeiro",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2164.54,
+      "text": "For Lean, in this case, you have to create,"
+     },
+     {
+      "t": 2168.16,
+      "text": "for example, a memory model"
+     },
+     {
+      "t": 2172.33,
+      "text": "so you can tell how you can read and write data from and to the memory."
+     },
+     {
+      "t": 2177.47,
+      "text": "There’s a lot of work if you want to use Lean for mainstream software verification."
+     },
+     {
+      "t": 2183.82,
+      "text": "Maybe Jesse can say a few words,"
+     },
+     {
+      "t": 2185.57,
+      "text": "but I’m not aware of a software verification engine that can reason"
+     },
+     {
+      "t": 2190.02,
+      "text": "accurately about bit precision as it’s required for digital computers using Lean."
+     }
+    ]
+   },
+   {
+    "id": "t2194",
+    "t": 2194.53,
+    "clock": "36:34",
+    "speaker": "Lucas Cordeiro",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2194.53,
+      "text": "I think there’s still a lot of work to be done in order to create that memory model,"
+     },
+     {
+      "t": 2199.06,
+      "text": "so that you can reason precisely about the semantics of the computers."
+     },
+     {
+      "t": 2204.41,
+      "text": "For mathematics, wonderful, right? You can see all the successes here."
+     },
+     {
+      "t": 2208.41,
+      "text": "I think one of the reasons is because of generative AI."
+     },
+     {
+      "t": 2212.68,
+      "text": "As Jesse even pointed out, people use Claude"
+     },
+     {
+      "t": 2217.11,
+      "text": "in a wise way together with Lean to do those proofs."
+     }
+    ]
+   },
+   {
+    "id": "t2221",
+    "t": 2221.87,
+    "clock": "37:01",
+    "speaker": "Lucas Cordeiro",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2221.87,
+      "text": "But for software verification I think there’s still work to be done."
+     },
+     {
+      "t": 2226.37,
+      "text": "If you want to have Lean in the mainstream,"
+     },
+     {
+      "t": 2228.75,
+      "text": "I don’t think that we are there yet."
+     },
+     {
+      "t": 2231.66,
+      "text": "I think Jesse is more expert than me here in Lean and can tell some examples"
+     },
+     {
+      "t": 2237.72,
+      "text": "of software verification platforms that are built on top of Lean."
+     }
+    ]
+   },
+   {
+    "id": "t2243",
+    "t": 2243.65,
+    "clock": "37:23",
+    "speaker": "Jesse Alama",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2243.65,
+      "text": "I think you’re absolutely right,"
+     },
+     {
+      "t": 2245.97,
+      "text": "and I think this is a recognized weakness among the core Lean folks."
+     },
+     {
+      "t": 2251.09,
+      "text": "I think they are trying to position Lean in this way, but they’re not there yet."
+     },
+     {
+      "t": 2256.57,
+      "text": "One of the biggest successes they had this year"
+     },
+     {
+      "t": 2260.56,
+      "text": "was finally having a model for floating-point numbers,"
+     },
+     {
+      "t": 2265.29,
+      "text": "for IEEE 64-bit floating-point numbers."
+     }
+    ]
+   },
+   {
+    "id": "t2269",
+    "t": 2269.94,
+    "clock": "37:49",
+    "speaker": "Jesse Alama",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2269.94,
+      "text": "Up until, what was it, May or June, July of this year,"
+     },
+     {
+      "t": 2275.31,
+      "text": "the Float data type was just what’s called opaque, which means it exists"
+     },
+     {
+      "t": 2281.16,
+      "text": "as a built-in type but there’s nothing true about it."
+     },
+     {
+      "t": 2286.19,
+      "text": "I mean, x = x is true about that"
+     },
+     {
+      "t": 2291.58,
+      "text": "and 2 + 2 = 4 is true about floats,"
+     },
+     {
+      "t": 2297.21,
+      "text": "but that’s it. They finally opened that up."
+     }
+    ]
+   },
+   {
+    "id": "t2301",
+    "t": 2301.93,
+    "clock": "38:21",
+    "speaker": "Jesse Alama",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2301.93,
+      "text": "I think you’re going to see more and more pressure as more and more people try"
+     },
+     {
+      "t": 2305.8,
+      "text": "to build on Lean and try to build more serious things on top of Lean."
+     },
+     {
+      "t": 2310.03,
+      "text": "There’s going to be more pressure to expand that library and maybe catch up"
+     },
+     {
+      "t": 2314.33,
+      "text": "with some of the tools that are perhaps more well known in"
+     },
+     {
+      "t": 2318.77,
+      "text": "that space."
+     }
+    ]
+   },
+   {
+    "id": "t2322",
+    "t": 2322.81,
+    "clock": "38:42",
+    "speaker": "Jesse Alama",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2322.81,
+      "text": "The Lean folks also tried to build up more and more of their verification stuff."
+     },
+     {
+      "t": 2328.36,
+      "text": "I think there’s a bit of a challenge because what we’re talking"
+     },
+     {
+      "t": 2333.97,
+      "text": "about on the one hand is using Lean to do verification in Lean."
+     },
+     {
+      "t": 2338.58,
+      "text": "That’s one task. Then there’s using Lean as a kind of trusted base,"
+     },
+     {
+      "t": 2343.56,
+      "text": "but you have to build a bridge to Lean first."
+     },
+     {
+      "t": 2347.67,
+      "text": "That bridge might be a complicated bridge,"
+     },
+     {
+      "t": 2351.89,
+      "text": "maybe with question marks along the way."
+     }
+    ]
+   },
+   {
+    "id": "t2357",
+    "t": 2357.18,
+    "clock": "39:17",
+    "speaker": "Jesse Alama",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2357.18,
+      "text": "I think that’s the space that we’re in today. We see these Rust things."
+     },
+     {
+      "t": 2362.24,
+      "text": "We see, with your work, Lucas, more C things going on."
+     },
+     {
+      "t": 2367.58,
+      "text": "I think it’s an exciting time. I’m looking forward to seeing what the Lean folks do"
+     },
+     {
+      "t": 2372.11,
+      "text": "with improving their own verification story and then seeing what they can offer"
+     },
+     {
+      "t": 2376.79,
+      "text": "to the people who are building bridges to Lean."
+     }
+    ]
+   },
+   {
+    "id": "t2381",
+    "t": 2381.79,
+    "clock": "39:41",
+    "speaker": "Jesse Alama",
+    "ch": 8,
+    "segs": [
+     {
+      "t": 2381.79,
+      "text": "The Lean folks obviously support that, but that’s not their world."
+     },
+     {
+      "t": 2386.95,
+      "text": "They want you to build a bridge."
+     },
+     {
+      "t": 2391.43,
+      "text": "They’re happy to stay within their little box of Lean, which is a big box."
+     },
+     {
+      "t": 2396.49,
+      "text": "It’s a nice box, but they know that’s not the only box out there, right?"
+     }
+    ]
+   },
+   {
+    "id": "t2402",
+    "t": 2402.73,
+    "clock": "40:02",
+    "speaker": "Paulo Matos",
+    "ch": 9,
+    "segs": [
+     {
+      "t": 2402.73,
+      "text": "That’s really interesting. This brings me to an interesting question"
+     },
+     {
+      "t": 2406.97,
+      "text": "that I’ve been struggling with throughout this year,"
+     },
+     {
+      "t": 2410.31,
+      "text": "and I think we’ve privately discussed this."
+     },
+     {
+      "t": 2416.08,
+      "text": "I have been experimenting, just for a little bit of context,"
+     },
+     {
+      "t": 2420.42,
+      "text": "with the ability of integrating ESBMC,"
+     },
+     {
+      "t": 2426.8,
+      "text": "in this case a software verifier, in the harness loop."
+     },
+     {
+      "t": 2431.8,
+      "text": "In this case I was working with Claude,"
+     },
+     {
+      "t": 2434.3,
+      "text": "but it could be with Codex or OMP, whatever harness you use."
+     }
+    ]
+   },
+   {
+    "id": "t2439",
+    "t": 2439.48,
+    "clock": "40:39",
+    "speaker": "Paulo Matos",
+    "ch": 9,
+    "segs": [
+     {
+      "t": 2439.48,
+      "text": "Of course ESBMC is very interesting because even"
+     },
+     {
+      "t": 2444.79,
+      "text": "if you don’t specify any other properties, ESBMC will have built-in properties"
+     },
+     {
+      "t": 2450.27,
+      "text": "that will check things like integer overflow,"
+     },
+     {
+      "t": 2454.51,
+      "text": "out-of-bounds memory access and so on."
+     },
+     {
+      "t": 2458.27,
+      "text": "But sometimes you want to specify functional"
+     },
+     {
+      "t": 2463.52,
+      "text": "properties of your function that you"
+     },
+     {
+      "t": 2468.39,
+      "text": "as the developer know about, and you want to make sure that they are correct."
+     }
+    ]
+   },
+   {
+    "id": "t2473",
+    "t": 2473.57,
+    "clock": "41:13",
+    "speaker": "Paulo Matos",
+    "ch": 9,
+    "segs": [
+     {
+      "t": 2473.57,
+      "text": "There’s an interesting shift now because as LLMs start developing a lot"
+     },
+     {
+      "t": 2478.96,
+      "text": "of the code, you start to lose that ability to know exactly"
+     },
+     {
+      "t": 2484.02,
+      "text": "which functional properties are true in this piece of code."
+     },
+     {
+      "t": 2489.61,
+      "text": "One of the most complex problems that I’ve been struggling"
+     },
+     {
+      "t": 2495.18,
+      "text": "to think about the way forward on is,"
+     },
+     {
+      "t": 2498.94,
+      "text": "how can we generate these functional properties"
+     },
+     {
+      "t": 2503.35,
+      "text": "for a given piece of code?"
+     }
+    ]
+   },
+   {
+    "id": "t2506",
+    "t": 2506.76,
+    "clock": "41:46",
+    "speaker": "Paulo Matos",
+    "ch": 9,
+    "segs": [
+     {
+      "t": 2506.76,
+      "text": "An LLM generates thousands and thousands of lines of code"
+     },
+     {
+      "t": 2511.47,
+      "text": "and no functional properties."
+     },
+     {
+      "t": 2513.51,
+      "text": "A human, because it generates so fast,"
+     },
+     {
+      "t": 2517.27,
+      "text": "cannot generate all of these functional properties one by one."
+     },
+     {
+      "t": 2521.51,
+      "text": "First, they won’t understand most of the code."
+     },
+     {
+      "t": 2523.88,
+      "text": "If they’re going to understand it, it’s going to take a huge amount of time."
+     },
+     {
+      "t": 2527.66,
+      "text": "It’s going to counter the productivity that LLMs can bring."
+     }
+    ]
+   },
+   {
+    "id": "t2532",
+    "t": 2532.0,
+    "clock": "42:12",
+    "speaker": "Paulo Matos",
+    "ch": 9,
+    "segs": [
+     {
+      "t": 2532.0,
+      "text": "I’m wondering if maybe we can start with Lucas."
+     },
+     {
+      "t": 2535.38,
+      "text": "What is the research here? Is there any research?"
+     },
+     {
+      "t": 2539.04,
+      "text": "Are there any results or any ideas of how this can be moved forward?"
+     }
+    ]
+   },
+   {
+    "id": "t2542",
+    "t": 2542.49,
+    "clock": "42:22",
+    "speaker": "Lucas Cordeiro",
+    "ch": 9,
+    "segs": [
+     {
+      "t": 2542.49,
+      "text": "There is, yeah. I think I can mention"
+     },
+     {
+      "t": 2546.2,
+      "text": "the NASA project that’s called FRET."
+     },
+     {
+      "t": 2549.69,
+      "text": "I think that’s quite a successful project."
+     },
+     {
+      "t": 2553.09,
+      "text": "They go for the natural language requirements and"
+     },
+     {
+      "t": 2557.82,
+      "text": "then they formalize them in, for example, LTL, linear temporal logic."
+     }
+    ]
+   },
+   {
+    "id": "t2564",
+    "t": 2564.54,
+    "clock": "42:44",
+    "speaker": "Lucas Cordeiro",
+    "ch": 9,
+    "segs": [
+     {
+      "t": 2564.54,
+      "text": "They have that framework."
+     },
+     {
+      "t": 2566.81,
+      "text": "From the LTL, for example, even in ESBMC we can handle the LTL formulas."
+     },
+     {
+      "t": 2573.42,
+      "text": "We convert the LTL formulas to Büchi automata,"
+     },
+     {
+      "t": 2576.39,
+      "text": "and then from the Büchi automata we translate to whatever."
+     },
+     {
+      "t": 2579.43,
+      "text": "It can be C, Python, C++."
+     }
+    ]
+   },
+   {
+    "id": "t2584",
+    "t": 2584.98,
+    "clock": "43:04",
+    "speaker": "Lucas Cordeiro",
+    "ch": 9,
+    "segs": [
+     {
+      "t": 2584.98,
+      "text": "I have also one PhD student working on that topic in my group."
+     },
+     {
+      "t": 2589.88,
+      "text": "The main point comes down to the specification."
+     },
+     {
+      "t": 2593.45,
+      "text": "Sometimes the specification is vague."
+     },
+     {
+      "t": 2596.93,
+      "text": "You can use FRET to transform it, but it’s vague."
+     },
+     {
+      "t": 2600.57,
+      "text": "Then you give it to the verifier, so it finds a counterexample."
+     },
+     {
+      "t": 2605.59,
+      "text": "Say, “The speed should be a reasonable value.”"
+     },
+     {
+      "t": 2609.05,
+      "text": "But what’s reasonable here?"
+     }
+    ]
+   },
+   {
+    "id": "t2612",
+    "t": 2612.77,
+    "clock": "43:32",
+    "speaker": "Lucas Cordeiro",
+    "ch": 9,
+    "segs": [
+     {
+      "t": 2612.77,
+      "text": "When you couple that with the software verifier, we get counterexamples."
+     },
+     {
+      "t": 2619.09,
+      "text": "Say, “Look, something goes wrong here.” This vague specification."
+     },
+     {
+      "t": 2624.11,
+      "text": "I think a lot of effort needs to go into actually doing the shift left,"
+     },
+     {
+      "t": 2629.12,
+      "text": "so that you work on a precise specification."
+     },
+     {
+      "t": 2633.59,
+      "text": "Now to know which language you can use for the specification to capture everything"
+     },
+     {
+      "t": 2638.58,
+      "text": "that you want, I think that’s an open question."
+     }
+    ]
+   },
+   {
+    "id": "t2643",
+    "t": 2643.31,
+    "clock": "44:03",
+    "speaker": "Lucas Cordeiro",
+    "ch": 9,
+    "segs": [
+     {
+      "t": 2643.31,
+      "text": "I would say that FRET from NASA is a good example,"
+     },
+     {
+      "t": 2646.25,
+      "text": "Paulo, that you can go from natural language to LTL."
+     },
+     {
+      "t": 2649.09,
+      "text": "And then LTL, for example, even ESBMC handles LTL."
+     },
+     {
+      "t": 2653.44,
+      "text": "But I think the main point is about the spec, the specification."
+     }
+    ]
+   },
+   {
+    "id": "t2659",
+    "t": 2659.08,
+    "clock": "44:19",
+    "speaker": "Paulo Matos",
+    "ch": 9,
+    "segs": [
+     {
+      "t": 2659.08,
+      "text": "I think this definitely is a gap at the moment"
+     },
+     {
+      "t": 2662.53,
+      "text": "in deploying software verification at scale."
+     },
+     {
+      "t": 2667.27,
+      "text": "What do you think about this, Jesse, if you have any insight"
+     },
+     {
+      "t": 2671.13,
+      "text": "to add here?"
+     }
+    ]
+   },
+   {
+    "id": "t2675",
+    "t": 2675.7,
+    "clock": "44:35",
+    "speaker": "Jesse Alama",
+    "ch": 10,
+    "segs": [
+     {
+      "t": 2675.7,
+      "text": "I can tell you that on the Mathlib side"
+     },
+     {
+      "t": 2680.4,
+      "text": "and the CSLib side there are some amazing efforts going on"
+     },
+     {
+      "t": 2685.6,
+      "text": "with promoting AI-friendly workflows."
+     },
+     {
+      "t": 2691.1,
+      "text": "One thing I can mention is the Tau Ceti program, or the project."
+     },
+     {
+      "t": 2696.49,
+      "text": "That’s a version of Mathlib where it’s kind of “AI is welcome.”"
+     }
+    ]
+   },
+   {
+    "id": "t2702",
+    "t": 2702.33,
+    "clock": "45:02",
+    "speaker": "Jesse Alama",
+    "ch": 10,
+    "segs": [
+     {
+      "t": 2702.33,
+      "text": "Mathlib as such, they really strongly prefer that it’s people in control there."
+     },
+     {
+      "t": 2709.01,
+      "text": "Yes, possibly with some AI assistance, but it’s very much a very slow,"
+     },
+     {
+      "t": 2712.94,
+      "text": "traditional human review process."
+     },
+     {
+      "t": 2715.84,
+      "text": "That Tau Ceti program emerged to make an AI-friendly space."
+     },
+     {
+      "t": 2720.73,
+      "text": "Of course people want to do that in this agentic age."
+     }
+    ]
+   },
+   {
+    "id": "t2724",
+    "t": 2724.86,
+    "clock": "45:24",
+    "speaker": "Jesse Alama",
+    "ch": 10,
+    "segs": [
+     {
+      "t": 2724.86,
+      "text": "But I can tell you that their CI needs are very heavy, as you might imagine."
+     },
+     {
+      "t": 2729.95,
+      "text": "They have hundreds or even thousands of PRs coming in per day."
+     },
+     {
+      "t": 2735.62,
+      "text": "Building Mathlib is big, that’s a huge effort."
+     },
+     {
+      "t": 2742.44,
+      "text": "We have this giant mass, and if you change one line in the middle of this giant"
+     },
+     {
+      "t": 2747.76,
+      "text": "dependency tree, that might trigger a huge rebuild."
+     },
+     {
+      "t": 2752.89,
+      "text": "Now take that and multiply it by thousands per day,"
+     },
+     {
+      "t": 2756.72,
+      "text": "and you have a tremendous pressure on these things."
+     }
+    ]
+   },
+   {
+    "id": "t2760",
+    "t": 2760.08,
+    "clock": "46:00",
+    "speaker": "Jesse Alama",
+    "ch": 10,
+    "segs": [
+     {
+      "t": 2760.08,
+      "text": "I think cloud providers are very happy about this because they get paid."
+     },
+     {
+      "t": 2765.83,
+      "text": "It requires us to be a bit tricky,"
+     },
+     {
+      "t": 2768.17,
+      "text": "a bit clever about dependency management and stuff like that."
+     },
+     {
+      "t": 2772.29,
+      "text": "It’s the same on the CSLib side."
+     },
+     {
+      "t": 2774.52,
+      "text": "They’re also ramping up some projects there for AI-friendly,"
+     },
+     {
+      "t": 2779.1,
+      "text": "vast amounts of build time."
+     }
+    ]
+   },
+   {
+    "id": "t2782",
+    "t": 2782.38,
+    "clock": "46:22",
+    "speaker": "Jesse Alama",
+    "ch": 10,
+    "segs": [
+     {
+      "t": 2782.38,
+      "text": "I’m not sure if we have a good answer to this yet."
+     },
+     {
+      "t": 2788.35,
+      "text": "There’s a couple of aspects. There’s the technical aspect that I’ve talked about,"
+     },
+     {
+      "t": 2793.57,
+      "text": "and then the human aspect, losing sense of what’s even there in the library."
+     },
+     {
+      "t": 2798.46,
+      "text": "What do we want to prove?"
+     }
+    ]
+   },
+   {
+    "id": "t2800",
+    "t": 2800.99,
+    "clock": "46:40",
+    "speaker": "Jesse Alama",
+    "ch": 10,
+    "segs": [
+     {
+      "t": 2800.99,
+      "text": "It’s one thing to take a function and say,"
+     },
+     {
+      "t": 2803.32,
+      "text": "“I want to state a functional property here about that function, which I wrote,"
+     },
+     {
+      "t": 2807.21,
+      "text": "or my colleague wrote, and I know about it.” Then there’s things like,"
+     },
+     {
+      "t": 2810.8,
+      "text": "“Add functional properties to everything that was added in this diff.”"
+     },
+     {
+      "t": 2814.38,
+      "text": "You don’t even know what’s in the diff, right?"
+     },
+     {
+      "t": 2818.07,
+      "text": "It’s a kind of uncontrolled,"
+     },
+     {
+      "t": 2820.83,
+      "text": "or apparently uncontrolled, scenario."
+     },
+     {
+      "t": 2825.56,
+      "text": "And all this is being checked at scale."
+     }
+    ]
+   },
+   {
+    "id": "t2828",
+    "t": 2828.14,
+    "clock": "47:08",
+    "speaker": "Jesse Alama",
+    "ch": 11,
+    "segs": [
+     {
+      "t": 2828.14,
+      "text": "I don’t know. It’s a fascinating time."
+     },
+     {
+      "t": 2831.77,
+      "text": "I wonder if we might actually start bumping into occasions"
+     },
+     {
+      "t": 2835.07,
+      "text": "where some critical bugs start seeping in and we kind of didn’t even know about it."
+     },
+     {
+      "t": 2840.77,
+      "text": "And it was all kind of proved correct."
+     },
+     {
+      "t": 2843.33,
+      "text": "So where’s the issue?"
+     },
+     {
+      "t": 2847.16,
+      "text": "Yeah, anyway."
+     }
+    ]
+   },
+   {
+    "id": "t2850",
+    "t": 2850.54,
+    "clock": "47:30",
+    "speaker": "Paulo Matos",
+    "ch": 11,
+    "segs": [
+     {
+      "t": 2850.54,
+      "text": "Okay, you said something interesting."
+     },
+     {
+      "t": 2853.22,
+      "text": "Critical bugs seeping in, but everything is proved correct."
+     },
+     {
+      "t": 2858.01,
+      "text": "So how could this happen? How do we envisage this happening, for example?"
+     }
+    ]
+   },
+   {
+    "id": "t2863",
+    "t": 2863.33,
+    "clock": "47:43",
+    "speaker": "Jesse Alama",
+    "ch": 11,
+    "segs": [
+     {
+      "t": 2863.33,
+      "text": "Well, this is maybe a bit stupid and I’m sure an LLM would catch this."
+     },
+     {
+      "t": 2868.72,
+      "text": "But just imagine that we had a spec that said something like,"
+     },
+     {
+      "t": 2872.14,
+      "text": "“The output is supposed to be double the input.”"
+     },
+     {
+      "t": 2875.91,
+      "text": "And then that gets interpreted as multiplying by three."
+     },
+     {
+      "t": 2880.85,
+      "text": "And then we prove, “Oh yeah, that actually multiplies by three.”"
+     }
+    ]
+   },
+   {
+    "id": "t2884",
+    "t": 2884.81,
+    "clock": "48:04",
+    "speaker": "Jesse Alama",
+    "ch": 11,
+    "segs": [
+     {
+      "t": 2884.81,
+      "text": "So everything is kind of correct,"
+     },
+     {
+      "t": 2888.59,
+      "text": "but we didn’t watch the translation from the spec to the code."
+     }
+    ]
+   },
+   {
+    "id": "t2893",
+    "t": 2893.48,
+    "clock": "48:13",
+    "speaker": "Paulo Matos",
+    "ch": 11,
+    "segs": [
+     {
+      "t": 2893.48,
+      "text": "Okay, so we go back to what Lucas was saying."
+     },
+     {
+      "t": 2897.09,
+      "text": "The specs say something, we make a mistake in the translation and then everything"
+     },
+     {
+      "t": 2903.06,
+      "text": "is proved correct according to the implementation, but not what we wanted."
+     }
+    ]
+   },
+   {
+    "id": "t2907",
+    "t": 2907.69,
+    "clock": "48:27",
+    "speaker": "Jesse Alama",
+    "ch": 11,
+    "segs": [
+     {
+      "t": 2907.69,
+      "text": "Exactly right. Just to go back to this image,"
+     },
+     {
+      "t": 2910.76,
+      "text": "the strength of a chain is the weakest link, right?"
+     },
+     {
+      "t": 2915.94,
+      "text": "For all the program correctness stuff and verification stuff,"
+     },
+     {
+      "t": 2919.07,
+      "text": "there’s usually a couple of layers of translation"
+     },
+     {
+      "t": 2922.6,
+      "text": "and steps that we take."
+     },
+     {
+      "t": 2926.51,
+      "text": "Lean might, let’s say that’s bulletproof."
+     },
+     {
+      "t": 2930.47,
+      "text": "Maybe that’s even true. But if we map something to Lean"
+     },
+     {
+      "t": 2935.12,
+      "text": "and the mapping is 90% correct,"
+     },
+     {
+      "t": 2939.98,
+      "text": "then the whole thing is only 90% correct, right?"
+     }
+    ]
+   },
+   {
+    "id": "t2945",
+    "t": 2945.36,
+    "clock": "49:05",
+    "speaker": "Jesse Alama",
+    "ch": 11,
+    "segs": [
+     {
+      "t": 2945.36,
+      "text": "That’s one of my biggest fears that comes out here,"
+     },
+     {
+      "t": 2948.84,
+      "text": "where we still have a world in which there are bugs, but they’re harder to find"
+     },
+     {
+      "t": 2953.88,
+      "text": "and somehow they passed all the tests and something went wrong at a different place"
+     },
+     {
+      "t": 2959.1,
+      "text": "that we weren’t expecting."
+     }
+    ]
+   },
+   {
+    "id": "t2962",
+    "t": 2962.44,
+    "clock": "49:22",
+    "speaker": "Paulo Matos",
+    "ch": 12,
+    "segs": [
+     {
+      "t": 2962.44,
+      "text": "Lucas, do you want to add something to this?"
+     }
+    ]
+   },
+   {
+    "id": "t2965",
+    "t": 2965.19,
+    "clock": "49:25",
+    "speaker": "Lucas Cordeiro",
+    "ch": 12,
+    "segs": [
+     {
+      "t": 2965.19,
+      "text": "Yeah, I think that’s the point."
+     },
+     {
+      "t": 2967.47,
+      "text": "I can add something here because I started using"
+     },
+     {
+      "t": 2973.78,
+      "text": "LLM agents to write code for me like one year ago."
+     },
+     {
+      "t": 2979.7,
+      "text": "I’ve been deploying agents, for example,"
+     },
+     {
+      "t": 2983.61,
+      "text": "for my daily work on ESBMC."
+     },
+     {
+      "t": 2987.58,
+      "text": "I built many skills to help write code for me."
+     },
+     {
+      "t": 2994.07,
+      "text": "For example, I use many for bug fixing."
+     },
+     {
+      "t": 2998.11,
+      "text": "I have issues, and then I have agents"
+     },
+     {
+      "t": 3002.36,
+      "text": "to propose those patches."
+     }
+    ]
+   },
+   {
+    "id": "t3005",
+    "t": 3005.13,
+    "clock": "50:05",
+    "speaker": "Lucas Cordeiro",
+    "ch": 12,
+    "segs": [
+     {
+      "t": 3005.13,
+      "text": "Again, under that principle, you never trust the patch,"
+     },
+     {
+      "t": 3008.74,
+      "text": "the code that the LLM wrote."
+     },
+     {
+      "t": 3010.93,
+      "text": "Then you do things like, let’s check reachability of that patch."
+     },
+     {
+      "t": 3016.99,
+      "text": "We use ESBMC to verify ESBMC."
+     },
+     {
+      "t": 3020.87,
+      "text": "We check that all those lines that the LLM has added"
+     },
+     {
+      "t": 3024.94,
+      "text": "in that patch are reachable."
+     }
+    ]
+   },
+   {
+    "id": "t3029",
+    "t": 3029.11,
+    "clock": "50:29",
+    "speaker": "Lucas Cordeiro",
+    "ch": 12,
+    "segs": [
+     {
+      "t": 3029.11,
+      "text": "We also check for the safety properties,"
+     },
+     {
+      "t": 3033.42,
+      "text": "like buffer overflow, arithmetic overflow, blah blah blah."
+     },
+     {
+      "t": 3037.67,
+      "text": "We check for cyclomatic complexity."
+     },
+     {
+      "t": 3042.43,
+      "text": "You also do coverage analysis, run regression tests."
+     },
+     {
+      "t": 3047.48,
+      "text": "We do many things as part of the CI."
+     },
+     {
+      "t": 3051.84,
+      "text": "Once you have all those checks green,"
+     },
+     {
+      "t": 3058.5,
+      "text": "now let’s look at the code and review what the LLM has done."
+     },
+     {
+      "t": 3064.4,
+      "text": "But even so, as Jesse has pointed out,"
+     },
+     {
+      "t": 3067.21,
+      "text": "sometimes we miss some bugs."
+     }
+    ]
+   },
+   {
+    "id": "t3072",
+    "t": 3072.43,
+    "clock": "51:12",
+    "speaker": "Lucas Cordeiro",
+    "ch": 12,
+    "segs": [
+     {
+      "t": 3072.43,
+      "text": "The agentic workflow now helps a lot."
+     },
+     {
+      "t": 3076.86,
+      "text": "You can create those skills, even, for example, also use sanitizers."
+     },
+     {
+      "t": 3081.93,
+      "text": "You imagine what you can do to improve the quality of the code,"
+     },
+     {
+      "t": 3086.49,
+      "text": "but even so sometimes one bug goes unnoticed."
+     },
+     {
+      "t": 3092.19,
+      "text": "I think we’re progressing, we’re improving,"
+     },
+     {
+      "t": 3094.93,
+      "text": "trying to minimize the bugs that you ship."
+     },
+     {
+      "t": 3099.68,
+      "text": "That’s the way I now work on ESBMC."
+     }
+    ]
+   },
+   {
+    "id": "t3102",
+    "t": 3102.85,
+    "clock": "51:42",
+    "speaker": "Lucas Cordeiro",
+    "ch": 12,
+    "segs": [
+     {
+      "t": 3102.85,
+      "text": "Something that I also experienced with the LLM, some traps as well."
+     },
+     {
+      "t": 3107.3,
+      "text": "For example, get verifiers like ESBMC, nowadays I think Paulo is running ESBMC."
+     },
+     {
+      "t": 3113.49,
+      "text": "There are many options, right?"
+     }
+    ]
+   },
+   {
+    "id": "t3116",
+    "t": 3116.95,
+    "clock": "51:56",
+    "speaker": "Paulo Matos",
+    "ch": 12,
+    "segs": [
+     {
+      "t": 3116.95,
+      "text": "Oh yeah."
+     }
+    ]
+   },
+   {
+    "id": "t3120",
+    "t": 3120.83,
+    "clock": "52:00",
+    "speaker": "Lucas Cordeiro",
+    "ch": 12,
+    "segs": [
+     {
+      "t": 3120.83,
+      "text": "As I said, I use ESBMC to verify ESBMC, but then via an agentic approach."
+     },
+     {
+      "t": 3125.47,
+      "text": "The LLM goes there and uses --no-unwinding-assertions."
+     },
+     {
+      "t": 3130.84,
+      "text": "It means that it’s going to do just a bounded check and it’s not going"
+     },
+     {
+      "t": 3136.02,
+      "text": "to come up with a proof that the code is correct for any input."
+     }
+    ]
+   },
+   {
+    "id": "t3141",
+    "t": 3141.84,
+    "clock": "52:21",
+    "speaker": "Lucas Cordeiro",
+    "ch": 12,
+    "segs": [
+     {
+      "t": 3141.84,
+      "text": "Sometimes some assumptions about the environment that they add are false."
+     },
+     {
+      "t": 3145.98,
+      "text": "Let’s say I have an assumption here and that assumption is false."
+     },
+     {
+      "t": 3149.54,
+      "text": "Then I have an assert after that assumption."
+     },
+     {
+      "t": 3152.35,
+      "text": "You get verification success, but because the assumption was wrong, right?"
+     }
+    ]
+   },
+   {
+    "id": "t3158",
+    "t": 3158.4,
+    "clock": "52:38",
+    "speaker": "Lucas Cordeiro",
+    "ch": 12,
+    "segs": [
+     {
+      "t": 3158.4,
+      "text": "I think Jesse also pointed this out."
+     },
+     {
+      "t": 3160.47,
+      "text": "You still need the human to look at this, interact."
+     },
+     {
+      "t": 3164.05,
+      "text": "It’s not fully automated yet, right? You build the skills, try to automate this,"
+     },
+     {
+      "t": 3168.81,
+      "text": "but you still need the humans in the loop to check."
+     }
+    ]
+   },
+   {
+    "id": "t3172",
+    "t": 3172.94,
+    "clock": "52:52",
+    "speaker": "Paulo Matos",
+    "ch": 12,
+    "segs": [
+     {
+      "t": 3172.94,
+      "text": "It makes sense. The power comes from having the knowledge of how"
+     },
+     {
+      "t": 3176.99,
+      "text": "to do things and using the tools, rather than using the tools without…"
+     }
+    ]
+   },
+   {
+    "id": "t3180",
+    "t": 3180.43,
+    "clock": "53:00",
+    "speaker": "Lucas Cordeiro",
+    "ch": 12,
+    "segs": [
+     {
+      "t": 3180.43,
+      "text": "Yeah. I think that was Jesse about the mathematicians, right?"
+     },
+     {
+      "t": 3184.26,
+      "text": "That they use Claude and Lean. The same way."
+     }
+    ]
+   },
+   {
+    "id": "t3188",
+    "t": 3188.65,
+    "clock": "53:08",
+    "speaker": "Paulo Matos",
+    "ch": 13,
+    "segs": [
+     {
+      "t": 3188.65,
+      "text": "For the last ten minutes I want"
+     },
+     {
+      "t": 3191.7,
+      "text": "to go on a quick guess,"
+     },
+     {
+      "t": 3197.85,
+      "text": "let’s say, of what is going to come."
+     },
+     {
+      "t": 3201.1,
+      "text": "To remove any pressure from these guesses,"
+     },
+     {
+      "t": 3204.38,
+      "text": "I want to say something that I found interesting."
+     },
+     {
+      "t": 3208.5,
+      "text": "A couple of months ago there was a release of a large amount of proofs,"
+     },
+     {
+      "t": 3214.07,
+      "text": "I think from OpenAI, where they proved the quasi-Riemann hypothesis."
+     }
+    ]
+   },
+   {
+    "id": "t3219",
+    "t": 3219.32,
+    "clock": "53:39",
+    "speaker": "Paulo Matos",
+    "ch": 13,
+    "segs": [
+     {
+      "t": 3219.32,
+      "text": "Not long after, Lex Fridman had"
+     },
+     {
+      "t": 3224.83,
+      "text": "three guests on his podcast talking about AI and maths and so on."
+     },
+     {
+      "t": 3230.72,
+      "text": "Terence Tao also was talking about the quasi-Riemann hypothesis proof"
+     },
+     {
+      "t": 3235.59,
+      "text": "and he said something like, well, the quasi-Riemann hypothesis was proved,"
+     },
+     {
+      "t": 3239.86,
+      "text": "but I do think that for the Riemann hypothesis we’ll actually need"
+     },
+     {
+      "t": 3244.94,
+      "text": "some new maths and it might be until 2050 or something like that"
+     },
+     {
+      "t": 3249.78,
+      "text": "that it’s going to take until we actually prove the full Riemann hypothesis."
+     }
+    ]
+   },
+   {
+    "id": "t3254",
+    "t": 3254.12,
+    "clock": "54:14",
+    "speaker": "Paulo Matos",
+    "ch": 13,
+    "segs": [
+     {
+      "t": 3254.12,
+      "text": "A few weeks later, or a few days later even,"
+     },
+     {
+      "t": 3257.11,
+      "text": "suddenly the Riemann hypothesis was proved. Mind-blowing."
+     },
+     {
+      "t": 3260.72,
+      "text": "It’s impossible at this point to actually guess what’s going"
+     },
+     {
+      "t": 3265.62,
+      "text": "to happen tomorrow, but let’s have a go."
+     }
+    ]
+   },
+   {
+    "id": "t3269",
+    "t": 3269.63,
+    "clock": "54:29",
+    "speaker": "Paulo Matos",
+    "ch": 13,
+    "segs": [
+     {
+      "t": 3269.63,
+      "text": "My question is, what is software engineering,"
+     },
+     {
+      "t": 3276.2,
+      "text": "what we do as a job, and I’m going to extend a little bit into education"
+     },
+     {
+      "t": 3281.69,
+      "text": "if Lucas can answer that, going to look like five years down the line?"
+     },
+     {
+      "t": 3287.72,
+      "text": "Let’s say one year and five years down the line. What are the milestones?"
+     },
+     {
+      "t": 3293.36,
+      "text": "Lucas, do you want to start?"
+     }
+    ]
+   },
+   {
+    "id": "t3295",
+    "t": 3295.76,
+    "clock": "54:55",
+    "speaker": "Lucas Cordeiro",
+    "ch": 13,
+    "segs": [
+     {
+      "t": 3295.76,
+      "text": "I think the way that we’re moving in software"
+     },
+     {
+      "t": 3302.21,
+      "text": "engineering, the engineers actually are going to work at the specification level."
+     },
+     {
+      "t": 3307.1,
+      "text": "We’re making a lot of progress to try to automate all these steps that go from"
+     },
+     {
+      "t": 3313.32,
+      "text": "the spec to the code and then check whether the code meets the specification."
+     }
+    ]
+   },
+   {
+    "id": "t3319",
+    "t": 3319.57,
+    "clock": "55:19",
+    "speaker": "Lucas Cordeiro",
+    "ch": 13,
+    "segs": [
+     {
+      "t": 3319.57,
+      "text": "It’s about the prediction that you’re asking here."
+     },
+     {
+      "t": 3324.31,
+      "text": "For me, I think the agents will write the how, how"
+     },
+     {
+      "t": 3330.18,
+      "text": "to implement that spec, and the verifiers in that case are going to check whether"
+     },
+     {
+      "t": 3336.58,
+      "text": "that code actually meets the spec."
+     },
+     {
+      "t": 3342.46,
+      "text": "We know that overall program verification is undecidable."
+     },
+     {
+      "t": 3349.16,
+      "text": "Even in the situation that you manage to decide,"
+     },
+     {
+      "t": 3355.43,
+      "text": "we still end up in an NP-complete problem."
+     }
+    ]
+   },
+   {
+    "id": "t3360",
+    "t": 3360.1,
+    "clock": "56:00",
+    "speaker": "Lucas Cordeiro",
+    "ch": 13,
+    "segs": [
+     {
+      "t": 3360.1,
+      "text": "I think also in that field AI, LLMs,"
+     },
+     {
+      "t": 3364.49,
+      "text": "they’re going to help a lot to improve the scalability of software verifiers"
+     },
+     {
+      "t": 3370.64,
+      "text": "that can be integrated as part of this workflow."
+     },
+     {
+      "t": 3373.94,
+      "text": "My view is that in software engineering people will focus more on the spec level"
+     },
+     {
+      "t": 3378.76,
+      "text": "because then you have all the machinery to do the implementation,"
+     },
+     {
+      "t": 3382.15,
+      "text": "check whether the implementation meets the spec and so on."
+     },
+     {
+      "t": 3385.12,
+      "text": "I think that’s the way the field is moving."
+     }
+    ]
+   },
+   {
+    "id": "t3387",
+    "t": 3387.73,
+    "clock": "56:27",
+    "speaker": "Paulo Matos",
+    "ch": 14,
+    "segs": [
+     {
+      "t": 3387.73,
+      "text": "Makes sense. Do you want to have a word before we go to Jesse on education?"
+     },
+     {
+      "t": 3392.75,
+      "text": "How do you think education is going to change in the next five"
+     },
+     {
+      "t": 3397.37,
+      "text": "years?"
+     }
+    ]
+   },
+   {
+    "id": "t3401",
+    "t": 3401.96,
+    "clock": "56:41",
+    "speaker": "Lucas Cordeiro",
+    "ch": 14,
+    "segs": [
+     {
+      "t": 3401.96,
+      "text": "Everyone is using LLMs, right?"
+     },
+     {
+      "t": 3405.74,
+      "text": "I think we have to work together with them."
+     },
+     {
+      "t": 3410.91,
+      "text": "The students can use them in different ways to try to learn some concepts,"
+     },
+     {
+      "t": 3417.27,
+      "text": "do the proofreading of what they do, etc."
+     },
+     {
+      "t": 3421.88,
+      "text": "I think we have to find ways that we can work together under the assumption"
+     },
+     {
+      "t": 3426.8,
+      "text": "that the students will use that technology,"
+     },
+     {
+      "t": 3429.99,
+      "text": "and how the technology can help them with the learning."
+     }
+    ]
+   },
+   {
+    "id": "t3434",
+    "t": 3434.06,
+    "clock": "57:14",
+    "speaker": "Lucas Cordeiro",
+    "ch": 14,
+    "segs": [
+     {
+      "t": 3434.06,
+      "text": "That’s the way we’re moving. Right now it’s a transformation. Talk to everyone"
+     },
+     {
+      "t": 3438.58,
+      "text": "in the field, people are still learning how to cope with this transformation."
+     },
+     {
+      "t": 3442.52,
+      "text": "I don’t think that I have an answer for you to that question, but the way"
+     },
+     {
+      "t": 3446.58,
+      "text": "that I work with my courses at the uni,"
+     },
+     {
+      "t": 3449.31,
+      "text": "I work on the assumption, okay, students are going to use this."
+     }
+    ]
+   },
+   {
+    "id": "t3452",
+    "t": 3452.68,
+    "clock": "57:32",
+    "speaker": "Lucas Cordeiro",
+    "ch": 14,
+    "segs": [
+     {
+      "t": 3452.68,
+      "text": "If they’re going to use it, how can you design, for example, some questions"
+     },
+     {
+      "t": 3456.44,
+      "text": "in my coursework so it’s not going to be something easy, they ask the question,"
+     },
+     {
+      "t": 3461.78,
+      "text": "respond, but something that they have to reason about the output of the LLM?"
+     },
+     {
+      "t": 3467.11,
+      "text": "How can those things work together?"
+     },
+     {
+      "t": 3469.62,
+      "text": "That’s the way that I try to lead my course."
+     },
+     {
+      "t": 3472.73,
+      "text": "It’s a transformation, so we are learning."
+     }
+    ]
+   },
+   {
+    "id": "t3476",
+    "t": 3476.48,
+    "clock": "57:56",
+    "speaker": "Paulo Matos",
+    "ch": 14,
+    "segs": [
+     {
+      "t": 3476.48,
+      "text": "Okay, and you, Jesse?"
+     },
+     {
+      "t": 3479.03,
+      "text": "In terms of software engineering, maths,"
+     },
+     {
+      "t": 3483.5,
+      "text": "we can go into other fields, but your feeling also about education."
+     },
+     {
+      "t": 3489.45,
+      "text": "If you want to go a little bit into maybe even education"
+     },
+     {
+      "t": 3494.36,
+      "text": "of our own children, how we can help them."
+     },
+     {
+      "t": 3498.83,
+      "text": "How do you see things changing over the next few years?"
+     }
+    ]
+   },
+   {
+    "id": "t3503",
+    "t": 3503.79,
+    "clock": "58:23",
+    "speaker": "Jesse Alama",
+    "ch": 14,
+    "segs": [
+     {
+      "t": 3503.79,
+      "text": "Gosh, I think my guess is"
+     },
+     {
+      "t": 3509.39,
+      "text": "that we’re going to be using these things more and more as research assistants,"
+     },
+     {
+      "t": 3513.77,
+      "text": "especially in middle school, high school, teenage years."
+     },
+     {
+      "t": 3519.23,
+      "text": "I think we already start to see that to some extent."
+     },
+     {
+      "t": 3523.83,
+      "text": "And then at the university level, undergraduate and graduate level."
+     }
+    ]
+   },
+   {
+    "id": "t3530",
+    "t": 3530.58,
+    "clock": "58:50",
+    "speaker": "Jesse Alama",
+    "ch": 14,
+    "segs": [
+     {
+      "t": 3530.58,
+      "text": "What’s interesting is that some people are fearing that there’s a kind of,"
+     },
+     {
+      "t": 3535.32,
+      "text": "let’s say it’s called deskilling, the loss of skill,"
+     },
+     {
+      "t": 3540.12,
+      "text": "loss of cognitive skill or loss of reasoning ability,"
+     },
+     {
+      "t": 3543.29,
+      "text": "or loss of interest in trying to find out what’s true."
+     },
+     {
+      "t": 3548.98,
+      "text": "I think to some extent that’s right,"
+     },
+     {
+      "t": 3551.26,
+      "text": "but I might expect a bit of a golden age going on in some sense."
+     }
+    ]
+   },
+   {
+    "id": "t3557",
+    "t": 3557.91,
+    "clock": "59:17",
+    "speaker": "Jesse Alama",
+    "ch": 14,
+    "segs": [
+     {
+      "t": 3557.91,
+      "text": "I think a lot of the basic stuff is going to be understood,"
+     },
+     {
+      "t": 3561.38,
+      "text": "or at least more widely understood. A lot of what used to be really difficult things"
+     },
+     {
+      "t": 3567.24,
+      "text": "to get into, maybe students might want to step into these areas."
+     },
+     {
+      "t": 3571.06,
+      "text": "They have understandable questions about certain things."
+     },
+     {
+      "t": 3575.61,
+      "text": "They can just step into these areas, even at, let’s say, teenage years."
+     },
+     {
+      "t": 3581.3,
+      "text": "They can start to get interested in math stuff,"
+     },
+     {
+      "t": 3584.73,
+      "text": "science stuff in all different ways."
+     }
+    ]
+   },
+   {
+    "id": "t3589",
+    "t": 3589.23,
+    "clock": "59:49",
+    "speaker": "Jesse Alama",
+    "ch": 14,
+    "segs": [
+     {
+      "t": 3589.23,
+      "text": "I think it’s going to be very turbulent. You’re going to have, on the one hand,"
+     },
+     {
+      "t": 3593.93,
+      "text": "probably many students who are perhaps getting higher grades than they deserve."
+     },
+     {
+      "t": 3600.66,
+      "text": "That’s always been true, right?"
+     },
+     {
+      "t": 3603.0,
+      "text": "Now it’s really going to be true."
+     },
+     {
+      "t": 3607.62,
+      "text": "The possibility of students getting their bachelor’s degree or a master’s"
+     },
+     {
+      "t": 3613.25,
+      "text": "degree even though they probably didn’t really do much work for that."
+     }
+    ]
+   },
+   {
+    "id": "t3617",
+    "t": 3617.47,
+    "clock": "1:00:17",
+    "speaker": "Jesse Alama",
+    "ch": 14,
+    "segs": [
+     {
+      "t": 3617.47,
+      "text": "There might be a first few years where that might happen and we probably have"
+     },
+     {
+      "t": 3622.97,
+      "text": "to change the rules, change what we mean by bachelor’s degree,"
+     },
+     {
+      "t": 3628.95,
+      "text": "master’s degree, even PhD and beyond."
+     },
+     {
+      "t": 3633.99,
+      "text": "In this transition phase there might be turbulence."
+     },
+     {
+      "t": 3637.22,
+      "text": "There might be scandals, there might be embarrassing things"
+     },
+     {
+      "t": 3641.04,
+      "text": "that happen."
+     }
+    ]
+   },
+   {
+    "id": "t3645",
+    "t": 3645.8,
+    "clock": "1:00:45",
+    "speaker": "Jesse Alama",
+    "ch": 14,
+    "segs": [
+     {
+      "t": 3645.8,
+      "text": "At the same time I also think that there’s a bit of a golden age coming here"
+     },
+     {
+      "t": 3650.88,
+      "text": "where a lot of new avenues of research and a lot of roads"
+     },
+     {
+      "t": 3655.06,
+      "text": "that were previously closed, or “That’s too high of a climb."
+     },
+     {
+      "t": 3660.26,
+      "text": "I’m not going to do that. I can’t do that.” But now it’s not like this anymore."
+     },
+     {
+      "t": 3664.16,
+      "text": "It’s more like this. [gestures a gentler slope]"
+     }
+    ]
+   },
+   {
+    "id": "t3667",
+    "t": 3667.83,
+    "clock": "1:01:07",
+    "speaker": "Jesse Alama",
+    "ch": 14,
+    "segs": [
+     {
+      "t": 3667.83,
+      "text": "As for software engineering, I don’t know."
+     },
+     {
+      "t": 3670.63,
+      "text": "I feel like to some extent we’re already today living"
+     },
+     {
+      "t": 3675.16,
+      "text": "in a world where things have already transitioned."
+     },
+     {
+      "t": 3679.69,
+      "text": "I feel really bad especially for people"
+     },
+     {
+      "t": 3682.07,
+      "text": "who are just getting started in software engineering."
+     },
+     {
+      "t": 3685.22,
+      "text": "People who are really good at high school, they’re 18,"
+     },
+     {
+      "t": 3689.88,
+      "text": "19, 20 years old and they want to go into programming or something like that."
+     },
+     {
+      "t": 3693.86,
+      "text": "Or they just finished their bachelor’s degree, for instance."
+     },
+     {
+      "t": 3697.06,
+      "text": "I think that’s going to be tough."
+     }
+    ]
+   },
+   {
+    "id": "t3698",
+    "t": 3698.92,
+    "clock": "1:01:38",
+    "speaker": "Jesse Alama",
+    "ch": 14,
+    "segs": [
+     {
+      "t": 3698.92,
+      "text": "I can understand that for people more in the middle and the senior level,"
+     },
+     {
+      "t": 3702.65,
+      "text": "like Lucas was saying, things like a specification might become more"
+     },
+     {
+      "t": 3706.07,
+      "text": "and more valuable. That level of thinking is going to be more"
+     },
+     {
+      "t": 3710.39,
+      "text": "and more important."
+     }
+    ]
+   },
+   {
+    "id": "t3716",
+    "t": 3716.28,
+    "clock": "1:01:56",
+    "speaker": "Paulo Matos",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 3716.28,
+      "text": "I agree."
+     },
+     {
+      "t": 3718.66,
+      "text": "I think I’m personally very excited about…"
+     },
+     {
+      "t": 3724.03,
+      "text": "I’m not involved in academia or teaching at university,"
+     },
+     {
+      "t": 3728.15,
+      "text": "but I’m also very excited, with teenage children, how I can use these tools"
+     },
+     {
+      "t": 3733.49,
+      "text": "to better help them to improve themselves,"
+     },
+     {
+      "t": 3739.71,
+      "text": "to learn and to sometimes even step into areas that alone"
+     },
+     {
+      "t": 3745.38,
+      "text": "they would probably feel like they wouldn’t be capable, it would be too much."
+     }
+    ]
+   },
+   {
+    "id": "t3750",
+    "t": 3750.67,
+    "clock": "1:02:30",
+    "speaker": "Paulo Matos",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 3750.67,
+      "text": "When I think about LLMs for education, I always think,"
+     },
+     {
+      "t": 3755.18,
+      "text": "okay, everyone can have their own extremely patient tutor"
+     },
+     {
+      "t": 3759.04,
+      "text": "that will explain the same thing in a hundred different ways."
+     },
+     {
+      "t": 3764.49,
+      "text": "Visually, in prose, as a poem, as a song,"
+     },
+     {
+      "t": 3768.84,
+      "text": "as a comic book, in crazy areas."
+     }
+    ]
+   },
+   {
+    "id": "t3772",
+    "t": 3772.75,
+    "clock": "1:02:52",
+    "speaker": "Paulo Matos",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 3772.75,
+      "text": "I have to say, for example, one of the things that really excited me"
+     },
+     {
+      "t": 3778.47,
+      "text": "reading at university was this comic book about logic."
+     },
+     {
+      "t": 3784.27,
+      "text": "I think it was called Logicomix."
+     },
+     {
+      "t": 3787.91,
+      "text": "I think that really motivated me"
+     },
+     {
+      "t": 3791.45,
+      "text": "to learn a little bit more about logic."
+     },
+     {
+      "t": 3795.22,
+      "text": "If we have more of those available"
+     },
+     {
+      "t": 3798.64,
+      "text": "for all sorts of areas,"
+     },
+     {
+      "t": 3803.6,
+      "text": "and if children themselves can create these for things that they want"
+     },
+     {
+      "t": 3808.58,
+      "text": "to learn, it’s just great."
+     }
+    ]
+   },
+   {
+    "id": "t3813",
+    "t": 3813.06,
+    "clock": "1:03:33",
+    "speaker": "Paulo Matos",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 3813.06,
+      "text": "With regard to software engineering,"
+     },
+     {
+      "t": 3817.88,
+      "text": "I do see that the lower levels of programming,"
+     },
+     {
+      "t": 3822.95,
+      "text": "the coding and the creation of tests and so on,"
+     },
+     {
+      "t": 3829.25,
+      "text": "are being eaten away and mostly have already been eaten away."
+     },
+     {
+      "t": 3833.82,
+      "text": "We’re left with the strategy, right?"
+     },
+     {
+      "t": 3837.92,
+      "text": "How to implement something,"
+     },
+     {
+      "t": 3840.01,
+      "text": "how to connect two components together."
+     }
+    ]
+   },
+   {
+    "id": "t3845",
+    "t": 3845.24,
+    "clock": "1:04:05",
+    "speaker": "Paulo Matos",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 3845.24,
+      "text": "In the end, it’s my opinion that it’s making software engineering more human."
+     },
+     {
+      "t": 3851.36,
+      "text": "It’s making you more collaborative, because now we have our components"
+     },
+     {
+      "t": 3857.0,
+      "text": "that we developed with LLMs and we need to chat with each other and come"
+     },
+     {
+      "t": 3860.65,
+      "text": "to an agreement on how we’re going to turn these different components into a larger"
+     },
+     {
+      "t": 3865.14,
+      "text": "system that’s going to benefit me and it’s going to benefit you."
+     }
+    ]
+   },
+   {
+    "id": "t3869",
+    "t": 3869.28,
+    "clock": "1:04:29",
+    "speaker": "Paulo Matos",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 3869.28,
+      "text": "The problem I see is that we had traditionally a lot of people"
+     },
+     {
+      "t": 3874.87,
+      "text": "in programming that were almost like these"
+     },
+     {
+      "t": 3881.51,
+      "text": "lone wolves, that saw themselves as artisans of code,"
+     },
+     {
+      "t": 3887.45,
+      "text": "that would think through every single keyword, every single comma"
+     },
+     {
+      "t": 3892.72,
+      "text": "and semicolon and how the code looks and so on."
+     },
+     {
+      "t": 3898.22,
+      "text": "I think those people are already having a realization"
+     },
+     {
+      "t": 3904.02,
+      "text": "that this part of coding is gone."
+     },
+     {
+      "t": 3908.59,
+      "text": "And the part that’s not gone, it will be gone soon."
+     }
+    ]
+   },
+   {
+    "id": "t3912",
+    "t": 3912.12,
+    "clock": "1:05:12",
+    "speaker": "Paulo Matos",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 3912.12,
+      "text": "What’s left is a very human part."
+     },
+     {
+      "t": 3915.48,
+      "text": "Like you said, Jesse, if you go into university thinking you’re going"
+     },
+     {
+      "t": 3920.26,
+      "text": "to do this artisan thing of coding, and you’re going to be living alone"
+     },
+     {
+      "t": 3924.18,
+      "text": "in your bedroom without talking to anyone and just pushing amazing code,"
+     },
+     {
+      "t": 3928.36,
+      "text": "one function per day, that’s over."
+     }
+    ]
+   },
+   {
+    "id": "t3934",
+    "t": 3934.73,
+    "clock": "1:05:34",
+    "speaker": "Paulo Matos",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 3934.73,
+      "text": "But I am personally still very excited about the future,"
+     },
+     {
+      "t": 3939.39,
+      "text": "about software engineering and sciences in general and even more about education."
+     },
+     {
+      "t": 3945.56,
+      "text": "Lucas, last words for today."
+     }
+    ]
+   },
+   {
+    "id": "t3950",
+    "t": 3950.05,
+    "clock": "1:05:50",
+    "speaker": "Lucas Cordeiro",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 3950.05,
+      "text": "Just to complement what you said about the specification,"
+     },
+     {
+      "t": 3954.02,
+      "text": "if you look at other fields, for example people from electrical"
+     },
+     {
+      "t": 3957.72,
+      "text": "or control engineering, those people use a lot of MATLAB."
+     },
+     {
+      "t": 3961.27,
+      "text": "In some sense they work at the spec level, more on the mathematical representation."
+     },
+     {
+      "t": 3967.32,
+      "text": "They use Simulink, the blocks that they connect, the components, etc."
+     },
+     {
+      "t": 3971.11,
+      "text": "Click on the button and then produce the C code"
+     },
+     {
+      "t": 3973.83,
+      "text": "that is going to run on some hardware platform."
+     },
+     {
+      "t": 3976.38,
+      "text": "In other fields that already happens."
+     },
+     {
+      "t": 3980.75,
+      "text": "Then you have all the tool support for people to work on this."
+     }
+    ]
+   },
+   {
+    "id": "t3985",
+    "t": 3985.96,
+    "clock": "1:06:25",
+    "speaker": "Lucas Cordeiro",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 3985.96,
+      "text": "For the other part about education, as I mentioned,"
+     },
+     {
+      "t": 3992.33,
+      "text": "we want to make sure that these students understand the concepts,"
+     },
+     {
+      "t": 3996.66,
+      "text": "the theory, even if they use those LLMs."
+     },
+     {
+      "t": 4000.6,
+      "text": "For example, what’s happened here very recently with final year projects."
+     },
+     {
+      "t": 4006.13,
+      "text": "They try to use the LLM to help them to work on the final year,"
+     },
+     {
+      "t": 4010.13,
+      "text": "but then they have a defense."
+     }
+    ]
+   },
+   {
+    "id": "t4013",
+    "t": 4013.43,
+    "clock": "1:06:53",
+    "speaker": "Lucas Cordeiro",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 4013.43,
+      "text": "They have a presentation that they have to give and present the work,"
+     },
+     {
+      "t": 4017.89,
+      "text": "and then we as academics have to ask questions to make sure"
+     },
+     {
+      "t": 4022.22,
+      "text": "that they understand what they have done."
+     },
+     {
+      "t": 4026.07,
+      "text": "That creates a bit more work"
+     },
+     {
+      "t": 4029.89,
+      "text": "for us to make sure that we have that face-to-face interaction."
+     },
+     {
+      "t": 4033.39,
+      "text": "We ask the right questions and then they can answer. Sometimes they get lost"
+     },
+     {
+      "t": 4037.86,
+      "text": "because they use an LLM and they don’t know much what’s happening."
+     }
+    ]
+   },
+   {
+    "id": "t4042",
+    "t": 4042.22,
+    "clock": "1:07:22",
+    "speaker": "Lucas Cordeiro",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 4042.22,
+      "text": "As I said, it’s a transformation."
+     },
+     {
+      "t": 4044.18,
+      "text": "I think everyone in the field of education is now learning how"
+     },
+     {
+      "t": 4047.86,
+      "text": "to cope with that technology."
+     }
+    ]
+   },
+   {
+    "id": "t4051",
+    "t": 4051.95,
+    "clock": "1:07:31",
+    "speaker": "Paulo Matos",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 4051.95,
+      "text": "Thank you. Jesse, last words?"
+     }
+    ]
+   },
+   {
+    "id": "t4056",
+    "t": 4056.7,
+    "clock": "1:07:36",
+    "speaker": "Jesse Alama",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 4056.7,
+      "text": "I also want to echo that I feel"
+     },
+     {
+      "t": 4059.59,
+      "text": "that these tools enable a much more human side of programming."
+     },
+     {
+      "t": 4064.62,
+      "text": "I mean, yes, I get that it destroys part of it,"
+     },
+     {
+      "t": 4068.29,
+      "text": "but it also opens up another part of it that was always there."
+     },
+     {
+      "t": 4072.52,
+      "text": "It’s just harder to get to."
+     },
+     {
+      "t": 4074.99,
+      "text": "Only the most senior programmers could do work at the kind of level"
+     },
+     {
+      "t": 4079.73,
+      "text": "that we’re doing now. I’m having a great time."
+     },
+     {
+      "t": 4084.61,
+      "text": "It’s a lot of fun and I wish and hope that other people can enjoy that as well."
+     }
+    ]
+   },
+   {
+    "id": "t4090",
+    "t": 4090.96,
+    "clock": "1:08:10",
+    "speaker": "Paulo Matos",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 4090.96,
+      "text": "Well, thank you very much. I think we have been now just past the hour."
+     },
+     {
+      "t": 4095.21,
+      "text": "I really, really want to thank you for this time."
+     },
+     {
+      "t": 4097.75,
+      "text": "I really, really enjoyed this chat and I hope to see you again soon. So bye-bye."
+     }
+    ]
+   },
+   {
+    "id": "t4102",
+    "t": 4102.31,
+    "clock": "1:08:22",
+    "speaker": "Lucas Cordeiro",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 4102.31,
+      "text": "Thank you. Thank you, Paulo."
+     }
+    ]
+   },
+   {
+    "id": "t4103",
+    "t": 4103.84,
+    "clock": "1:08:23",
+    "speaker": "Paulo Matos",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 4103.84,
+      "text": "Bye-bye, everyone."
+     }
+    ]
+   },
+   {
+    "id": "t4104",
+    "t": 4104.7,
+    "clock": "1:08:24",
+    "speaker": "Lucas Cordeiro",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 4104.7,
+      "text": "Bye-bye."
+     }
+    ]
+   },
+   {
+    "id": "t4105",
+    "t": 4105.67,
+    "clock": "1:08:25",
+    "speaker": "Paulo Matos",
+    "ch": 15,
+    "segs": [
+     {
+      "t": 4105.67,
+      "text": "Ciao."
+     }
+    ]
+   }
+  ]
+ }
+}
